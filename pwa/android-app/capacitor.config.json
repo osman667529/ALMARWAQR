@@ -1,0 +1,9 @@
+{
+  "appId": "com.almarwa.app",
+  "appName": "المروة",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_launcher_foreground", "iconColor": "#D9B25F" }
+  }
+}
