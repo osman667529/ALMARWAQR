@@ -1,0 +1,22 @@
+تفعيل دخول البريد الإلكتروني الحقيقي (Firebase) - مجاني
+=========================================================
+بعد التفعيل: الحساب بيشتغل من أي موبايل، وبيوصل إيميل تأكيد، وفي "نسيت كلمة المرور".
+
+1) ادخل console.firebase.google.com بحساب جوجل، واضغط Add project، واسمه أي اسم (مثلا almarwa). اقفل Google Analytics.
+2) من القائمة: Build > Authentication > Get started > Sign-in method > Email/Password > فعّل أول خيار (من غير Email link) > Save.
+3) (اختياري) Authentication > Templates: غيّر لغة قالب رسالة التأكيد وإعادة التعيين للعربية.
+4) من أيقونة الترس > Project settings > General: انسخ "Web API Key" (بيبدأ بـ AIza).
+   لو مش ظاهر، اضغط Add app واختار Web وسجّله، وبعدها هيظهر.
+5) افتح index.html بأي برنامج نصوص، وابحث عن السطر:
+      <meta name="fb-key" content="">
+   وحط المفتاح بين علامتي التنصيص. أو ابعتلي المفتاح وأنا أحطه في الحزمة.
+6) مهم للأمان: ادخل console.cloud.google.com > APIs & Services > Credentials، افتح الـ API key بتاعك،
+   اختار Website restrictions وضيف:  https://osman667529.github.io/*
+   وكمان في API restrictions اختار Identity Toolkit API بس.
+7) ارفع index.html المعدّل على GitHub.
+
+ملاحظات:
+- المفتاح ده مش سر (بيظهر في أي موقع بيستخدم Firebase)، لكن قيّده زي خطوة 6.
+- من غير مفتاح، التطبيق بيستخدم الدخول المحلي القديم (الحساب على نفس الجهاز).
+- الدخول بالبريد بيحتاج إنترنت وقت الدخول بس، وبعد كده التطبيق بيشتغل بدون إنترنت.
+- الدخول برقم الموبايل مش مدعوم في وضع Firebase (محتاج رسائل SMS مدفوعة).
