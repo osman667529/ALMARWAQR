@@ -2,8 +2,8 @@
    - يخزّن التطبيق ليعمل بدون إنترنت (الصفحة تُجلب من الشبكة أولًا ثم من الكاش)
    - يفحص مواعيد التنبيهات في الخلفية (periodicsync) كمحاولة إضافية
    - يفتح التطبيق عند الضغط على التنبيه */
-const CACHE = "almarwa-app-v26";
-const KEEP = [CACHE, "almarwa-quran-v1", "almarwa-sched", "almarwa-fonts"];
+const CACHE = "almarwa-app-v30";
+const KEEP = [CACHE, "almarwa-quran-v1", "almarwa-sched", "almarwa-fonts", "almarwa-audio"];
 const CORE = ["./", "index.html", "manifest.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 /* ملفات اختيارية: لو مش موجودة التثبيت مش بيفشل */
 const OPTIONAL = ["quran.json", "fonts.css", "adhan.mp3"];
@@ -35,6 +35,8 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   /* المصحف من الإنترنت تديره الصفحة نفسها */
   if (url.hostname === "api.alquran.cloud") return;
+  /* فحص النسخة: دايمًا من الشبكة */
+  if (url.searchParams.has("__v")) return;
   /* الخطوط الخارجية: من الكاش لو موجودة وتتحدّث في الخلفية */
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
     e.respondWith((async () => {

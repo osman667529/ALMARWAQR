@@ -1,6 +1,7 @@
 <!doctype html><html><head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1kb7d0FXGhk/W5O0X9Nmx1IbREtzj0q8l7RNDzH6Wn0=' 'sha256-ILUhRyRxcl9zL1D/PEObHhguOp4ao3O/N2vIrurzkY0=' 'sha256-gg6iywEyGQssr3Vm5T4l09/WQ82lTBIjx4gR84e4IRA=' 'sha256-rBIzMgfHT12v8Iwl9OwINZcurfxYoEZSX3pPWtbgTY8=' 'sha256-qt7ElqSBEDw0KFyqaiBQx44rYnNf7oVi0NmWH9P5nTU=' 'sha256-fXaWK5FlhuHJwgRQIDm5QS/e0F9i/TF50MQytKecC3M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' https://everyayah.com; connect-src 'self' https://api.alquran.cloud https://identitytoolkit.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1kb7d0FXGhk/W5O0X9Nmx1IbREtzj0q8l7RNDzH6Wn0=' 'sha256-BAQ47YX3VcdyFeY4bozZWVMDkz2861ur7o2vAimKnGM=' 'sha256-SwiKwMzUGfUtmzokkTl3KyBMSOdmrgk04mtSn59JUpo=' 'sha256-rBIzMgfHT12v8Iwl9OwINZcurfxYoEZSX3pPWtbgTY8=' 'sha256-tECxueuggs8KTlnMEVMAeYD8WSoKcacAzlZSPWKmIAA=' 'sha256-fXaWK5FlhuHJwgRQIDm5QS/e0F9i/TF50MQytKecC3M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://everyayah.com https://cdn.mp3quran.net; connect-src 'self' https://everyayah.com https://cdn.mp3quran.net https://api.alquran.cloud https://identitytoolkit.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
+<meta name="build" content="v30">
 <meta name="fb-key" content="">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#06100c">
@@ -557,7 +558,7 @@ html[data-theme="light"] .nmday b, html[data-theme="light"] .nm b { color: #6e4f
 #gsb { position: fixed; z-index: 45; inset-inline-start: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(244,220,155,.6); background: linear-gradient(145deg, #f4dc9b, #c99a3c); color: #2a1e04; box-shadow: 0 10px 28px rgba(0,0,0,.5), 0 0 0 5px rgba(217,178,95,.14), inset 0 1px 0 rgba(255,255,255,.55); cursor: pointer; transition: transform .25s cubic-bezier(.3,.9,.3,1.3), opacity .25s; animation: gsin .6s 3.9s cubic-bezier(.2,.9,.3,1.3) both; -webkit-tap-highlight-color: transparent; }
 #gsb svg { width: 25px; height: 25px; }
 #gsb:active { transform: scale(.9); }
-#gsb.hide { opacity: 0; transform: scale(.6); pointer-events: none; }
+#gsb.hide { opacity: 0 !important; transform: scale(.6) !important; pointer-events: none !important; animation: none !important; }
 @keyframes gsin { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
 #gs { position: fixed; inset: 0; z-index: 1500; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px 0; background: rgba(3, 9, 6, .94); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); opacity: 0; pointer-events: none; transform: translateY(18px); transition: opacity .25s, transform .3s cubic-bezier(.2,.8,.3,1); }
 #gs.on { opacity: 1; pointer-events: auto; transform: none; }
@@ -709,6 +710,62 @@ html[data-theme="light"] .citybtn { background: linear-gradient(135deg, rgba(217
 .recauto { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-soft); background: transparent; color: var(--muted); cursor: pointer; transition: all .25s; } .recauto svg { width: 18px; height: 18px; } .recauto.on { color: #2b1d04; background: linear-gradient(145deg, #fff2c4, #d9b25f); border-color: var(--gold); }
 .recbar.buf .recplay { animation: pulse 1s ease-in-out infinite; }
 html[data-theme="light"] .shx .shp { background: linear-gradient(180deg, #fffaf0, #f4ead0); color: #2f2410; } html[data-theme="light"] .shi { background: rgba(255,255,255,.7); } html[data-theme="light"] .shm small { color: #6b5a30; }
+
+/* ===== v27: reader settings + profile ===== */
+:root { --lh: 2.25; }
+.ayat { line-height: var(--lh); }
+html[data-ff="c"] .ayat, html[data-ff="c"] .basmala { font-family: "Cairo", sans-serif; }
+html[data-ff="n"] .ayat, html[data-ff="n"] .basmala { font-family: "Traditional Arabic", "Noto Naskh Arabic", "Times New Roman", serif; }
+html[data-nums="0"] .an { display: none; }
+#reader[data-pp="ivory"] .paper { background: #f8f0da; border-color: #c9a85a; box-shadow: inset 0 0 0 5px #f8f0da, inset 0 0 0 6px rgba(150,110,30,.4); --ivory: #2a2010; --muted: #6b5a30; --gold-hi: #8a5f0c; --gold: #9a6f12; }
+#reader[data-pp="sepia"] .paper { background: #e6d3ab; border-color: #b08a45; box-shadow: inset 0 0 0 5px #e6d3ab, inset 0 0 0 6px rgba(120,85,25,.4); --ivory: #3a2a12; --muted: #6a5428; --gold-hi: #7a5410; --gold: #8a6416; }
+#reader[data-pp="black"] .paper { background: #000; border-color: #4a3c1a; box-shadow: inset 0 0 0 5px #000, inset 0 0 0 6px rgba(217,178,95,.2); --ivory: #e9e0c8; }
+.fstep { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: linear-gradient(135deg, rgba(217,178,95,.16), rgba(14,33,26,.7)); box-shadow: 0 4px 14px rgba(0,0,0,.25); overflow: hidden; }
+.fstep button { width: 34px; height: 36px; display: grid; place-items: center; border: 0; background: transparent; color: var(--gold-hi); cursor: pointer; transition: background .2s, transform .12s; } .fstep button:active { background: rgba(217,178,95,.28); transform: scale(.88); } .fstep svg { width: 16px; height: 16px; }
+.fstep .fv { display: inline-flex; align-items: baseline; gap: 2px; min-width: 38px; justify-content: center; padding: 0 2px; border-inline: 1px solid var(--line-soft); font-family: var(--font-label); color: var(--ivory); } .fstep .fv b { font-size: 1rem; transition: transform .2s; } .fstep .fv small { font-size: .7rem; color: var(--gold); }
+html[data-theme="light"] .fstep { background: linear-gradient(135deg, rgba(217,178,95,.3), rgba(255,253,246,.9)); }
+.setl { gap: 12px; padding-bottom: 6px; }
+.sprev { padding: 12px; border-radius: 18px; text-align: center; border: 1px solid rgba(217,178,95,.25); background: rgba(0,0,0,.25); } .sprev .ayat { color: #f3ead7; display: block; text-align: center; }
+.srow { display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; } .srow > b { display: flex; justify-content: space-between; font-weight: 600; font-size: .95rem; } .srow em { font-style: normal; color: var(--gold-hi); font-family: var(--font-label); }
+.srow input[type=range] { width: 100%; height: 28px; accent-color: #d9b25f; }
+.sseg { display: flex; gap: 6px; padding: 4px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(217,178,95,.15); }
+.sseg button { flex: 1; padding: 9px 6px; border: 0; border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: .88rem; cursor: pointer; transition: all .25s cubic-bezier(.3,1.4,.5,1); }
+.sseg button.on { background: linear-gradient(145deg, #fff2c4, #d9b25f); color: #2b1d04; font-weight: 700; box-shadow: 0 4px 12px rgba(217,178,95,.35); transform: scale(1.03); }
+.pps button { height: 38px; border: 2px solid transparent; } .pps .p0 { background: #0e211a; } .pps .p1 { background: #f8f0da; } .pps .p2 { background: #e6d3ab; } .pps .p3 { background: #000; } .pps button.on { border-color: #d9b25f; background-clip: padding-box; box-shadow: 0 0 0 3px rgba(217,178,95,.35); }
+.sreset { margin-top: 2px; padding: 11px; border-radius: 14px; border: 1px dashed rgba(217,178,95,.4); background: transparent; color: var(--gold-hi); font: inherit; cursor: pointer; }
+html[data-theme="light"] .sprev { background: rgba(255,255,255,.6); } html[data-theme="light"] .sprev .ayat { color: #2a2010; } html[data-theme="light"] .sseg { background: rgba(255,255,255,.6); }
+/* profile */
+.pcard { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border-radius: 24px; border: 1px solid rgba(217,178,95,.45); color: #f3ead7; text-align: start; box-shadow: 0 10px 30px rgba(0,0,0,.35); --c1: #0d4630; --c2: #07160f; background: linear-gradient(135deg, var(--c1), var(--c2)); animation: itemin .6s cubic-bezier(.22,.9,.25,1) backwards; }
+.pcard::before { content: ""; position: absolute; width: 160px; height: 160px; right: -50px; top: -60px; border-radius: 50%; background: radial-gradient(circle, rgba(244,220,155,.35), transparent 70%); animation: dvdrift 7s ease-in-out infinite alternate; }
+.pav { position: relative; z-index: 1; width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 1.7rem; background: rgba(0,0,0,.28); border: 2px solid transparent; background-clip: padding-box; box-shadow: 0 0 0 2px rgba(217,178,95,.7), 0 0 20px rgba(217,178,95,.35); } .pav::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px dashed rgba(244,220,155,.5); animation: spin 14s linear infinite; }
+.pmid { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; } .pmid b { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.3; color: #f4dc9b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pmid small { color: #cfe0d5; font-size: .8rem; line-height: 1.5; }
+.pgo { position: relative; z-index: 1; flex: none; padding: .5rem .9rem; border-radius: 999px; border: 0; font-family: var(--font-label); font-weight: 700; font-size: .85rem; color: #2b1d04; background: linear-gradient(135deg, #f4dc9b, #d9b25f); cursor: pointer; animation: pulse 2.4s ease-in-out infinite; }
+.pcard.guest { --c1: #1d2a24; --c2: #0a1511; border-style: dashed; }
+.pf { display: grid; gap: 10px; padding: 2px 0 6px; } .pf label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; } .pf input { padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(217,178,95,.35); background: rgba(0,0,0,.3); color: inherit; font: inherit; font-size: 1rem; }
+.pgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; } .pgrid button { aspect-ratio: 1; border-radius: 14px; border: 2px solid transparent; font-size: 1.4rem; background: rgba(255,255,255,.07); cursor: pointer; transition: all .25s cubic-bezier(.3,1.5,.5,1); } .pgrid button.on { border-color: #d9b25f; background: rgba(217,178,95,.25); transform: scale(1.1); box-shadow: 0 0 16px rgba(217,178,95,.4); }
+.pgrid.bgs { grid-template-columns: repeat(3, 1fr); } .pgrid.bgs button { aspect-ratio: 16/9; font-size: .8rem; font-family: var(--font-label); color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+.pbtns { display: flex; gap: 8px; margin-top: 4px; } .pbtns button { flex: 1; padding: 13px; border-radius: 16px; border: 1px solid rgba(217,178,95,.4); background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; } .pbtns .sv { background: linear-gradient(135deg, #f4dc9b, #d9b25f); color: #2b1d04; border: 0; }
+html[data-bg="1"] { --bg: #08142b; } html[data-bg="1"][data-theme="dark"] body { background: radial-gradient(65% 38% at 100% 0%, rgba(217,178,95,.22), transparent 68%), radial-gradient(60% 42% at 0% 30%, rgba(70,130,255,.22), transparent 72%), linear-gradient(165deg, #0c2a5c 0%, #060d1d 50%, #0f2146 100%) fixed; } html[data-bg="1"] body::before { background: #0a2150; }
+html[data-bg="2"] { --bg: #170b2b; } html[data-bg="2"][data-theme="dark"] body { background: radial-gradient(65% 38% at 100% 0%, rgba(217,178,95,.22), transparent 68%), radial-gradient(60% 42% at 0% 30%, rgba(160,90,255,.24), transparent 72%), linear-gradient(165deg, #3a1670 0%, #0d0619 50%, #2a1050 100%) fixed; } html[data-bg="2"] body::before { background: #2c1156; }
+html[data-bg="3"] { --bg: #26090e; } html[data-bg="3"][data-theme="dark"] body { background: radial-gradient(65% 38% at 100% 0%, rgba(217,178,95,.25), transparent 68%), radial-gradient(60% 42% at 0% 30%, rgba(230,70,90,.2), transparent 72%), linear-gradient(165deg, #5e1220 0%, #14050a 50%, #3f0d17 100%) fixed; } html[data-bg="3"] body::before { background: #4a0e19; }
+html[data-bg="4"] { --bg: #0b0b0c; } html[data-bg="4"][data-theme="dark"] body { background: radial-gradient(65% 38% at 100% 0%, rgba(217,178,95,.2), transparent 68%), linear-gradient(165deg, #232326 0%, #050506 52%, #17171a 100%) fixed; } html[data-bg="4"] body::before { background: #151517; }
+html[data-bg="5"] { --bg: #06242a; } html[data-bg="5"][data-theme="dark"] body { background: radial-gradient(65% 38% at 100% 0%, rgba(217,178,95,.22), transparent 68%), radial-gradient(60% 42% at 0% 30%, rgba(40,210,210,.2), transparent 72%), linear-gradient(165deg, #0b5560 0%, #04141a 50%, #0a3a44 100%) fixed; } html[data-bg="5"] body::before { background: #08404a; }
+.pcard.guest .pmid b { white-space: normal; font-size: 1.2rem; }
+.pps .p0.on { background: #0e211a; } .pps .p1.on { background: #f8f0da; } .pps .p2.on { background: #e6d3ab; } .pps .p3.on { background: #000; }
+
+/* ===== v28: app bar ===== */
+#appbar { position: fixed; z-index: 36; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 50px; max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; background: linear-gradient(180deg, var(--bg) 55%, transparent); }
+#appbar[hidden] { display: none; }
+#appbar b { font-family: var(--font-display); font-size: 1.25rem; color: var(--gold-hi); letter-spacing: .01em; animation: itemin .4s both; }
+.abtn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: rgba(14,33,26,.75); color: var(--gold-hi); cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(0,0,0,.28); transition: transform .15s, background .25s; } .abtn:active { transform: scale(.88); background: rgba(217,178,95,.25); } .abtn svg { width: 20px; height: 20px; } #abSet:active svg { transform: rotate(60deg); transition: transform .3s; }
+html[dir="ltr"] #abBack svg, #appbar[dir="ltr"] #abBack svg { transform: scaleX(-1); }
+body.hasbar #app { padding-top: calc(env(safe-area-inset-top, 0px) + 58px); }
+html[data-theme="light"] .abtn { background: rgba(255,253,246,.9); color: #6e4f0c; }
+html, body { overflow-x: clip; }
+
+.dlcard { padding: 14px; border-radius: 18px; border: 1px solid rgba(217,178,95,.3); background: rgba(0,0,0,.25); } .dlcard b { display: block; font-size: 1.05rem; color: var(--gold-hi); } .dlcard small { color: #9db3a6; } .dlcard p { margin: 4px 0 0; font-family: var(--font-label); font-size: .9rem; }
+html[data-theme="light"] .dlcard { background: rgba(255,255,255,.6); }
+.recbar { flex-wrap: wrap; } .recbar .recmid { min-width: 90px; }
 </style>
 
 <div class="pattern" aria-hidden="true"></div>
@@ -841,14 +898,14 @@ html[data-theme="light"] .shx .shp { background: linear-gradient(180deg, #fffaf0
       <div class="rbar">
         <button class="ibtn" id="rBack" type="button" aria-label="رجوع إلى القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
         <h2 id="rTitle"></h2>
-        <button class="ibtn" id="fMinus" type="button" aria-label="تصغير الخط">أ-</button>
-        <button class="ibtn" id="fPlus" type="button" aria-label="تكبير الخط">أ+</button>
+        <div class="fstep" role="group" aria-label="حجم الخط"><button id="fMinus" type="button" aria-label="تصغير الخط"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="fv"><b id="fVal">30</b></span><button id="fPlus" type="button" aria-label="تكبير الخط"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>
+        <button class="ibtn" id="rSet" type="button" aria-label="إعدادات القراءة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
         <button class="ibtn" id="fWarm" type="button" aria-label="وضع القراءة الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
       </div>
       <div class="recbar" id="recbar">
         <button class="recplay" id="recPlay" type="button" aria-label="استماع للسورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="recIco" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
         <div class="recmid"><b id="recTxt">استمع للسورة</b><small id="recSub">للذي لا يستطيع القراءة</small></div>
-        <button class="recwho" id="recWhoBtn" type="button" aria-label="القارئ"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="recauto on" id="recAuto" type="button" aria-pressed="true" aria-label="تشغيل متواصل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+        <button class="recwho" id="recWhoBtn" type="button" aria-label="القارئ"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="recauto" id="recDl" type="button" aria-label="تحميل للاستماع بدون إنترنت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></button><button class="recauto on" id="recAuto" type="button" aria-pressed="true" aria-label="تشغيل متواصل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
         <div class="recbars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="paper" id="paper"></div>
@@ -907,6 +964,7 @@ html[data-theme="light"] .shx .shp { background: linear-gradient(180deg, #fffaf0
     </div></div>
     <div class="ctrow"><a class="ct wa" href="https://wa.me/201039288029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B9%D8%AB%D9%85%D8%A7%D9%86%D8%8C%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%D8%AA%20%D9%85%D8%B9%D9%83%20%D9%85%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%A9" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.6c0 3.4 2.9 6.4 6.4 6.4l1.1-1.6-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></span><span class="txt"><small>واتساب</small><strong>01039288029</strong></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></a><button class="cp" type="button" data-copy="01039288029" aria-label="نسخ رقم واتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg></button></div>
     <div class="ctrow"><a class="ct tt" href="https://www.tiktok.com/@2osman15" target="_blank" rel="noopener noreferrer" aria-label="حسابي على تيك توك"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></span><span class="txt"><small>تيك توك</small><strong>@2OSMAN15</strong></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></a><button class="cp" type="button" data-copy="2OSMAN15" aria-label="نسخ اسم حساب تيك توك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg></button></div>
+    <div class="ctrow"><a class="ct tg sup" id="supLink" href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="الدعم الفني على تيليجرام"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg></span><span class="txt"><small>الدعم الفني</small><strong id="supName"></strong></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></a><button class="cp" type="button" id="supCp" data-copy="" aria-label="نسخ رسالة الدعم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg></button></div>
     <div class="ctrow"><a class="ct tg" href="https://t.me/xx22_5" target="_blank" rel="noopener noreferrer" aria-label="قناة التحديثات على تيليجرام"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.1 2.9 11.2c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.8.8.8.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.8-1.4-1.4zM8.5 13.6l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3z"/></svg></span><span class="txt"><small>قناة التحديثات</small><strong>@xx22_5</strong></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></a><button class="cp" type="button" data-copy="https://t.me/xx22_5" aria-label="نسخ رابط القناة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg></button></div>
     <p class="devfoot"><b>المروة</b><br>صُنع بإتقان · جميع الحقوق محفوظة ٢٠٢٦</p>
   </section>
@@ -950,6 +1008,11 @@ html[data-theme="light"] .shx .shp { background: linear-gradient(180deg, #fffaf0
 
 <button id="gsb" type="button" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <div id="gs" role="dialog" aria-modal="true" aria-label="بحث" dir="rtl"><div class="gbar"><label class="gin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="gsq" type="search" maxlength="60" autocomplete="off" enterkeyhint="search"></label><button class="gx" id="gsx" type="button">إغلاق</button></div><div class="gres" id="gsr"></div></div>
+<div id="appbar" hidden>
+  <button id="abBack" class="abtn" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <b id="abTitle">المروة</b>
+  <button id="abSet" class="abtn" type="button" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div>
 <div id="warmOv" hidden aria-hidden="true"></div>
 
 <div class="abar" id="abar" hidden>
@@ -1155,6 +1218,14 @@ function cleanDays(d, cap) {
   if (d && typeof d === "object" && !Array.isArray(d)) Object.keys(d).forEach((k) => { if (isDay(k) && typeof d[k] === "number") o[k] = num(d[k], 0, cap, 0); });
   return o;
 }
+/* رابط تحميل ملف APK: ارفع الملف في GitHub Releases باسم almarwa.apk أو غيّر الرابط هنا */
+/* حساب الدعم الفني على تيليجرام (بدون @). غيّره هنا فقط */
+const TG_SUP = "Xxn@32";
+const SUP_MSG = "أهلًا يا هندستنا، عندي مشكلة وحابّك توضحلي أو تحلهالي";
+const supUser = () => TG_SUP.replace(/[^A-Za-z0-9_]/g, "");
+const supLink = () => "https://t.me/" + supUser() + "?text=" + encodeURIComponent(window.__LANG === "en" ? "Hello Eng! I have a problem and I'd like you to explain or fix it for me." : SUP_MSG);
+(function () { const a = document.getElementById("supLink"); if (!a) return; a.href = supLink(); document.getElementById("supName").textContent = "@" + supUser(); document.getElementById("supCp").setAttribute("data-copy", window.__LANG === "en" ? "Hello Eng! I have a problem and I'd like you to explain or fix it for me." : SUP_MSG); })();
+const APK_URL = "https://github.com/osman667529/ALMARWAQR/releases/latest/download/almarwa.apk";
 const fsVal = () => num(store.get("fs", 30), 20, 54, 30);
 const cnt = (v) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
 
@@ -1333,7 +1404,7 @@ function renderQList() {
     body.innerHTML = fullQ ? JUZ.map((j, i) => '<button class="item" type="button" data-open="' + j.s + ":" + j.a + '"><div class="badge"><span>' + ar(i + 1) + '</span></div><div class="grow"><div class="nm">الجزء ' + JUZ_NAMES[i] + '</div><div class="meta">يبدأ من سورة ' + S[j.s].name + " · آية " + ar(j.a) + "</div></div></button>").join("") : '<div class="empty">الأجزاء الثلاثون تظهر بعد تحميل المصحف كاملاً. تأكد من الإنترنت.</div>';
   } else body.innerHTML = SURAHS.map(itemSurah).join("");
 }
-function applyFs() { document.documentElement.style.setProperty("--fs", fsVal() + "px"); }
+function applyFs() { document.documentElement.style.setProperty("--fs", fsVal() + "px"); const v = document.getElementById("fVal"); if (v) v.textContent = fsVal(); }
 function openSurah(id, a) {
   const s = S[id]; if (!s) return;
   if (window.__recStop && cur !== id) window.__recStop(); cur = id; selAy = null; hideBar();
@@ -1606,8 +1677,14 @@ function moveInd() {
   ind.style.left = on.offsetLeft + "px"; ind.style.width = on.offsetWidth + "px"; ind.classList.add("show"); nav.classList.add("hasind");
 }
 window.addEventListener("resize", () => moveInd());
+const navStack = []; let __curTab = "home";
+function goBack() {
+  if (cur && !$("#reader").hidden) { closeReader(); return; }
+  const p = navStack.pop() || "home"; go.__b = 1; try { go(p); } finally { go.__b = 0; }
+}
 function go(tab) {
   if (!TABS.includes(tab)) tab = "home";
+  if (!go.__b && tab !== __curTab) { navStack.push(__curTab); if (navStack.length > 30) navStack.shift(); } __curTab = tab;
   { const ni = TABS.indexOf(tab), rtl = document.documentElement.dir !== "ltr"; document.documentElement.style.setProperty("--dx", ((ni >= __ti ? 1 : -1) * (rtl ? -1 : 1) * 28) + "px"); __ti = ni; }
   TABS.forEach((t) => { $("#v-" + t).hidden = t !== tab; });
   $$("#tabs a").forEach((a) => { const on = a.dataset.tab === tab; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -1620,7 +1697,7 @@ function go(tab) {
   if (tab === "pts" && window.__renderPts) window.__renderPts();
   if (tab === "tasbih") { renderTas(); if (typeof renderAch === "function") renderAch(); }
   if (tab === "wird") { renderWird(); if (typeof renderKhat === "function") renderKhat(); }
-  moveInd();
+  moveInd(); if (window.__barUpd) window.__barUpd(); if (window.__fabSync) window.__fabSync();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 $("#tabs").addEventListener("click", (e) => {
@@ -1865,7 +1942,7 @@ function renderAyah() {
 }
 function shareAyah() {
   const { s, a } = ayahOfDay(), text = s.ayat[a - 1];
-  const msg = "﴿ " + text + " ﴾\n" + TX("[سورة " + s.name + " · الآية " + a + "]", "[Surah " + snm(s) + " · Ayah " + a + "]") + "\n\n" + TX("من تطبيق المروة", "From the Almarwa app") + "\nhttps://osman667529.github.io/ALMARWAQR/";
+  const msg = "﴿ " + text + " ﴾\n" + TX("[سورة " + s.name + " · الآية " + a + "]", "[Surah " + snm(s) + " · Ayah " + a + "]") + "\n\n" + TX("من تطبيق المروة", "From the Almarwa app") + "\n\n" + TX("حمّل التطبيق (APK):", "Download the app (APK):") + "\n" + APK_URL;
   try { window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer"); } catch (e) { toast(TX("تعذر فتح واتساب", "Could not open WhatsApp")); }
 }
 async function shareAyahImage() {
@@ -2022,7 +2099,7 @@ let kh = cleanKh(store.get("kh", {}));
 const saveKh = () => store.set("kh", kh);
 const khRange = (i) => [Math.floor((i * 30) / kh.n) + 1, Math.floor(((i + 1) * 30) / kh.n)];
 const khName = (i) => kh.names[i] || TX("الشخص " + ar(i + 1), "Person " + (i + 1));
-const khText = () => TX("ختمة جماعية للقرآن الكريم 🌙", "Group Quran khatma 🌙") + "\n" + Array.from({ length: kh.n }, (_, i) => { const r = khRange(i); return (i + 1) + ". " + khName(i) + ": " + TX("الجزء ", "Juz ") + (r[0] === r[1] ? r[0] : r[0] + "–" + r[1]); }).join("\n") + "\n" + TX("تقبّل الله منا ومنكم ✨ (تطبيق المروة)", "May Allah accept from us all ✨ (Al-Marwa app)");
+const khText = () => TX("ختمة جماعية للقرآن الكريم 🌙", "Group Quran khatma 🌙") + "\n" + Array.from({ length: kh.n }, (_, i) => { const r = khRange(i); return (i + 1) + ". " + khName(i) + ": " + TX("الجزء ", "Juz ") + (r[0] === r[1] ? r[0] : r[0] + "–" + r[1]); }).join("\n") + "\n" + TX("تقبّل الله منا ومنكم ✨ (تطبيق المروة)", "May Allah accept from us all ✨ (Al-Marwa app)") + "\n" + TX("حمّل التطبيق (APK): ", "Download the app (APK): ") + APK_URL;
 function renderKhat() {
   const el = $("#khat"); if (!el) return;
   let h = '<div class="xh"><h3>' + TX("ختمة جماعية", "Group khatma") + "</h3><small>" + TX("وزّع الأجزاء على أصدقائك", "Split the juz among friends") + "</small></div>";
@@ -2114,9 +2191,10 @@ setInterval(applyWarm, 30000); applyWarm();
   const root = $("#gs"), inp = $("#gsq"), res = $("#gsr"), fab = $("#gsb");
   let t0 = 0;
   const lo = (x) => String(x).toLowerCase();
-  function syncFab() { const r = $("#reader"), hide = (r && !r.hidden) || root.classList.contains("on") || !$("#auth").hidden; fab.classList.toggle("hide", !!hide); }
+  function syncFab() { const r = $("#reader"), hide = (r && !r.hidden && !$("#v-quran").hidden) || root.classList.contains("on") || !$("#auth").hidden; fab.classList.toggle("hide", !!hide); }
   function open() { root.classList.add("on"); inp.placeholder = TX("ابحث في المصحف والأذكار والأسماء والصفحات…", "Search the Quran, adhkar, names and pages…"); $("#gsx").textContent = TX("إغلاق", "Close"); syncFab(); render(""); setTimeout(() => inp.focus(), 120); }
   function close() { root.classList.remove("on"); inp.blur(); syncFab(); }
+  window.__fabSync = syncFab;
   new MutationObserver(syncFab).observe($("#reader"), { attributes: true, attributeFilter: ["hidden"] });
   new MutationObserver(syncFab).observe($("#auth"), { attributes: true, attributeFilter: ["hidden"] });
   fab.addEventListener("click", open); $("#gsx").addEventListener("click", close);
@@ -2231,12 +2309,26 @@ setInterval(applyWarm, 30000); applyWarm();
   /* ---- recitation (everyayah.com, needs internet): gapless 2-player chain ---- */
   const REC = [
     ["Alafasy_128kbps", "مشاري العفاسي", "Mishary Alafasy", "مرتّل", "Murattal"],
+    ["qarafi", "عبد الله القرافي", "Abdullah Al-Qarafi", "السورة كاملة", "Full surah", "https://cdn.mp3quran.net/download/audio/abdullah-qarafi/r1/"],
     ["Minshawy_Murattal_128kbps", "محمد صديق المنشاوي", "Al-Minshawi", "مرتّل", "Murattal"],
     ["Minshawy_Mujawwad_192kbps", "المنشاوي (مجوّد)", "Al-Minshawi (Mujawwad)", "مجوّد", "Mujawwad"],
     ["Husary_128kbps", "محمود خليل الحصري", "Mahmoud Al-Husary", "مرتّل", "Murattal"],
+    ["Husary_Mujawwad_128kbps", "الحصري (مجوّد)", "Al-Husary (Mujawwad)", "مجوّد", "Mujawwad"],
     ["Abdul_Basit_Murattal_192kbps", "عبد الباسط عبد الصمد", "Abdul Basit", "مرتّل", "Murattal"],
+    ["Abdul_Basit_Mujawwad_128kbps", "عبد الباسط (مجوّد)", "Abdul Basit (Mujawwad)", "مجوّد", "Mujawwad"],
     ["Abdurrahmaan_As-Sudais_192kbps", "عبد الرحمن السديس", "Abdurrahman As-Sudais", "مرتّل", "Murattal"],
-    ["Maher_AlMuaiqly_64kbps", "ماهر المعيقلي", "Maher Al-Muaiqly", "مرتّل", "Murattal"]
+    ["Saood_ash-Shuraym_128kbps", "سعود الشريم", "Saud Ash-Shuraim", "مرتّل", "Murattal"],
+    ["MaherAlMuaiqly128kbps", "ماهر المعيقلي", "Maher Al-Muaiqly", "مرتّل", "Murattal"],
+    ["Hudhaify_128kbps", "علي الحذيفي", "Ali Al-Hudhaify", "مرتّل", "Murattal"],
+    ["Abu_Bakr_Ash-Shaatree_128kbps", "أبو بكر الشاطري", "Abu Bakr Ash-Shaatri", "مرتّل", "Murattal"],
+    ["Hani_Rifai_192kbps", "هاني الرفاعي", "Hani Ar-Rifai", "مرتّل", "Murattal"],
+    ["Ghamadi_40kbps", "سعد الغامدي (حجم صغير)", "Saad Al-Ghamdi (small size)", "مرتّل", "Murattal"],
+    ["Abdullah_Basfar_192kbps", "عبد الله بصفر", "Abdullah Basfar", "مرتّل", "Murattal"],
+    ["Abdullah_Matroud_128kbps", "عبد الله المطرود", "Abdullah Al-Matroud", "مرتّل", "Murattal"],
+    ["Muhammad_Ayyoub_128kbps", "محمد أيوب", "Muhammad Ayyub", "مرتّل", "Murattal"],
+    ["Yasser_Ad-Dussary_128kbps", "ياسر الدوسري", "Yasser Ad-Dosari", "مرتّل", "Murattal"],
+    ["Nasser_Alqatami_128kbps", "ناصر القطامي", "Nasser Al-Qatami", "مرتّل", "Murattal"],
+    ["Salah_Al_Budair_128kbps", "صلاح البدير", "Salah Al-Budair", "مرتّل", "Murattal"]
   ];
   let who = store.get("reciter", REC[0][0]); if (!REC.some((r) => r[0] === who)) who = REC[0][0];
   let auto = store.get("recauto", true) !== false;
@@ -2245,22 +2337,29 @@ setInterval(applyWarm, 30000); applyWarm();
   let on = false, idx = 0, seq = [], heard = 0, k = 0, tries = 0, wait = 0;
   const ico = $("#recIco"), PL = "M8 5v14l11-7z", PA = "M7 5h4v14H7zM13 5h4v14h-4z";
   const pad = (n, w) => String(n).padStart(w, "0");
-  const url = (f) => "https://everyayah.com/data/" + who + "/" + f + ".mp3";
+  const RB = {}; REC.forEach((r) => { if (r[5]) RB[r[0]] = r[5]; });
+  const url = (f) => urlOfW(f, who);
   function drawWho() { const b2 = $("#recWhoBtn"); if (b2) b2.querySelector("span").textContent = nameOf(who); const lb = $("#recAuto"); if (lb) { lb.classList.toggle("on", auto); lb.setAttribute("aria-pressed", String(auto)); } }
   function ui() { const en = window.__LANG === "en"; ico.setAttribute("d", on ? PA : PL); $("#recbar").classList.toggle("on", on); $("#recbar").classList.toggle("buf", on && !!wait);
     $("#recTxt").textContent = on ? (wait ? (en ? "Loading…" : "جارٍ التحميل…") : (en ? "Playing…" : "جارٍ الاستماع…")) : (en ? "Listen to the surah" : "استمع للسورة");
-    $("#recSub").textContent = on && seq[idx] && seq[idx].a ? (en ? "Ayah " : "الآية ") + seq[idx].a : (en ? "For those who can't read" : "للذي لا يستطيع القراءة"); drawWho(); }
+    $("#recSub").textContent = on && seq[idx] && seq[idx].a ? (en ? "Ayah " : "الآية ") + seq[idx].a : (on && seq[idx] && seq[idx].whole ? (en ? "Full surah" : "السورة كاملة") : (en ? "For those who can't read" : "للذي لا يستطيع القراءة")); drawWho(); }
   function mark(a) { $$(".ay.rec").forEach((e) => e.classList.remove("rec")); const el = a && $('.ay[data-a="' + a + '"]'); if (el) { el.classList.add("rec"); try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} } }
-  function pre(i) { const q = seq[i]; if (!q) return; const o = au[1 - k]; if (o.dataset.f !== q.f + who) { o.dataset.f = q.f + who; o.src = url(q.f); try { o.load(); } catch (e) {} } }
-  function play() {
+  const AC = "almarwa-audio", urlOfW = (f, w) => (RB[w] || ("https://everyayah.com/data/" + w + "/")) + f + ".mp3";
+  let tok = 0;
+  async function srcOf(x, f) {
+    try { if (window.caches) { const c = await caches.open(AC), m = await c.match(urlOfW(f, who)); if (m) { const bl = new Blob([await m.arrayBuffer()], { type: "audio/mpeg" }); if (x._u) URL.revokeObjectURL(x._u); x._u = URL.createObjectURL(bl); return x._u; } } } catch (e) {}
+    return url(f);
+  }
+  async function pre(i) { const q = seq[i]; if (!q) return; const o = au[1 - k], key = q.f + who; if (o.dataset.f === key) return; o.dataset.f = key; const sr = await srcOf(o, q.f); if (o.dataset.f !== key) return; o.src = sr; try { o.load(); } catch (e) {} }
+  async function play() {
     if (!on || !seq[idx]) { finish(); return; }
-    const q = seq[idx], x = au[k];
-    if (x.dataset.f !== q.f + who) { x.dataset.f = q.f + who; x.src = url(q.f); }
+    const q = seq[idx], x = au[k], key = q.f + who, my = ++tok;
+    if (x.dataset.f !== key) { x.dataset.f = key; const sr = await srcOf(x, q.f); if (my !== tok || !on) return; x.src = sr; }
     mark(q.a); ui(); pre(idx + 1);
-    const pr = x.play(); if (pr && pr.catch) pr.catch(() => { if (on) retry(); });
+    const pr = x.play(); if (pr && pr.catch) pr.catch(() => { if (on && my === tok) retry(); });
   }
   function retry() { if (!on) return; if (tries < 2) { tries++; const x = au[k]; x.dataset.f = ""; setTimeout(play, 600 * tries); } else { toast(window.__LANG === "en" ? "Audio needs internet" : "الصوت يحتاج اتصالًا بالإنترنت"); stop(); } }
-  function stop() { on = false; wait = 0; au.forEach((x) => { try { x.pause(); } catch (e) {} }); mark(0); ui(); }
+  function stop() { on = false; wait = 0; tok++; au.forEach((x) => { try { x.pause(); } catch (e) {} }); mark(0); ui(); }
   function finish() {
     if (heard >= 5) award("listen"); const i = SURAHS.findIndex((x) => x.id === cur);
     if (auto && on && SURAHS[i + 1] && !$("#reader").hidden) { openSurah(SURAHS[i + 1].id, 1); setTimeout(startSurah, 400); return; }
@@ -2271,12 +2370,14 @@ setInterval(applyWarm, 30000); applyWarm();
     x.addEventListener("ended", () => { if (n !== k || !on) return; if (seq[idx] && seq[idx].a) heard++; if (heard >= 5) award("listen"); idx++; tries = 0; wait = 0; k = 1 - k; play(); });
     x.addEventListener("error", () => { if (n === k && on) retry(); });
     x.addEventListener("waiting", () => { if (n === k && on) { wait = 1; ui(); } });
+    x.addEventListener("timeupdate", () => { if (n === k && on && seq[idx] && seq[idx].whole && x.currentTime > 20 && heard < 5) { heard = 5; award("listen"); } });
     x.addEventListener("playing", () => { if (n === k && wait) { wait = 0; ui(); } });
     x.addEventListener("stalled", () => { if (n === k && on) setTimeout(() => { if (on && wait && x.readyState < 3) { try { x.load(); x.play().catch(() => {}); } catch (e) {} } }, 5000); });
   });
   function startSurah() {
     const sd = cur && S[cur]; if (!sd) return; const n = +sd.n || +cur; if (!(n >= 1 && n <= 114)) return;
-    seq = []; if (sd.basmala && n !== 1 && n !== 9) seq.push({ f: "001001", a: 0 });
+    seq = []; if (RB[who]) { seq.push({ f: pad(n, 3), a: 0, whole: 1 }); au.forEach((x) => { x.dataset.f = ""; }); idx = 0; heard = 0; tries = 0; k = 0; on = true; play(); return; }
+    if (sd.basmala && n !== 1 && n !== 9) seq.push({ f: "001001", a: 0 });
     for (let i = (selAy || 1); i <= sd.ayat.length; i++) seq.push({ f: pad(n, 3) + pad(i, 3), a: i });
     au.forEach((x) => { x.dataset.f = ""; }); idx = 0; heard = 0; tries = 0; k = 0; on = true; play();
   }
@@ -2285,6 +2386,46 @@ setInterval(applyWarm, 30000); applyWarm();
     pick: (id) => { who = id; store.set("reciter", id); drawWho(); if (on) { au.forEach((x) => { x.dataset.f = ""; }); tries = 0; play(); } } }));
   $("#recAuto").addEventListener("click", () => { auto = !auto; store.set("recauto", auto); drawWho(); toast(auto ? (window.__LANG === "en" ? "Continues to the next surah" : "سيكمل للسورة التالية") : (window.__LANG === "en" ? "Stops at the end of the surah" : "سيتوقف عند نهاية السورة")); });
   drawWho();
+
+  /* ---- offline download manager ---- */
+  (function () {
+    const btn = $("#recDl"); let abort = null;
+    const T2 = (a, b) => (window.__LANG === "en" ? b : a);
+    const files = () => { const sd = cur && S[cur]; if (!sd) return []; const n = +sd.n || +cur; if (!(n >= 1 && n <= 114)) return []; if (RB[who]) return [pad(n, 3)]; const l = []; if (sd.basmala && n !== 1 && n !== 9) l.push("001001"); for (let i = 1; i <= sd.ayat.length; i++) l.push(pad(n, 3) + pad(i, 3)); return l; };
+    async function have(list) { try { const c = await caches.open(AC); const ks = new Set((await c.keys()).map((r) => r.url)); return list.filter((f) => ks.has(urlOfW(f, who))); } catch (e) { return []; } }
+    btn.addEventListener("click", async () => {
+      if (!window.caches) { toast(T2("المتصفح لا يدعم التخزين للاستماع بدون إنترنت", "This browser can't store audio offline")); return; }
+      const list = files(); if (!list.length) return;
+      const old = $("#shx"); if (old) old.remove();
+      const w = document.createElement("div"); w.id = "shx"; w.className = "shx"; w.dir = $("#app").dir || "rtl";
+      w.innerHTML = '<div class="shbk"></div><div class="shp"><i class="shg"></i><h3>' + T2("الاستماع بدون إنترنت", "Listen offline") + '</h3><div class="shl setl"><div class="dlcard"><b id="dlWho"></b><small id="dlSur"></small><div class="ptsbar"><i id="dlBar" style="width:0%"></i></div><p id="dlTxt"></p></div>' +
+        '<button type="button" class="shi" id="dlGo"><span class="sha">⬇</span><span class="shm"><b id="dlGoT"></b><small>' + T2("يفضّل الاتصال بشبكة واي فاي", "Wi-Fi recommended") + '</small></span></button>' +
+        '<button type="button" class="shi" id="dlDel"><span class="sha">🗑</span><span class="shm"><b>' + T2("حذف تحميل هذه السورة", "Delete this surah's download") + '</b></span></button>' +
+        '<p class="ptsnote" style="margin:4px 4px 0">' + T2("يُحفظ صوت هذا القارئ لهذه السورة على جهازك، وبعدها يعمل بدون إنترنت. حجم السور الطويلة قد يصل لعشرات الميجابايت، ويمكنك حذفه في أي وقت. قد يحذف المتصفح الملفات إذا امتلأت مساحة الجهاز.", "Saves this reciter's audio for this surah on your device so it plays without internet. Long surahs can reach tens of MB; delete anytime. The browser may evict files if the device runs low on space.") + '</p></div></div>';
+      document.body.appendChild(w); requestAnimationFrame(() => w.classList.add("on"));
+      const close = () => { if (abort) abort.abort(); w.classList.remove("on"); setTimeout(() => w.remove(), 320); };
+      const sd = S[cur]; w.querySelector("#dlWho").textContent = nameOf(who); w.querySelector("#dlSur").textContent = (window.__LANG === "en" ? snm(sd) : sd.name) + " · " + list.length + " " + T2("ملف", "files");
+      const draw = async (n) => { const got = n == null ? (await have(list)).length : n, pc = Math.round((got / list.length) * 100); w.querySelector("#dlBar").style.width = pc + "%"; w.querySelector("#dlTxt").textContent = got >= list.length ? T2("✓ متاحة بدون إنترنت", "✓ Available offline") : T2("المحمّل: ", "Downloaded: ") + got + " / " + list.length; w.querySelector("#dlGoT").textContent = abort ? T2("إلغاء", "Cancel") : (got >= list.length ? T2("مُحمّلة بالكامل", "Fully downloaded") : T2("تحميل السورة", "Download surah")); };
+      draw();
+      w.addEventListener("click", async (e) => {
+        if (e.target.classList.contains("shbk")) { close(); return; }
+        const b = e.target.closest(".shi"); if (!b) return;
+        if (b.id === "dlDel") { try { const c = await caches.open(AC); await Promise.all(list.map((f) => c.delete(urlOfW(f, who)))); } catch (x) {} draw(); toast(T2("تم الحذف", "Deleted")); return; }
+        if (b.id === "dlGo") {
+          if (abort) { abort.abort(); return; }
+          const got = await have(list); if (got.length >= list.length) return;
+          abort = new AbortController(); const sig = abort.signal; draw(got.length);
+          try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (x) {}
+          const c = await caches.open(AC), todo = list.filter((f) => !got.includes(f)); let done = got.length, fail = 0, i = 0;
+          const worker = async () => { while (i < todo.length && !sig.aborted && fail < 3) { const f = todo[i++]; try { const r = await fetch(urlOfW(f, who), { mode: "cors", signal: sig }); if (!r.ok) throw new Error("http"); await c.put(urlOfW(f, who), r); done++; draw(done); } catch (x) { if (sig.aborted) return; fail++; } } };
+          await Promise.all([worker(), worker(), worker()]);
+          const ab = sig.aborted; abort = null; draw();
+          if (!ab && fail >= 3) toast(T2("تعذّر التحميل. تأكد من الإنترنت أو جرّب قارئًا آخر.", "Download failed. Check your connection or try another reciter."));
+          else if (!ab) { toast(T2("تم التحميل. السورة تعمل الآن بدون إنترنت.", "Done. This surah now works offline.")); buzz(30); }
+        }
+      });
+    });
+  })();
 
   /* ---- city picker ---- */
   (function () {
@@ -2298,6 +2439,98 @@ setInterval(applyWarm, 30000); applyWarm();
     btn.addEventListener("click", () => sheet({ title: window.__LANG === "en" ? "Choose city" : "اختر المدينة", cur: String(cityIdx), items: CITIES.map((c, i) => ({ id: String(i), t: c.n, s: c.m === "egy" ? (window.__LANG === "en" ? "Egyptian Survey Authority" : "الهيئة المصرية للمساحة") : (window.__LANG === "en" ? "Umm al-Qura" : "أم القرى"), ic: "◉" })),
       pick: (id) => { sel.value = id; sel.dispatchEvent(new Event("change")); draw(); } }));
     sel.addEventListener("change", draw); draw();
+  })();
+
+  /* ---- reader settings ---- */
+  (function () {
+    const R = $("#reader"), root = document.documentElement;
+    const st = { lh: num(store.get("lh", 2.25), 1.7, 3.2, 2.25), ff: ["q", "c", "n"].includes(store.get("ff", "q")) ? store.get("ff", "q") : "q", pp: ["def", "ivory", "sepia", "black"].includes(store.get("pp", "def")) ? store.get("pp", "def") : "def", nums: store.get("nums", true) !== false };
+    function apply() { root.style.setProperty("--lh", st.lh); root.dataset.ff = st.ff; root.dataset.nums = st.nums ? "1" : "0"; R.dataset.pp = st.pp; }
+    apply();
+    $("#rSet").addEventListener("click", () => {
+      const en = window.__LANG === "en", T2 = (a, b) => (en ? b : a);
+      const old = $("#shx"); if (old) old.remove();
+      const w = document.createElement("div"); w.id = "shx"; w.className = "shx"; w.dir = root.dir;
+      const seg = (k, arr) => '<div class="sseg" data-k="' + k + '">' + arr.map((o) => '<button type="button" data-v="' + o[0] + '"' + '>' + o[1] + '</button>').join("") + '</div>';
+      w.innerHTML = '<div class="shbk"></div><div class="shp"><i class="shg"></i><h3>' + T2("إعدادات القراءة", "Reading settings") + '</h3><div class="shl setl">' +
+        '<div class="sprev"><span class="ayat" id="spv">﴿ بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴾</span></div>' +
+        '<label class="srow"><b>' + T2("حجم الخط", "Font size") + '<em id="sFsV"></em></b><input type="range" id="sFs" min="20" max="54" step="1"></label>' +
+        '<label class="srow"><b>' + T2("تباعد الأسطر", "Line spacing") + '<em id="sLhV"></em></b><input type="range" id="sLh" min="1.7" max="3.2" step="0.1"></label>' +
+        '<div class="srow"><b>' + T2("نوع الخط", "Font") + '</b>' + seg("ff", [["q", T2("أميري قرآن", "Amiri Quran")], ["c", T2("كايرو", "Cairo")], ["n", T2("نسخ", "Naskh")]]) + '</div>' +
+        '<div class="srow"><b>' + T2("لون الصفحة", "Page color") + '</b><div class="sseg pps" data-k="pp"><button type="button" data-v="def" class="p0"></button><button type="button" data-v="ivory" class="p1"></button><button type="button" data-v="sepia" class="p2"></button><button type="button" data-v="black" class="p3"></button></div></div>' +
+        '<div class="srow"><b>' + T2("وضع القراءة الليلي", "Night reading") + '</b>' + seg("warm", [["off", T2("متوقف", "Off")], ["auto", T2("تلقائي", "Auto")], ["on", T2("دائم", "On")]]) + '</div>' +
+        '<div class="srow"><b>' + T2("أرقام الآيات", "Ayah numbers") + '</b>' + seg("nums", [["1", T2("إظهار", "Show")], ["0", T2("إخفاء", "Hide")]]) + '</div>' +
+        '<button type="button" class="sreset" id="sRst">' + T2("استعادة الافتراضي", "Reset to default") + '</button></div></div>';
+      document.body.appendChild(w); requestAnimationFrame(() => w.classList.add("on"));
+      const close = () => { w.classList.remove("on"); setTimeout(() => w.remove(), 320); document.removeEventListener("keydown", kd); };
+      const kd = (e) => { if (e.key === "Escape") close(); }; document.addEventListener("keydown", kd);
+      const pv = w.querySelector("#spv"), fs = w.querySelector("#sFs"), lh = w.querySelector("#sLh");
+      const sync = () => { fs.value = fsVal(); lh.value = st.lh; w.querySelector("#sFsV").textContent = fsVal(); w.querySelector("#sLhV").textContent = (+st.lh).toFixed(1);
+        pv.style.fontSize = Math.min(fsVal(), 40) + "px"; pv.style.lineHeight = st.lh;
+        const cur2 = { ff: st.ff, pp: st.pp, warm: warm, nums: st.nums ? "1" : "0" }; w.querySelectorAll(".sseg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.v === cur2[g.dataset.k]))); };
+      sync();
+      fs.addEventListener("input", () => { store.set("fs", +fs.value); applyFs(); sync(); });
+      lh.addEventListener("input", () => { st.lh = +lh.value; store.set("lh", st.lh); apply(); sync(); });
+      w.addEventListener("click", (e) => {
+        if (e.target.classList.contains("shbk")) { close(); return; }
+        if (e.target.id === "sRst") { store.set("fs", 30); st.lh = 2.25; st.ff = "q"; st.pp = "def"; st.nums = true; store.set("lh", 2.25); store.set("ff", "q"); store.set("pp", "def"); store.set("nums", true); warm = "off"; store.set("warm", "off"); applyFs(); applyWarm(); apply(); sync(); return; }
+        const b2 = e.target.closest(".sseg button"); if (!b2) return; const k2 = b2.parentNode.dataset.k, v = b2.dataset.v; buzz(8);
+        if (k2 === "ff") { st.ff = v; store.set("ff", v); } else if (k2 === "pp") { st.pp = v; store.set("pp", v); } else if (k2 === "nums") { st.nums = v === "1"; store.set("nums", st.nums); } else if (k2 === "warm") { warm = v; store.set("warm", v); applyWarm(); }
+        apply(); sync();
+      });
+    });
+  })();
+
+  /* ---- app bar: back + global settings ---- */
+  (function () {
+    const bar = $("#appbar"), T2 = (a, b) => (window.__LANG === "en" ? b : a);
+    const NAMES_T = { home: ["المروة", "Al-Marwa"], quran: ["المصحف", "Mushaf"], adhkar: ["الأذكار", "Adhkar"], tasbih: ["السبحة", "Tasbih"], wird: ["الورد اليومي", "Daily wird"], dev: ["المطوّر", "Developer"], names: ["أسماء الله الحسنى", "99 Names"], pts: ["المسابقات", "Contest"] };
+    function upd() {
+      const r = $("#reader"), hide = (r && !r.hidden && !$("#v-quran").hidden) || ($("#auth") && !$("#auth").hidden) || ($("#splash") && document.body.contains($("#splash")));
+      bar.hidden = !!hide; document.body.classList.toggle("hasbar", !hide);
+      const t = NAMES_T[__curTab] || NAMES_T.home; $("#abTitle").textContent = T2(t[0], t[1]);
+      $("#abBack").style.visibility = __curTab === "home" && !(r && !r.hidden) ? "hidden" : "visible";
+    }
+    window.__barUpd = upd; bar.dir = $("#app").dir || "rtl";
+    new MutationObserver(upd).observe($("#reader"), { attributes: true, attributeFilter: ["hidden"] });
+    if ($("#auth")) new MutationObserver(upd).observe($("#auth"), { attributes: true, attributeFilter: ["hidden"] });
+    $("#abBack").addEventListener("click", () => { buzz(8); goBack(); });
+    setTimeout(upd, 100); setTimeout(upd, 4200);
+    $("#abSet").addEventListener("click", () => {
+      const old = $("#shx"); if (old) old.remove();
+      const en = window.__LANG === "en", root = document.documentElement, light = root.getAttribute("data-theme") === "light";
+      const w = document.createElement("div"); w.id = "shx"; w.className = "shx"; w.dir = $("#app").dir || "rtl";
+      const row = (id, ic, t, sub) => '<button type="button" class="shi" id="' + id + '"><span class="sha">' + ic + '</span><span class="shm"><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : "") + '</span></button>';
+      w.innerHTML = '<div class="shbk"></div><div class="shp"><i class="shg"></i><h3>' + T2("الإعدادات", "Settings") + '</h3><div class="shl setl">' +
+        '<div class="srow"><b>' + T2("اللغة", "Language") + '</b><div class="sseg" data-k="lang"><button type="button" data-v="ar">العربية</button><button type="button" data-v="en">English</button></div></div>' +
+        '<div class="srow"><b>' + T2("المظهر", "Theme") + '</b><div class="sseg" data-k="theme"><button type="button" data-v="dark">' + T2("داكن", "Dark") + '</button><button type="button" data-v="light">' + T2("فاتح", "Light") + '</button></div></div>' +
+        row("stAcc", "👤", T2("حسابي وخلفية التطبيق", "My account & background"), T2("الاسم والصورة والخلفية", "Name, avatar and background")) +
+        row("stNtf", "🔔", T2("تنبيهات الصلاة", "Prayer notifications"), T2("التنبيه والأذان والاهتزاز", "Alerts, adhan and vibration")) +
+        row("stRd", "📖", T2("إعدادات القراءة", "Reading settings"), T2("الخط والتباعد والصفحة والوضع الليلي", "Font, spacing, page and night mode")) +
+        row("stUp", "⟳", T2("التحقق من التحديثات", "Check for updates"), "") +
+        row("stSup", "🎧", T2("الدعم الفني", "Technical support"), T2("راسلنا على تيليجرام", "Message us on Telegram")) +
+        row("stAbout", "ℹ️", T2("عن التطبيق والمطوّر", "About & developer"), T2("المروة · الإصدار 28", "Al-Marwa · version 28")) +
+        row("stClr", "🗑", T2("مسح بيانات التطبيق", "Clear app data"), T2("يمسح التقدّم والإعدادات ويُبقي حسابك", "Clears progress and settings, keeps your account")) + '</div></div>';
+      document.body.appendChild(w); requestAnimationFrame(() => w.classList.add("on"));
+      const close = () => { w.classList.remove("on"); setTimeout(() => w.remove(), 320); };
+      const mark = () => w.querySelectorAll(".sseg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.v === (g.dataset.k === "lang" ? (en ? "en" : "ar") : (root.getAttribute("data-theme") === "light" ? "light" : "dark")))));
+      mark();
+      w.addEventListener("click", (e) => {
+        if (e.target.classList.contains("shbk")) { close(); return; }
+        const sg = e.target.closest(".sseg button");
+        if (sg) { const k = sg.parentNode.dataset.k, v = sg.dataset.v;
+          if (k === "lang" && v !== (en ? "en" : "ar")) { try { localStorage.setItem("ui_lang", v); } catch (x) {} location.reload(); return; }
+          if (k === "theme" && v !== (root.getAttribute("data-theme") === "light" ? "light" : "dark")) { $("#bTheme").click(); mark(); } return; }
+        const b = e.target.closest(".shi"); if (!b) return; buzz(8);
+        if (b.id === "stAcc") { close(); go("home"); setTimeout(() => { const c = $(".pcard"); if (c) c.click(); }, 450); }
+        else if (b.id === "stNtf") { close(); go("home"); setTimeout(() => { const n = $("#ntf"); if (n) n.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350); }
+        else if (b.id === "stRd") { close(); go("quran"); if (!cur) { openSurah("1"); } setTimeout(() => { const g = $("#rSet"); if (g) g.click(); }, 500); }
+        else if (b.id === "stUp") { close(); if (window.__chkUpd) window.__chkUpd(); toast(T2("جارٍ التحقق من التحديثات…", "Checking for updates…")); try { navigator.serviceWorker.getRegistration().then((r) => r ? r.update() : null).then(() => setTimeout(() => toast(T2("التطبيق محدّث. لو ظهر شريط التحديث اضغط عليه.", "You're up to date. If an update banner appears, tap it.")), 1500)).catch(() => {}); } catch (x) {} }
+        else if (b.id === "stSup") { close(); try { navigator.clipboard.writeText(T2(SUP_MSG, "Hello Eng! I have a problem and I'd like you to explain or fix it for me.")); } catch (x) {} window.open(supLink(), "_blank", "noopener,noreferrer"); }
+        else if (b.id === "stAbout") { close(); go("dev"); }
+        else if (b.id === "stClr") { if (window.confirm(T2("مسح تقدّمك وإعداداتك على هذا الجهاز؟ حسابك لن يُحذف.", "Clear your progress and settings on this device? Your account stays."))) { try { const keep = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(auth_|prof_|ui_lang|ui_theme|onb_done)/.test(k)) keep.push([k, localStorage.getItem(k)]); } localStorage.clear(); keep.forEach((x) => localStorage.setItem(x[0], x[1])); } catch (x) {} location.reload(); } }
+      });
+    });
   })();
 })();
 
@@ -2430,15 +2663,61 @@ setInterval(tickHome, 1000);
     } catch (x) { busy(false); bad("المتصفح لا يدعم التشفير هنا. افتح الرابط من Chrome أو Safari عبر HTTPS."); }
   });
   if (FB) A("aFine").textContent = "تسجيل الدخول آمن عبر Firebase، وكلمة مرورك لا يراها أحد. تقدر تسترجعها من (نسيت كلمة المرور). التطبيق نفسه يشتغل بدون إنترنت بعد الدخول.";
-  setMode("in");
+  { let want = ""; try { want = localStorage.getItem("auth_want") || ""; localStorage.removeItem("auth_want"); } catch (e) {} setMode(want === "up" ? "up" : "in"); }
   const sess = window.__SESS;
   if (!sess) { box.hidden = false; document.getElementById("app").hidden = true; document.querySelector(".tabs").hidden = true; return; }
   const row = A("acct"); if (!row) return;
   const who = document.createElement("span"), btn = document.createElement("button"); btn.type = "button";
-  who.textContent = sess.guest ? "أنت تتصفح كضيف" : "مرحبًا، " + sess.name;
-  btn.textContent = sess.guest ? "تسجيل الدخول" : "تسجيل الخروج";
-  btn.addEventListener("click", () => { try { localStorage.removeItem("auth_session"); } catch (e) {} location.reload(); });
-  row.append(who, btn);
+  const en = window.__LANG === "en", T2 = (a, b) => (en ? b : a);
+  const BGS = [["الزمرد", "Emerald", "#0d4630", "#07160f"], ["الليل", "Midnight", "#0c2a5c", "#060d1d"], ["الملكي", "Royal", "#3a1670", "#0d0619"], ["العنابي", "Ruby", "#5e1220", "#14050a"], ["الفحمي", "Charcoal", "#2a2a2e", "#050506"], ["المحيط", "Ocean", "#0b5560", "#04141a"]];
+  const AVS = ["🌙", "⭐", "🕌", "📖", "🤲", "🌿", "🕋", "🌹", "🦋", "🦅", "🌸", "☀️"];
+  const PK = "prof_" + String(sess.id || "g").slice(0, 60);
+  const gp = () => { try { const v = JSON.parse(localStorage.getItem(PK) || "{}"); return { bg: Math.max(0, Math.min(5, +v.bg | 0)), av: Math.max(0, Math.min(AVS.length - 1, +v.av | 0)), name: typeof v.name === "string" ? v.name.slice(0, 30) : "" }; } catch (e) { return { bg: 0, av: 0, name: "" }; } };
+  const sp = (o) => { try { localStorage.setItem(PK, JSON.stringify(o)); } catch (e) {} };
+  const applyBg = () => { document.documentElement.dataset.bg = sess.guest ? "0" : String(gp().bg); };
+  applyBg();
+  const first = (n) => String(n || "").trim().split(/\s+/)[0] || "";
+  function draw() {
+    row.innerHTML = ""; row.className = "acct pw";
+    const c = document.createElement("button"); c.type = "button";
+    if (sess.guest) {
+      c.className = "pcard guest";
+      c.innerHTML = '<span class="pav">👤</span><span class="pmid"><b>' + T2("أنت تتصفح كضيف", "Browsing as a guest") + '</b><small>' + T2("أنشئ حسابًا لتحفظ تقدّمك وتختار اسمك وخلفيتك", "Create an account to save progress, pick your name and background") + '</small></span><span class="pgo">' + T2("إنشاء حساب", "Sign up") + '</span>';
+      c.addEventListener("click", () => { try { localStorage.setItem("auth_want", "up"); localStorage.removeItem("auth_session"); } catch (e) {} location.reload(); });
+    } else {
+      const p = gp(), nm = p.name || sess.name, b = BGS[p.bg];
+      c.className = "pcard"; c.style.setProperty("--c1", b[2]); c.style.setProperty("--c2", b[3]);
+      c.innerHTML = '<span class="pav">' + AVS[p.av] + '</span><span class="pmid"><b>' + T2("أهلًا ", "Hello ") + escH(first(nm)) + '</b><small>' + T2("اضغط لتعديل اسمك وخلفيتك", "Tap to edit your name and background") + '</small></span>';
+      c.addEventListener("click", edit);
+    }
+    row.appendChild(c);
+  }
+  function edit() {
+    const p = gp(); let bg = p.bg, av = p.av;
+    const w = document.createElement("div"); w.className = "shx"; w.dir = document.documentElement.dir;
+    w.innerHTML = '<div class="shbk"></div><div class="shp"><i class="shg"></i><h3>' + T2("حسابي", "My account") + '</h3><div class="shl pf">' +
+      '<label>' + T2("الاسم", "Name") + '<input id="pfN" maxlength="30" autocomplete="off"></label>' +
+      '<div><b style="font-size:.9rem">' + T2("الصورة", "Avatar") + '</b><div class="pgrid" id="pfA" style="margin-top:6px">' + AVS.map((a, i) => '<button type="button" data-i="' + i + '">' + a + '</button>').join("") + '</div></div>' +
+      '<div><b style="font-size:.9rem">' + T2("خلفية التطبيق", "App background") + '</b><div class="pgrid bgs" id="pfB" style="margin-top:6px">' + BGS.map((x, i) => '<button type="button" data-i="' + i + '" style="background:linear-gradient(135deg,' + x[2] + ',' + x[3] + ')">' + T2(x[0], x[1]) + '</button>').join("") + '</div></div>' +
+      '<div class="pbtns"><button type="button" id="pfOut">' + T2("تسجيل الخروج", "Sign out") + '</button><button type="button" class="sv" id="pfSv">' + T2("حفظ", "Save") + '</button></div></div></div>';
+    document.body.appendChild(w); requestAnimationFrame(() => w.classList.add("on"));
+    const close = () => { w.classList.remove("on"); setTimeout(() => w.remove(), 320); };
+    const nI = w.querySelector("#pfN"); nI.value = p.name || sess.name || "";
+    const mark = () => { w.querySelectorAll("#pfA button").forEach((b) => b.classList.toggle("on", +b.dataset.i === av)); w.querySelectorAll("#pfB button").forEach((b) => b.classList.toggle("on", +b.dataset.i === bg)); document.documentElement.dataset.bg = String(bg); };
+    mark();
+    w.addEventListener("click", (e) => {
+      if (e.target.classList.contains("shbk")) { applyBg(); close(); return; }
+      const a = e.target.closest("#pfA button"), b2 = e.target.closest("#pfB button");
+      if (a) { av = +a.dataset.i; mark(); } else if (b2) { bg = +b2.dataset.i; mark(); }
+      if (e.target.id === "pfOut") { try { localStorage.removeItem("auth_session"); } catch (x) {} location.reload(); }
+      if (e.target.id === "pfSv") {
+        const nm = nI.value.trim().slice(0, 30) || sess.name; sp({ bg: bg, av: av, name: nm });
+        try { const se = JSON.parse(localStorage.getItem("auth_session") || "null"); if (se) { se.name = nm; localStorage.setItem("auth_session", JSON.stringify(se)); } const us = JSON.parse(localStorage.getItem("auth_users") || "{}"); if (us && us[sess.id]) { us[sess.id].name = nm; localStorage.setItem("auth_users", JSON.stringify(us)); } } catch (x) {}
+        sess.name = nm; applyBg(); draw(); close();
+      }
+    });
+  }
+  draw();
 })();
 </script>
 
@@ -2462,11 +2741,18 @@ setInterval(tickHome, 1000);
     if (shown) return; shown = true;
     var d = document.createElement("div"); d.id = "upd"; d.setAttribute("role", "status"); d.setAttribute("dir", "rtl");
     d.innerHTML = '<div class="in"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="tx"><strong>تحديث جديد للمروة</strong><small>مميزات وتحسينات جاهزة لك</small></span><button class="go" type="button">تحديث الآن</button><button class="x" type="button" aria-label="لاحقًا">\u2715</button></div>';
-    d.querySelector(".go").addEventListener("click", function () { location.reload(); });
+    d.querySelector(".go").addEventListener("click", function () { apply(); });
     d.querySelector(".x").addEventListener("click", function () { d.hidden = true; });
     document.body.appendChild(d);
   }
-  navigator.serviceWorker.addEventListener("controllerchange", function () { if (had) show(); had = true; });
+  var BUILD = (document.querySelector('meta[name="build"]') || {}).content || "", t0 = Date.now(), pend = false, hid = 0, busy = false;
+  function apply() { if (busy) return; busy = true; try { navigator.serviceWorker.getRegistration().then(function (r) { return r && r.update(); }).catch(function () {}); } catch (e) {} setTimeout(function () { location.reload(); }, 450); }
+  function found() { if (pend) return; pend = true; if (Date.now() - t0 < 9000) apply(); else show(); }
+  function check() { if (!navigator.onLine) return; try { fetch(location.pathname + "?__v=" + Date.now(), { cache: "no-store", credentials: "omit" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) { var m = t.match(/<meta name="build" content="([^"]*)"/); if (m && BUILD && m[1] !== BUILD) found(); }).catch(function () {}); } catch (e) {} }
+  window.__chkUpd = check;
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { hid = Date.now(); return; } if (pend && hid && Date.now() - hid > 60000) apply(); else check(); });
+  setTimeout(check, 1500); setInterval(check, 900000);
+  navigator.serviceWorker.addEventListener("controllerchange", function () { if (had) found(); had = true; });
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("sw.js").then(function (r) {
       var up = function () { try { r.update().catch(function () {}); } catch (e) {} };
