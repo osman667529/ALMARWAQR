@@ -1,5 +1,5 @@
 <!doctype html><html><head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1kb7d0FXGhk/W5O0X9Nmx1IbREtzj0q8l7RNDzH6Wn0=' 'sha256-8hnAptIT9hCBEMFlll3DGr8KsoDW3RkXsfK39nMRYy8=' 'sha256-gg6iywEyGQssr3Vm5T4l09/WQ82lTBIjx4gR84e4IRA=' 'sha256-rBIzMgfHT12v8Iwl9OwINZcurfxYoEZSX3pPWtbgTY8=' 'sha256-qt7ElqSBEDw0KFyqaiBQx44rYnNf7oVi0NmWH9P5nTU=' 'sha256-fXaWK5FlhuHJwgRQIDm5QS/e0F9i/TF50MQytKecC3M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' https://everyayah.com; connect-src 'self' https://api.alquran.cloud https://identitytoolkit.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1kb7d0FXGhk/W5O0X9Nmx1IbREtzj0q8l7RNDzH6Wn0=' 'sha256-ILUhRyRxcl9zL1D/PEObHhguOp4ao3O/N2vIrurzkY0=' 'sha256-gg6iywEyGQssr3Vm5T4l09/WQ82lTBIjx4gR84e4IRA=' 'sha256-rBIzMgfHT12v8Iwl9OwINZcurfxYoEZSX3pPWtbgTY8=' 'sha256-qt7ElqSBEDw0KFyqaiBQx44rYnNf7oVi0NmWH9P5nTU=' 'sha256-fXaWK5FlhuHJwgRQIDm5QS/e0F9i/TF50MQytKecC3M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' https://everyayah.com; connect-src 'self' https://api.alquran.cloud https://identitytoolkit.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="fb-key" content="">
 <link rel="manifest" href="manifest.json">
@@ -662,6 +662,53 @@ html[data-theme="light"] .pk, html[data-theme="light"] .pz { background: #fffaf0
 #tabs a svg { transition: transform .3s cubic-bezier(.3,1.6,.5,1); } #tabs a.on svg { transform: translateY(-2px) scale(1.15); }
 .q, .ct, .chip, .btn { transition: transform .18s ease, box-shadow .25s ease, border-color .25s; } .q:active, .ct:active, .chip:active, .btn:active { transform: scale(.96); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* ===== v24: better motion ===== */
+.view:not([hidden]) { animation: viewin2 .5s cubic-bezier(.22,.9,.25,1) backwards; }
+@keyframes viewin2 { from { opacity: 0; transform: translateX(var(--dx, 0px)) translateY(10px) scale(.985); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.view:not([hidden]) > * { animation: itemin .6s cubic-bezier(.22,.9,.25,1) backwards; }
+.view:not([hidden]) > *:nth-child(1) { animation-delay: .04s; } .view:not([hidden]) > *:nth-child(2) { animation-delay: .09s; } .view:not([hidden]) > *:nth-child(3) { animation-delay: .14s; } .view:not([hidden]) > *:nth-child(4) { animation-delay: .19s; } .view:not([hidden]) > *:nth-child(5) { animation-delay: .24s; } .view:not([hidden]) > *:nth-child(n+6) { animation-delay: .29s; }
+@keyframes itemin { from { opacity: 0; transform: translateY(22px) scale(.97); } to { opacity: 1; transform: none; } }
+#quick .q { animation: itemin .55s cubic-bezier(.22,.9,.25,1) backwards; }
+#quick .q:nth-child(1) { animation-delay: .1s; } #quick .q:nth-child(2) { animation-delay: .16s; } #quick .q:nth-child(3) { animation-delay: .22s; } #quick .q:nth-child(4) { animation-delay: .28s; } #quick .q:nth-child(5) { animation-delay: .34s; } #quick .q:nth-child(n+6) { animation-delay: .4s; }
+.dh, .nmlist button, .pk, .pz { animation-fill-mode: backwards; }
+.tabs nav { position: relative; }
+.tind { position: absolute; z-index: 0; top: 6px; bottom: 6px; border-radius: 16px; pointer-events: none; opacity: 0; background: linear-gradient(165deg, rgba(244,220,155,.28), rgba(217,178,95,.08)); box-shadow: inset 0 0 0 1px rgba(244,220,155,.35), 0 4px 14px rgba(217,178,95,.18); transition: left .45s cubic-bezier(.3,1.35,.45,1), width .45s cubic-bezier(.3,1.35,.45,1), opacity .25s; }
+.tind.show { opacity: 1; }
+html[data-theme="light"] .tind { background: linear-gradient(165deg, rgba(217,178,95,.4), rgba(217,178,95,.12)); box-shadow: inset 0 0 0 1px rgba(138,101,19,.35); }
+.tabs nav.hasind a.on { background: none !important; box-shadow: none !important; }
+.tabs a { z-index: 1; }
+.tabs a:active svg { transform: scale(.85); }
+.tabs a.on svg { animation: tabpop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes tabpop { 0% { transform: translateY(4px) scale(.7); } 100% { transform: translateY(-2px) scale(1.15); } }
+.tap { transition: transform .12s cubic-bezier(.3,1.5,.5,1); } .tap:active { transform: scale(.94); }
+.tap.pop::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--gold-hi); animation: tapring .6s ease-out forwards; pointer-events: none; }
+@keyframes tapring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
+#toast { transition: opacity .3s, transform .45s cubic-bezier(.3,1.5,.5,1); }
+.btn, .chip, .q, .ct { will-change: transform; }
+
+/* ===== v26: pickers ===== */
+.shx { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+.shx .shbk { position: absolute; inset: 0; background: rgba(2,8,5,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s; pointer-events: auto; }
+.shx .shp { position: relative; width: min(100%, 520px); max-height: 78vh; display: flex; flex-direction: column; padding: 10px 14px calc(env(safe-area-inset-bottom, 0px) + 16px); border-radius: 28px 28px 0 0; border: 1px solid var(--line); border-bottom: 0; background: linear-gradient(180deg, #11302400, #0b1f17), #0b1f17; background: linear-gradient(180deg, rgba(20,56,40,.98), rgba(8,22,16,.99)); color: #f3ead7; box-shadow: 0 -20px 60px rgba(0,0,0,.55), 0 0 40px rgba(217,178,95,.12); transform: translateY(105%); transition: transform .45s cubic-bezier(.22,1.1,.3,1); pointer-events: auto; }
+.shx.on .shbk { opacity: 1; } .shx.on .shp { transform: none; }
+.shg { display: block; width: 44px; height: 5px; margin: 2px auto 10px; border-radius: 9px; background: rgba(217,178,95,.45); }
+.shp h3 { margin: 0 4px 10px; font-family: var(--font-display); font-size: 1.45rem; color: var(--gold-hi); }
+.shl { overflow-y: auto; display: grid; gap: 8px; padding: 2px 0 4px; -webkit-overflow-scrolling: touch; }
+.shi { display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; padding: 11px 12px; border-radius: 18px; border: 1px solid rgba(217,178,95,.16); background: rgba(255,255,255,.04); color: inherit; font: inherit; cursor: pointer; animation: itemin .45s cubic-bezier(.22,.9,.25,1) backwards; transition: transform .15s, background .25s, border-color .25s; }
+.shi:active { transform: scale(.97); }
+.sha { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 1.35rem; color: var(--gold-hi); background: radial-gradient(circle at 30% 25%, rgba(217,178,95,.35), rgba(217,178,95,.08)); border: 1px solid rgba(217,178,95,.4); }
+.shm { flex: 1; min-width: 0; display: flex; flex-direction: column; } .shm b { font-weight: 600; font-size: 1rem; } .shm small { color: #9db3a6; font-size: .78rem; }
+.shc { opacity: 0; transform: scale(.4); color: #2b1d04; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: linear-gradient(145deg, #fff2c4, #d9b25f); transition: all .3s cubic-bezier(.3,1.6,.5,1); }
+.shi.on { border-color: var(--gold); background: linear-gradient(90deg, rgba(217,178,95,.2), rgba(217,178,95,.05)); box-shadow: 0 0 20px rgba(217,178,95,.2); } .shi.on .shc { opacity: 1; transform: none; } .shi.on .sha { background: linear-gradient(145deg, #fff2c4, #d9b25f); color: #2b1d04; }
+.citybtn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; background: linear-gradient(135deg, rgba(217,178,95,.14), rgba(14,33,26,.85)); color: var(--ivory); font: inherit; font-size: .95rem; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.25); transition: transform .15s, box-shadow .25s; }
+.citybtn:active { transform: scale(.95); } .citybtn svg { width: 16px; height: 16px; color: var(--gold); flex: none; } .citybtn .chev { width: 14px; height: 14px; opacity: .8; }
+html[data-theme="light"] .citybtn { background: linear-gradient(135deg, rgba(217,178,95,.3), rgba(255,253,246,.95)); color: #3b2f12; }
+.recwho { display: inline-flex; align-items: center; gap: 5px; max-width: 128px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; background: rgba(217,178,95,.12); color: var(--gold-hi); font: inherit; font-size: .78rem; cursor: pointer; transition: transform .15s; } .recwho:active { transform: scale(.94); }
+.recwho span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .recwho svg { width: 13px; height: 13px; flex: none; }
+.recauto { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-soft); background: transparent; color: var(--muted); cursor: pointer; transition: all .25s; } .recauto svg { width: 18px; height: 18px; } .recauto.on { color: #2b1d04; background: linear-gradient(145deg, #fff2c4, #d9b25f); border-color: var(--gold); }
+.recbar.buf .recplay { animation: pulse 1s ease-in-out infinite; }
+html[data-theme="light"] .shx .shp { background: linear-gradient(180deg, #fffaf0, #f4ead0); color: #2f2410; } html[data-theme="light"] .shi { background: rgba(255,255,255,.7); } html[data-theme="light"] .shm small { color: #6b5a30; }
 </style>
 
 <div class="pattern" aria-hidden="true"></div>
@@ -801,7 +848,7 @@ html[data-theme="light"] .pk, html[data-theme="light"] .pz { background: #fffaf0
       <div class="recbar" id="recbar">
         <button class="recplay" id="recPlay" type="button" aria-label="استماع للسورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="recIco" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
         <div class="recmid"><b id="recTxt">استمع للسورة</b><small id="recSub">للذي لا يستطيع القراءة</small></div>
-        <select id="recWho" aria-label="القارئ"><option value="Alafasy_128kbps">مشاري العفاسي</option><option value="Husary_128kbps">محمود الحصري</option><option value="Abdul_Basit_Murattal_192kbps">عبد الباسط عبد الصمد</option></select>
+        <button class="recwho" id="recWhoBtn" type="button" aria-label="القارئ"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="recauto on" id="recAuto" type="button" aria-pressed="true" aria-label="تشغيل متواصل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
         <div class="recbars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="paper" id="paper"></div>
@@ -1551,8 +1598,17 @@ $("#kReset").addEventListener("click", () => {
 
 /* ============ router ============ */
 const TABS = ["home", "quran", "adhkar", "tasbih", "wird", "dev", "names", "pts"];
+let __ti = 0;
+function moveInd() {
+  const nav = $("#tabs"), on = nav && nav.querySelector("a.on"); if (!nav) return;
+  let ind = nav.querySelector(".tind"); if (!ind) { ind = document.createElement("span"); ind.className = "tind"; ind.setAttribute("aria-hidden", "true"); nav.insertBefore(ind, nav.firstChild); }
+  if (!on) { ind.classList.remove("show"); nav.classList.remove("hasind"); return; }
+  ind.style.left = on.offsetLeft + "px"; ind.style.width = on.offsetWidth + "px"; ind.classList.add("show"); nav.classList.add("hasind");
+}
+window.addEventListener("resize", () => moveInd());
 function go(tab) {
   if (!TABS.includes(tab)) tab = "home";
+  { const ni = TABS.indexOf(tab), rtl = document.documentElement.dir !== "ltr"; document.documentElement.style.setProperty("--dx", ((ni >= __ti ? 1 : -1) * (rtl ? -1 : 1) * 28) + "px"); __ti = ni; }
   TABS.forEach((t) => { $("#v-" + t).hidden = t !== tab; });
   $$("#tabs a").forEach((a) => { const on = a.dataset.tab === tab; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (location.hash.slice(1) !== tab) { try { history.replaceState(null, "", "#" + tab); } catch (e) { location.hash = tab; } }
@@ -1564,6 +1620,7 @@ function go(tab) {
   if (tab === "pts" && window.__renderPts) window.__renderPts();
   if (tab === "tasbih") { renderTas(); if (typeof renderAch === "function") renderAch(); }
   if (tab === "wird") { renderWird(); if (typeof renderKhat === "function") renderKhat(); }
+  moveInd();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 $("#tabs").addEventListener("click", (e) => {
@@ -1996,7 +2053,8 @@ $("#khat").addEventListener("click", (e) => {
   else if (a === "end") { if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = TX("اضغط مرة أخرى للتأكيد", "Tap again to confirm"); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = TX("إنهاء", "End"); } }, 3000); return; } kh = cleanKh({}); }
   saveKh(); renderKhat();
 });
-const _tapEl = $("#tap"); if (_tapEl) _tapEl.addEventListener("click", () => setTimeout(() => { if (typeof renderAch === "function") renderAch(); }, 50));
+const _tapEl = $("#tap"); if (_tapEl) _tapEl.addEventListener("click", () => { _tapEl.classList.remove("pop"); void _tapEl.offsetWidth; _tapEl.classList.add("pop"); });
+if (_tapEl) _tapEl.addEventListener("click", () => setTimeout(() => { if (typeof renderAch === "function") renderAch(); }, 50));
 
 /* ============ 99 names of Allah ============ */
 const NAMES = [["الرحمن", "واسع الرحمة بجميع خلقه", "The Most Gracious"], ["الرحيم", "المتفضل برحمته على المؤمنين", "The Most Merciful"], ["الملك", "المالك لكل شيء والمتصرف فيه", "The King"], ["القدوس", "المنزّه عن كل نقص وعيب", "The Most Holy"], ["السلام", "السالم من كل عيب ومصدر السلامة", "The Source of Peace"], ["المؤمن", "المصدّق لرسله والمؤمّن لعباده", "The Giver of Security"], ["المهيمن", "الرقيب الشاهد على كل شيء", "The Guardian"], ["العزيز", "الغالب الذي لا يُقهر", "The Almighty"], ["الجبار", "الذي يجبر الكسر ويقهر كل شيء بعظمته", "The Compeller"], ["المتكبر", "المتعالي عن صفات الخلق", "The Supreme"], ["الخالق", "المقدّر لكل شيء قبل إيجاده", "The Creator"], ["البارئ", "الموجد للخلق على غير مثال", "The Maker"], ["المصوّر", "الذي صوّر المخلوقات كيف شاء", "The Fashioner"], ["الغفار", "كثير المغفرة للذنوب", "The Ever-Forgiving"], ["القهار", "الغالب لكل شيء", "The Subduer"], ["الوهاب", "كثير العطاء بلا مقابل", "The Bestower"], ["الرزاق", "المتكفل بأرزاق جميع الخلق", "The Provider"], ["الفتاح", "فاتح أبواب الرزق والرحمة والحكم", "The Opener"], ["العليم", "الذي أحاط علمه بكل شيء", "The All-Knowing"], ["القابض", "الذي يقبض الرزق والأرواح بحكمته", "The Withholder"], ["الباسط", "الذي يبسط الرزق لمن يشاء", "The Expander"], ["الخافض", "الذي يخفض الجبابرة والمتكبرين", "The Abaser"], ["الرافع", "الذي يرفع المؤمنين والصالحين", "The Exalter"], ["المعز", "الذي يعطي العزة لمن يشاء", "The Giver of Honor"], ["المذل", "الذي يذل من يشاء بعدله", "The Giver of Dishonor"], ["السميع", "يسمع كل صوت وإن خفي", "The All-Hearing"], ["البصير", "يرى كل شيء ولو دقّ", "The All-Seeing"], ["الحكم", "الفاصل بين الخلق بالحق", "The Judge"], ["العدل", "المنزّه عن الظلم", "The Utterly Just"], ["اللطيف", "الرفيق بعباده العالم بخفايا الأمور", "The Subtle"], ["الخبير", "العالم ببواطن الأمور", "The All-Aware"], ["الحليم", "الذي لا يعجل بالعقوبة", "The Forbearing"], ["العظيم", "ذو العظمة والجلال", "The Magnificent"], ["الغفور", "كثير الستر والمغفرة", "The Great Forgiver"], ["الشكور", "يجازي على القليل بالكثير", "The Appreciative"], ["العلي", "المتعالي فوق خلقه", "The Most High"], ["الكبير", "ذو الكبرياء والعظمة", "The Most Great"], ["الحفيظ", "يحفظ كل شيء ولا يغيب عنه شيء", "The Preserver"], ["المقيت", "الموصل القوت إلى كل مخلوق", "The Sustainer"], ["الحسيب", "الكافي الذي يحاسب عباده", "The Reckoner"], ["الجليل", "ذو الجلال والعظمة", "The Majestic"], ["الكريم", "كثير الخير والعطاء", "The Generous"], ["الرقيب", "الحافظ المطّلع على كل شيء", "The Watchful"], ["المجيب", "الذي يجيب دعاء من دعاه", "The Responsive"], ["الواسع", "واسع الفضل والعلم والرحمة", "The All-Encompassing"], ["الحكيم", "الذي يضع الأمور في مواضعها", "The Wise"], ["الودود", "المحب لعباده الصالحين", "The Loving"], ["المجيد", "ذو المجد والكرم الواسع", "The Glorious"], ["الباعث", "الذي يبعث الخلق يوم القيامة", "The Resurrector"], ["الشهيد", "الحاضر الذي لا يغيب عنه شيء", "The Witness"], ["الحق", "الثابت الذي لا شك في وجوده", "The Truth"], ["الوكيل", "المتكفل بأمور عباده", "The Trustee"], ["القوي", "صاحب القدرة التامة", "The Most Strong"], ["المتين", "شديد القوة الذي لا يلحقه ضعف", "The Firm"], ["الولي", "الناصر والمتولي لأمور المؤمنين", "The Protecting Friend"], ["الحميد", "المستحق للحمد والثناء", "The Praiseworthy"], ["المحصي", "الذي أحصى كل شيء عددًا", "The Counter"], ["المبدئ", "الذي بدأ الخلق من العدم", "The Originator"], ["المعيد", "الذي يعيد الخلق بعد الموت", "The Restorer"], ["المحيي", "واهب الحياة", "The Giver of Life"], ["المميت", "الذي يقدّر الموت على من يشاء", "The Taker of Life"], ["الحي", "الدائم الحياة الذي لا يموت", "The Ever-Living"], ["القيوم", "القائم بنفسه المقيم لغيره", "The Self-Sustaining"], ["الواجد", "الذي لا يعجزه شيء ولا يفوته مطلوب", "The Finder"], ["الماجد", "ذو المجد الواسع والكرم", "The Noble"], ["الواحد", "المنفرد في ذاته وصفاته", "The One"], ["الأحد", "الذي لا شريك له ولا نظير", "The Unique"], ["الصمد", "الذي يُقصد في الحوائج", "The Eternal Refuge"], ["القادر", "الذي لا يعجزه شيء", "The Capable"], ["المقتدر", "بالغ القدرة", "The Omnipotent"], ["المقدّم", "الذي يقدّم من يشاء", "The Expediter"], ["المؤخّر", "الذي يؤخّر من يشاء", "The Delayer"], ["الأول", "الذي ليس قبله شيء", "The First"], ["الآخر", "الذي ليس بعده شيء", "The Last"], ["الظاهر", "الذي ظهر فوق كل شيء", "The Manifest"], ["الباطن", "العالم بالخفايا والمحتجب عن الأبصار", "The Hidden"], ["الوالي", "المتصرف في شؤون الخلق", "The Governor"], ["المتعالي", "المنزّه عن صفات الخلق", "The Self-Exalted"], ["البر", "كثير الإحسان والخير", "The Source of Goodness"], ["التواب", "يقبل التوبة ويغفر لعبده", "The Accepter of Repentance"], ["المنتقم", "يعاقب من عصاه بعدله", "The Avenger"], ["العفو", "يتجاوز عن السيئات ويمحوها", "The Pardoner"], ["الرؤوف", "شديد الرحمة والرأفة", "The Compassionate"], ["مالك الملك", "المتصرف في ملكه كيف يشاء", "Master of the Kingdom"], ["ذو الجلال والإكرام", "صاحب العظمة والفضل", "Lord of Majesty and Generosity"], ["المقسط", "العادل في حكمه", "The Equitable"], ["الجامع", "يجمع الخلق ليوم القيامة", "The Gatherer"], ["الغني", "الذي لا يحتاج إلى أحد", "The Self-Sufficient"], ["المغني", "الذي يغني من يشاء من عباده", "The Enricher"], ["المانع", "الذي يمنع ما يشاء بحكمته", "The Preventer"], ["الضار", "الذي يقدّر الضر لحكمة", "The Distresser"], ["النافع", "الذي يقدّر النفع لمن يشاء", "The Benefactor"], ["النور", "منوّر السماوات والأرض وهادي القلوب", "The Light"], ["الهادي", "الذي يهدي القلوب إلى الحق", "The Guide"], ["البديع", "الذي أبدع الخلق على غير مثال", "The Incomparable Originator"], ["الباقي", "الدائم الذي لا يفنى", "The Everlasting"], ["الوارث", "الباقي بعد فناء الخلق", "The Inheritor"], ["الرشيد", "الذي يرشد الخلق إلى مصالحهم", "The Guide to the Right Path"], ["الصبور", "الذي لا يعاجل بالعقوبة", "The Patient"]];
@@ -2156,30 +2214,91 @@ setInterval(applyWarm, 30000); applyWarm();
   });
   setTimeout(() => award("visit"), 1500);
 
-  /* ---- recitation (everyayah.com, needs internet) ---- */
-  const A = new Audio(); A.preload = "auto"; let on = false, idx = 0, seq = [], heard = 0;
+  /* ---- sheet picker (shared by reciters + cities) ---- */
+  function sheet(o) {
+    const old = $("#shx"); if (old) old.remove();
+    const w = document.createElement("div"); w.id = "shx"; w.className = "shx"; w.dir = document.documentElement.dir; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
+    w.innerHTML = '<div class="shbk"></div><div class="shp"><i class="shg"></i><h3>' + escH(o.title) + '</h3><div class="shl">' + o.items.map((it, i) =>
+      '<button type="button" class="shi' + (it.id === o.cur ? " on" : "") + '" data-id="' + escH(String(it.id)) + '" style="animation-delay:' + Math.min(i, 12) * 35 + 'ms"><span class="sha">' + escH(it.ic || "") + '</span><span class="shm"><b>' + escH(it.t) + '</b>' + (it.s ? '<small>' + escH(it.s) + '</small>' : "") + '</span><span class="shc">✓</span></button>').join("") + '</div></div>';
+    document.body.appendChild(w); requestAnimationFrame(() => w.classList.add("on"));
+    const close = () => { w.classList.remove("on"); setTimeout(() => w.remove(), 320); document.removeEventListener("keydown", kd); };
+    const kd = (e) => { if (e.key === "Escape") close(); }; document.addEventListener("keydown", kd);
+    w.addEventListener("click", (e) => { if (e.target.classList.contains("shbk")) { close(); return; } const b2 = e.target.closest(".shi"); if (!b2) return; buzz(10); o.pick(b2.dataset.id); close(); });
+    const on = w.querySelector(".shi.on"); if (on) setTimeout(() => { try { on.scrollIntoView({ block: "center" }); } catch (e) {} }, 60);
+  }
+  window.__sheet = sheet;
+
+  /* ---- recitation (everyayah.com, needs internet): gapless 2-player chain ---- */
+  const REC = [
+    ["Alafasy_128kbps", "مشاري العفاسي", "Mishary Alafasy", "مرتّل", "Murattal"],
+    ["Minshawy_Murattal_128kbps", "محمد صديق المنشاوي", "Al-Minshawi", "مرتّل", "Murattal"],
+    ["Minshawy_Mujawwad_192kbps", "المنشاوي (مجوّد)", "Al-Minshawi (Mujawwad)", "مجوّد", "Mujawwad"],
+    ["Husary_128kbps", "محمود خليل الحصري", "Mahmoud Al-Husary", "مرتّل", "Murattal"],
+    ["Abdul_Basit_Murattal_192kbps", "عبد الباسط عبد الصمد", "Abdul Basit", "مرتّل", "Murattal"],
+    ["Abdurrahmaan_As-Sudais_192kbps", "عبد الرحمن السديس", "Abdurrahman As-Sudais", "مرتّل", "Murattal"],
+    ["Maher_AlMuaiqly_64kbps", "ماهر المعيقلي", "Maher Al-Muaiqly", "مرتّل", "Murattal"]
+  ];
+  let who = store.get("reciter", REC[0][0]); if (!REC.some((r) => r[0] === who)) who = REC[0][0];
+  let auto = store.get("recauto", true) !== false;
+  const nameOf = (id) => { const r = REC.find((x) => x[0] === id) || REC[0]; return window.__LANG === "en" ? r[2] : r[1]; };
+  const au = [new Audio(), new Audio()]; au.forEach((x) => { x.preload = "auto"; });
+  let on = false, idx = 0, seq = [], heard = 0, k = 0, tries = 0, wait = 0;
   const ico = $("#recIco"), PL = "M8 5v14l11-7z", PA = "M7 5h4v14H7zM13 5h4v14h-4z";
   const pad = (n, w) => String(n).padStart(w, "0");
-  function ui() { const en = window.__LANG === "en"; ico.setAttribute("d", on ? PA : PL); $("#recbar").classList.toggle("on", on);
-    $("#recTxt").textContent = on ? (en ? "Playing…" : "جارٍ الاستماع…") : (en ? "Listen to the surah" : "استمع للسورة"); $("#recSub").textContent = on && seq[idx] ? (en ? "Ayah " : "الآية ") + (seq[idx].a || "") : (en ? "For those who can't read" : "للذي لا يستطيع القراءة"); }
+  const url = (f) => "https://everyayah.com/data/" + who + "/" + f + ".mp3";
+  function drawWho() { const b2 = $("#recWhoBtn"); if (b2) b2.querySelector("span").textContent = nameOf(who); const lb = $("#recAuto"); if (lb) { lb.classList.toggle("on", auto); lb.setAttribute("aria-pressed", String(auto)); } }
+  function ui() { const en = window.__LANG === "en"; ico.setAttribute("d", on ? PA : PL); $("#recbar").classList.toggle("on", on); $("#recbar").classList.toggle("buf", on && !!wait);
+    $("#recTxt").textContent = on ? (wait ? (en ? "Loading…" : "جارٍ التحميل…") : (en ? "Playing…" : "جارٍ الاستماع…")) : (en ? "Listen to the surah" : "استمع للسورة");
+    $("#recSub").textContent = on && seq[idx] && seq[idx].a ? (en ? "Ayah " : "الآية ") + seq[idx].a : (en ? "For those who can't read" : "للذي لا يستطيع القراءة"); drawWho(); }
   function mark(a) { $$(".ay.rec").forEach((e) => e.classList.remove("rec")); const el = a && $('.ay[data-a="' + a + '"]'); if (el) { el.classList.add("rec"); try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} } }
+  function pre(i) { const q = seq[i]; if (!q) return; const o = au[1 - k]; if (o.dataset.f !== q.f + who) { o.dataset.f = q.f + who; o.src = url(q.f); try { o.load(); } catch (e) {} } }
   function play() {
-    if (!on || !seq[idx]) { stop(true); return; }
-    A.src = "https://everyayah.com/data/" + $("#recWho").value + "/" + seq[idx].f + ".mp3"; mark(seq[idx].a); ui();
-    A.play().catch(() => { toast(window.__LANG === "en" ? "Can't play audio. Check your internet." : "تعذّر تشغيل الصوت. تأكد من الإنترنت."); stop(); });
+    if (!on || !seq[idx]) { finish(); return; }
+    const q = seq[idx], x = au[k];
+    if (x.dataset.f !== q.f + who) { x.dataset.f = q.f + who; x.src = url(q.f); }
+    mark(q.a); ui(); pre(idx + 1);
+    const pr = x.play(); if (pr && pr.catch) pr.catch(() => { if (on) retry(); });
   }
-  function stop(fin) { on = false; try { A.pause(); } catch (e) {} mark(0); ui(); if (fin === true && heard >= 5) award("listen"); }
+  function retry() { if (!on) return; if (tries < 2) { tries++; const x = au[k]; x.dataset.f = ""; setTimeout(play, 600 * tries); } else { toast(window.__LANG === "en" ? "Audio needs internet" : "الصوت يحتاج اتصالًا بالإنترنت"); stop(); } }
+  function stop() { on = false; wait = 0; au.forEach((x) => { try { x.pause(); } catch (e) {} }); mark(0); ui(); }
+  function finish() {
+    if (heard >= 5) award("listen"); const i = SURAHS.findIndex((x) => x.id === cur);
+    if (auto && on && SURAHS[i + 1] && !$("#reader").hidden) { openSurah(SURAHS[i + 1].id, 1); setTimeout(startSurah, 400); return; }
+    stop();
+  }
   window.__recStop = () => { stop(); };
-  A.addEventListener("ended", () => { if (seq[idx] && seq[idx].a) heard++; if (heard >= 5) award("listen"); idx++; play(); });
-  A.addEventListener("error", () => { if (on) { toast(window.__LANG === "en" ? "Audio needs internet" : "الصوت يحتاج اتصالًا بالإنترنت"); stop(); } });
-  $("#recPlay").addEventListener("click", () => {
-    if (on) { stop(); return; }
+  au.forEach((x, n) => {
+    x.addEventListener("ended", () => { if (n !== k || !on) return; if (seq[idx] && seq[idx].a) heard++; if (heard >= 5) award("listen"); idx++; tries = 0; wait = 0; k = 1 - k; play(); });
+    x.addEventListener("error", () => { if (n === k && on) retry(); });
+    x.addEventListener("waiting", () => { if (n === k && on) { wait = 1; ui(); } });
+    x.addEventListener("playing", () => { if (n === k && wait) { wait = 0; ui(); } });
+    x.addEventListener("stalled", () => { if (n === k && on) setTimeout(() => { if (on && wait && x.readyState < 3) { try { x.load(); x.play().catch(() => {}); } catch (e) {} } }, 5000); });
+  });
+  function startSurah() {
     const sd = cur && S[cur]; if (!sd) return; const n = +sd.n || +cur; if (!(n >= 1 && n <= 114)) return;
     seq = []; if (sd.basmala && n !== 1 && n !== 9) seq.push({ f: "001001", a: 0 });
-    let from = selAy || 1; for (let i = from; i <= sd.ayat.length; i++) seq.push({ f: pad(n, 3) + pad(i, 3), a: i });
-    idx = 0; heard = 0; on = true; play();
-  });
-  $("#recWho").addEventListener("change", () => { if (on) { play(); } });
+    for (let i = (selAy || 1); i <= sd.ayat.length; i++) seq.push({ f: pad(n, 3) + pad(i, 3), a: i });
+    au.forEach((x) => { x.dataset.f = ""; }); idx = 0; heard = 0; tries = 0; k = 0; on = true; play();
+  }
+  $("#recPlay").addEventListener("click", () => { if (on) { stop(); return; } startSurah(); });
+  $("#recWhoBtn").addEventListener("click", () => sheet({ title: window.__LANG === "en" ? "Choose reciter" : "اختر القارئ", cur: who, items: REC.map((r) => ({ id: r[0], t: window.__LANG === "en" ? r[2] : r[1], s: window.__LANG === "en" ? r[4] : r[3], ic: (window.__LANG === "en" ? r[2] : r[1]).charAt(0) })),
+    pick: (id) => { who = id; store.set("reciter", id); drawWho(); if (on) { au.forEach((x) => { x.dataset.f = ""; }); tries = 0; play(); } } }));
+  $("#recAuto").addEventListener("click", () => { auto = !auto; store.set("recauto", auto); drawWho(); toast(auto ? (window.__LANG === "en" ? "Continues to the next surah" : "سيكمل للسورة التالية") : (window.__LANG === "en" ? "Stops at the end of the surah" : "سيتوقف عند نهاية السورة")); });
+  drawWho();
+
+  /* ---- city picker ---- */
+  (function () {
+    const lb = $(".citysel"), sel = $("#city"); if (!lb || !sel) return;
+    const btn = document.createElement("button"); btn.type = "button"; btn.id = "cityBtn"; btn.className = "citybtn"; btn.setAttribute("aria-label", "المدينة");
+    btn.innerHTML = lb.querySelector("svg").outerHTML + '<span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    lb.replaceWith(btn);
+    const keep = document.createElement("div"); keep.hidden = true; keep.appendChild(sel); document.body.appendChild(keep);
+    const draw = () => { const n = CITIES[cityIdx].n; btn.querySelector("span").textContent = n; };
+    const en = (n) => { try { const m = window.__tr && window.__tr(n); return m || n; } catch (e) { return n; } };
+    btn.addEventListener("click", () => sheet({ title: window.__LANG === "en" ? "Choose city" : "اختر المدينة", cur: String(cityIdx), items: CITIES.map((c, i) => ({ id: String(i), t: c.n, s: c.m === "egy" ? (window.__LANG === "en" ? "Egyptian Survey Authority" : "الهيئة المصرية للمساحة") : (window.__LANG === "en" ? "Umm al-Qura" : "أم القرى"), ic: "◉" })),
+      pick: (id) => { sel.value = id; sel.dispatchEvent(new Event("change")); draw(); } }));
+    sel.addEventListener("change", draw); draw();
+  })();
 })();
 
 applyFs();
