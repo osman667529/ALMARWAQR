@@ -52,6 +52,7 @@ jobs:
       - name: 6. بناء ملف الـ APK
         run: |
           cd android
+          echo -e "\nconfigurations.all { resolutionStrategy { force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22', 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22', 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22' } }" >> app/build.gradle
           chmod +x gradlew
           ./gradlew assembleDebug
 
