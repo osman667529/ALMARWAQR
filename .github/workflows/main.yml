@@ -41,11 +41,11 @@ jobs:
           '
           npx cap add android
 
-      - name: 5. تركيب أيقونة التطبيق (إن وجدت باسم icon.png)
+- name: 5. تركيب أيقونة التطبيق
         run: |
-          if [ -f "icon.png" ]; then
+          if [ -f "icons/icon-512.png" ]; then
             mkdir -p assets
-            cp icon.png assets/icon-only.png
+            cp icons/icon-512.png assets/icon-only.png
             npx capacitor-assets generate --android
           fi
 
