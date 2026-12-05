@@ -2,7 +2,7 @@
    - يخزّن التطبيق ليعمل بدون إنترنت (الصفحة تُجلب من الشبكة أولًا ثم من الكاش)
    - يفحص مواعيد التنبيهات في الخلفية (periodicsync) كمحاولة إضافية
    - يفتح التطبيق عند الضغط على التنبيه */
-const CACHE = "almarwa-app-v42";
+const CACHE = "almarwa-app-v47";
 const KEEP = [CACHE, "almarwa-quran-v1", "almarwa-sched", "almarwa-fonts", "almarwa-audio"];
 const CORE = ["./", "index.html", "manifest.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 /* ملفات اختيارية: لو مش موجودة التثبيت مش بيفشل */
@@ -11,13 +11,13 @@ const OPTIONAL = ["quran.json", "fonts.css", "adhan.mp3"];
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await Promise.all(CORE.map((u) => c.add(u).catch(() => {})));
+    await Promise.all(CORE.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {})));
     await Promise.all(OPTIONAL.map((u) => c.add(u).catch(() => {})));
     try {
       const r = await fetch("precache.json", { cache: "no-store" });
       if (r.ok) { const list = await r.json(); if (Array.isArray(list)) await Promise.all(list.filter((u) => typeof u === "string" && !u.startsWith("http")).map((u) => c.add(u).catch(() => {}))); }
     } catch (err) {}
-    await self.skipWaiting();
+    /* لا نفعّل النسخة الجديدة تلقائيًا: ننتظر ضغط المستخدم على «تحديث الآن» */
   })());
 });
 
@@ -47,17 +47,13 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (url.origin !== self.location.origin) return;
-  /* الصفحات: الشبكة أولًا عشان التحديثات توصل، وإلا من الكاش */
+  /* الصفحات: من الكاش أولًا (النسخة المثبّتة) وتتغيّر فقط عند ضغط «تحديث الآن»؛ وإن لم توجد في الكاش فمن الشبكة */
   if (req.mode === "navigate") {
     e.respondWith((async () => {
-      try {
-        const r = await fetch(req);
-        if (r && r.ok) { const c = await caches.open(CACHE); c.put("index.html", r.clone()).catch(() => {}); }
-        return r;
-      } catch (err) {
-        const c = await caches.open(CACHE);
-        return (await c.match("index.html")) || (await c.match("./")) || new Response("غير متصل", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-      }
+      const c = await caches.open(CACHE);
+      const hit = (await c.match("index.html")) || (await c.match("./"));
+      if (hit) return hit;
+      try { return await fetch(req); } catch (err) { return new Response("غير متصل", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }); }
     })());
     return;
   }
@@ -94,7 +90,7 @@ async function checkSchedule() {
   } catch (e) {}
 }
 self.addEventListener("periodicsync", (e) => { if (e.tag === "prayer-check") e.waitUntil(checkSchedule()); });
-self.addEventListener("message", (e) => { if (e.data === "check") e.waitUntil(checkSchedule()); });
+self.addEventListener("message", (e) => { if (e.data === "check") e.waitUntil(checkSchedule()); if (e.data === "skip") self.skipWaiting(); });
 
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
