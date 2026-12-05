@@ -1,9 +1,9 @@
 <!doctype html><html><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TSnXYeE2iQM/2nTfUeuclHNFR3zcQafIdo4euM3PPy0=' 'sha256-tXFjBXT6i2fbI3OtC48DmFAoIQGVlBl0Y+AWY6XFMv0=' 'sha256-ZbOzLljEbKudvTi8ikCdnjdI+XsuBxK1Hhr4YUn1Q/0=' 'sha256-ZwfQT/i6D3cDq6QU+crfFwQrGUGJUxXqdI0Scqkh29w=' 'sha256-tECxueuggs8KTlnMEVMAeYD8WSoKcacAzlZSPWKmIAA=' 'sha256-rnMAuEhOIJJ7J7IqHCQ+UgXP72pfdsHlSzB+NjspOuI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://everyayah.com https://cdn.mp3quran.net; connect-src 'self' https://everyayah.com https://cdn.mp3quran.net https://api.alquran.cloud https://identitytoolkit.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TSnXYeE2iQM/2nTfUeuclHNFR3zcQafIdo4euM3PPy0=' 'sha256-VucsH6NFF4NgEolHTsmVo7BuWxqgYLaxGpXeYxNVgrk=' 'sha256-eDWFLOvuvCJLyU/WxZAKz54/DCHaHTUylD2Vpy1LABk=' 'sha256-ZwfQT/i6D3cDq6QU+crfFwQrGUGJUxXqdI0Scqkh29w=' 'sha256-tECxueuggs8KTlnMEVMAeYD8WSoKcacAzlZSPWKmIAA=' 'sha256-wb36oOhGOW1NhLX7b5DtBvm86G/r7CNN63rloN1YgZQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: https://everyayah.com https://cdn.mp3quran.net https://archive.org https://*.us.archive.org; connect-src 'self' https://everyayah.com https://cdn.mp3quran.net https://api.alquran.cloud https://identitytoolkit.googleapis.com https://archive.org https://*.us.archive.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="build" content="v36">
+<meta name="build" content="v42">
 <meta name="fb-key" content="">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#06100c">
@@ -155,6 +155,9 @@ h1, h2, h3, p { margin: 0; }
 .rbar h2 { flex: 1; min-width: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--gold-hi); text-align: center; line-height: 1.3; }
 .ibtn { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--gold-hi); font-family: var(--font-label); font-weight: 700; }
 .ibtn svg { width: 20px; height: 20px; }
+.ibtn { position: relative; }
+.ibtn .bdg { position: absolute; top: -5px; inset-inline-start: -5px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: #1b1305; font: 700 .62rem/18px var(--font, inherit); text-align: center; display: none; }
+.ibtn.on .bdg { display: block; } .ibtn#rSleep.on { border-color: var(--gold); box-shadow: 0 0 12px rgba(217,178,95,.35); }
 .paper { border: 1px solid var(--line); border-radius: 20px; padding: 20px 14px 26px; background: linear-gradient(180deg, rgba(14,33,26,.92), rgba(8,20,15,.92)); box-shadow: inset 0 0 0 5px rgba(8,20,15,.92), inset 0 0 0 6px var(--line-soft); }
 .surahhead { text-align: center; padding: 8px 0 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
 .surahhead .frame { width: 100%; max-width: 360px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: linear-gradient(90deg, rgba(217,178,95,.04), rgba(217,178,95,.16), rgba(217,178,95,.04)); }
@@ -569,10 +572,10 @@ html[data-theme="light"] .nmday b, html[data-theme="light"] .nm b { color: #6e4f
 .avatar.photo svg { position: absolute; top: -27px; left: 50%; transform: translateX(-50%); width: 50px; z-index: 2; }
 
 /* ===== global search ===== */
-#gsb { position: fixed; z-index: 45; inset-inline-start: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(244,220,155,.6); background: linear-gradient(145deg, #f4dc9b, #c99a3c); color: #2a1e04; box-shadow: 0 10px 28px rgba(0,0,0,.5), 0 0 0 5px rgba(217,178,95,.14), inset 0 1px 0 rgba(255,255,255,.55); cursor: pointer; transition: transform .25s cubic-bezier(.3,.9,.3,1.3), opacity .25s; animation: gsin .6s 3.9s cubic-bezier(.2,.9,.3,1.3) both; -webkit-tap-highlight-color: transparent; }
-#gsb svg { width: 25px; height: 25px; }
-#gsb:active { transform: scale(.9); }
-#gsb.hide { opacity: 0 !important; transform: scale(.6) !important; pointer-events: none !important; animation: none !important; }
+#gsb, #ast { position: fixed; z-index: 45; inset-inline-start: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(244,220,155,.6); background: linear-gradient(145deg, #f4dc9b, #c99a3c); color: #2a1e04; box-shadow: 0 10px 28px rgba(0,0,0,.5), 0 0 0 5px rgba(217,178,95,.14), inset 0 1px 0 rgba(255,255,255,.55); cursor: pointer; transition: transform .25s cubic-bezier(.3,.9,.3,1.3), opacity .25s; animation: gsin .6s 3.9s cubic-bezier(.2,.9,.3,1.3) both; -webkit-tap-highlight-color: transparent; }
+#gsb svg, #ast svg { width: 25px; height: 25px; }
+#gsb:active, #ast:active { transform: scale(.9); }
+#gsb.hide, #ast.hide { opacity: 0 !important; transform: scale(.6) !important; pointer-events: none !important; animation: none !important; }
 @keyframes gsin { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
 #gs { position: fixed; inset: 0; z-index: 1500; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px 0; background: rgba(3, 9, 6, .94); opacity: 0; pointer-events: none; transform: translateY(18px); transition: opacity .25s, transform .3s cubic-bezier(.2,.8,.3,1); }
 #gs.on { opacity: 1; pointer-events: auto; transform: none; }
@@ -804,7 +807,10 @@ html[data-theme="light"] .dlcard { background: rgba(255,255,255,.6); }
 .curt.big .lt.l { left: clamp(30px, 11vw, 66px); } .curt.big .lt.r { right: clamp(30px, 11vw, 66px); }
 .curt.big .arch { width: 230px; margin-left: -115px; height: 34px; top: 20px; }
 html[data-bg="1"] .curt .dr { filter: hue-rotate(70deg); } html[data-bg="2"] .curt .dr { filter: hue-rotate(120deg); } html[data-bg="3"] .curt .dr { filter: hue-rotate(205deg); } html[data-bg="4"] .curt .dr { filter: grayscale(1) brightness(.7); } html[data-bg="5"] .curt .dr { filter: hue-rotate(35deg); }
-.curt:not(.big) { opacity: var(--cf, 1); }
+.curt:not(.big) { opacity: var(--cf, 1); will-change: opacity; }
+.curt:not(.big) .dr.l { translate: calc((1 - var(--cf, 1)) * -70%) 0; } .curt:not(.big) .dr.r { translate: calc((1 - var(--cf, 1)) * 70%) 0; }
+.curt:not(.big) .lt { translate: 0 calc((1 - var(--cf, 1)) * -46px); scale: calc(.86 + .14 * var(--cf, 1)); }
+.curt:not(.big) .val, .curt:not(.big) .arch { translate: 0 calc((1 - var(--cf, 1)) * -34px); }
 html[data-theme="light"] .curt:not(.big) { opacity: calc(.4 * var(--cf, 1)); }
 html.lite .curt *, html.lite .curt *::after { animation: none !important; }
 html.lite .curt .lt { filter: none; }
@@ -825,6 +831,75 @@ html.lite .curt .lt { filter: none; }
 html[data-theme="light"] .dial .tap { background: transparent; box-shadow: none; }
 .dial .tap::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(217,178,95,.10), transparent 70%); }
 html.lite .dial .bd.new { animation: none; }
+
+/* ---- settings + city picker ---- */
+.sthd { display: flex; align-items: center; gap: 12px; padding: 4px 4px 12px; margin-bottom: 4px; border-bottom: 1px solid rgba(217,178,95,.18); }
+.sthd img { width: 48px; height: 48px; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.4), 0 0 0 1px rgba(217,178,95,.4); }
+.sthd h3 { margin: 0; } .sthd small { color: #9db3a6; font-size: .8rem; }
+.setl { display: flex; flex-direction: column; } .setl > * { flex: none; }
+.setl .sgh { margin: 10px 6px 2px; font-family: var(--font-label); font-size: .82rem; font-weight: 600; letter-spacing: .06em; color: var(--gold); }
+.setl .sgrp { border: 1px solid rgba(217,178,95,.2); border-radius: 20px; background: rgba(255,255,255,.035); overflow: hidden; display: grid; }
+.setl .sgrp > * + * { border-top: 1px solid rgba(217,178,95,.12); }
+.setl .sgrp .srow { padding: 12px 14px; }
+.setl .sgrp .shi { border: 0; border-radius: 0; background: transparent; animation: none; box-shadow: none; }
+.setl .sgrp .shi:active { background: rgba(217,178,95,.1); transform: none; }
+.setl .sgrp .sha { width: 38px; height: 38px; } .setl .sgrp .sha svg { width: 20px; height: 20px; }
+.sgc { font-style: normal; font-size: 1.5rem; color: var(--gold); opacity: .7; line-height: 1; }
+.setl .dng .sha { color: #ff9a8a; border-color: rgba(255,120,100,.45); background: radial-gradient(circle at 30% 25%, rgba(255,120,100,.28), rgba(255,120,100,.06)); } .setl .dng .shm b { color: #ffb4a8; }
+html[data-theme="light"] .setl .sgrp { background: rgba(255,255,255,.6); }
+.cps .shp { max-height: 86vh; height: 86vh; }
+.cps .cnote { margin: -6px 4px 8px; color: #9db3a6; font-size: .76rem; display: block; }
+.csr { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 46px; border-radius: 16px; border: 1px solid rgba(217,178,95,.3); background: rgba(255,255,255,.05); margin-bottom: 8px; }
+.csr svg { width: 18px; height: 18px; color: var(--gold); flex: none; } .csr input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; font-size: 1rem; }
+.csr:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217,178,95,.18); }
+.cchips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; flex: none; } .cchips::-webkit-scrollbar { display: none; }
+.cchip { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(217,178,95,.3); background: rgba(255,255,255,.05); color: inherit; font: inherit; font-size: .82rem; cursor: pointer; white-space: nowrap; }
+.cchip:active { background: linear-gradient(145deg, #fff2c4, #d9b25f); color: #2b1d04; }
+.cps .shl { flex: 1; min-height: 0; align-content: start; position: relative; }
+.cps .shi { animation: none; padding: 9px 11px; } .cps .sha { width: 38px; height: 38px; font-size: 1.1rem; }
+.cgh { position: sticky; top: 0; z-index: 2; margin: 6px 0 0; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-label); font-size: .88rem; font-weight: 600; color: var(--gold-hi); background: linear-gradient(180deg, var(--bg2, #0e211a) 70%, transparent); }
+.cgh em { font-style: normal; font-size: .72rem; padding: 1px 8px; border-radius: 99px; background: rgba(217,178,95,.15); color: var(--gold); }
+.cnone { text-align: center; opacity: .7; padding: 30px 0; }
+html[data-theme="light"] .cgh { background: linear-gradient(180deg, #f4ead0 70%, transparent); }
+
+/* ---- Al-Marwa assistant ---- */
+#ast { bottom: calc(env(safe-area-inset-bottom, 0px) + 160px); border-color: rgba(244,220,155,.65); background: radial-gradient(circle at 30% 25%, #2f9a6d, #0f4a33 70%); color: #f9e7b0; animation-delay: 4.2s; }
+#ast::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid rgba(244,220,155,.5); animation: astp 2.6s ease-out infinite; }
+@keyframes astp { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+html.lite #ast::after { animation: none; display: none; }
+.astp { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: radial-gradient(90% 40% at 50% 0, rgba(20,110,72,.35), transparent 70%), var(--bg, #06140e); transform: translateY(14px); opacity: 0; transition: transform .3s cubic-bezier(.2,.9,.3,1), opacity .25s; }
+.astp.on { transform: none; opacity: 1; }
+.asth { display: flex; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px 12px; border-bottom: 1px solid rgba(217,178,95,.22); background: rgba(8,28,20,.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.astt { flex: 1; min-width: 0; display: grid; gap: 2px; } .astt b { font-family: var(--font-label); font-size: 1.1rem; color: var(--gold-hi, #f4dc9b); }
+.astt small { display: flex; align-items: center; gap: 6px; color: #9db3a6; font-size: .76rem; } .astt small i { width: 7px; height: 7px; border-radius: 50%; background: #3ddc97; box-shadow: 0 0 8px #3ddc97; }
+.astlogo { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; color: #2a1e04; background: linear-gradient(145deg, #f4dc9b, #c99a3c); box-shadow: 0 4px 14px rgba(0,0,0,.4); } .astlogo svg { width: 22px; height: 22px; }
+.astl { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 6px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+.am { max-width: 88%; display: grid; gap: 8px; animation: amin .3s cubic-bezier(.2,.9,.3,1.2) both; } .am.me { align-self: flex-start; } .am.bot { align-self: flex-end; }
+@keyframes amin { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.amt { padding: 11px 14px; border-radius: 18px; line-height: 1.85; font-size: .98rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.am.bot .amt { background: rgba(255,255,255,.06); border: 1px solid rgba(217,178,95,.22); border-end-end-radius: 6px; }
+.am.me .amt { background: linear-gradient(145deg, #f4dc9b, #cfa244); color: #2a1e04; font-weight: 600; border-end-start-radius: 6px; }
+.amt.typing { display: flex; gap: 5px; padding: 15px 18px; } .amt.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold, #d9b25f); animation: adot 1s ease-in-out infinite; } .amt.typing i:nth-child(2) { animation-delay: .15s; } .amt.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes adot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+.aab { display: flex; flex-wrap: wrap; gap: 6px; } .aabtn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--gold, #d9b25f); background: rgba(217,178,95,.12); color: var(--gold-hi, #f4dc9b); font: inherit; font-size: .86rem; cursor: pointer; } .aabtn:active { transform: scale(.96); }
+.astsg { display: flex; gap: 6px; overflow-x: auto; padding: 6px 14px; scrollbar-width: none; flex: none; } .astsg::-webkit-scrollbar { display: none; }
+.ascp { flex: none; padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(217,178,95,.3); background: rgba(255,255,255,.05); color: inherit; font: inherit; font-size: .82rem; cursor: pointer; white-space: nowrap; } .ascp:active { background: rgba(217,178,95,.2); }
+.astf { display: flex; gap: 8px; padding: 6px 14px 4px; }
+.astf input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border-radius: 24px; border: 1px solid rgba(217,178,95,.35); background: rgba(255,255,255,.06); color: inherit; font: inherit; font-size: 1rem; outline: 0; } .astf input:focus { border-color: var(--gold, #d9b25f); box-shadow: 0 0 0 3px rgba(217,178,95,.18); }
+.astsend { width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; color: #2a1e04; background: linear-gradient(145deg, #f4dc9b, #c99a3c); box-shadow: 0 6px 16px rgba(0,0,0,.4); } .astsend svg { width: 22px; height: 22px; } [dir="rtl"] .astsend svg { transform: scaleX(-1); }
+.astn { margin: 0; padding: 2px 14px calc(env(safe-area-inset-bottom, 0px) + 10px); text-align: center; font-size: .72rem; color: #8aa396; }
+html[data-theme="light"] .astp { background: radial-gradient(90% 40% at 50% 0, rgba(20,110,72,.18), transparent 70%), #f7efd9; } html[data-theme="light"] .asth { background: rgba(247,239,217,.85); } html[data-theme="light"] .am.bot .amt { background: rgba(255,255,255,.7); }
+
+/* ---- account photo ---- */
+.pcard.hasimg { background-size: cover; background-position: center; } .pcard.hasimg::before { opacity: .5; }
+.pph { display: flex; gap: 12px; align-items: center; margin-top: 6px; } .ppv { flex: none; width: 92px; height: 64px; border-radius: 16px; border: 1px dashed rgba(217,178,95,.6); background: rgba(255,255,255,.05) center/cover no-repeat; display: grid; place-items: center; }
+.ppv:not(.has)::after { content: "🖼"; font-size: 1.6rem; opacity: .7; } .ppv.has { border-style: solid; box-shadow: 0 0 14px rgba(217,178,95,.3); }
+.ppb { display: grid; gap: 6px; flex: 1; } .ppb button { padding: 11px; border-radius: 14px; border: 1px solid rgba(217,178,95,.5); background: rgba(217,178,95,.12); color: var(--gold-hi, #f4dc9b); font: inherit; font-size: .92rem; cursor: pointer; } .ppb button:first-child { background: linear-gradient(145deg, #f4dc9b, #c99a3c); color: #2a1e04; font-weight: 700; border: 0; }
+.pchk { display: flex !important; grid-template-columns: none; align-items: center; gap: 10px; margin-top: 8px; font-weight: 500 !important; } .pchk input { width: 20px; height: 20px; accent-color: #d9b25f; } .pchk input:disabled + span { opacity: .5; }
+.pnote { display: block; margin-top: 4px; color: #9db3a6; font-size: .76rem; }
+#pbg { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: center/cover no-repeat; } #pbg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,14,10,.72), rgba(4,14,10,.84)); }
+html[data-theme="light"] #pbg::after { background: linear-gradient(180deg, rgba(247,239,217,.78), rgba(247,239,217,.9)); }
+html.hasimg body { background: transparent !important; }
 html.lite *, html.lite *::before, html.lite *::after { animation-iteration-count: 1 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.lite .view:not([hidden]), html.lite .view:not([hidden]) > *, html.lite #quick .q, html.lite .shi, html.lite .pk, html.lite .pz { animation: none !important; }
 html.lite .devname, html.lite .ptsnum { animation: none !important; background-position: 40% 0; }
@@ -954,7 +1029,7 @@ html.lite .dv-star { display: none; }
       <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".55" stop-color="#e3b957"/><stop offset="1" stop-color="#8d6a2a"/></linearGradient></defs><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="ringFg" cx="60" cy="60" r="52"/></svg><div class="rc"><b id="nextCount">--:--:--</b><small>متبقي</small></div></div>
     </div>
     <div class="times" id="times"></div>
-    <p class="note">المواقيت محسوبة تقريبية بحسب المدينة (الهيئة المصرية للمساحة، وأم القرى لمدن الحجاز). قد تختلف دقيقة أو دقيقتين عن التقويم الرسمي.</p>
+    <p class="note">المواقيت محسوبة على جهازك بحسب مدينتك وطريقة الجهة الرسمية لبلدك (الهيئة المصرية للمساحة لمصر، وأم القرى للسعودية، وهكذا). قد تختلف دقيقة أو دقيقتين عن التقويم الرسمي.</p>
     <section class="card ayahcard" id="ayah"></section>
     <section class="card occ" id="occ"></section>
     <div class="quick" id="quick"></div>
@@ -979,6 +1054,7 @@ html.lite .dv-star { display: none; }
         <button class="ibtn" id="rBack" type="button" aria-label="رجوع إلى القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
         <h2 id="rTitle"></h2>
         <div class="fstep" role="group" aria-label="حجم الخط"><button id="fMinus" type="button" aria-label="تصغير الخط"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="fv"><b id="fVal">30</b></span><button id="fPlus" type="button" aria-label="تكبير الخط"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>
+        <button class="ibtn" id="rSleep" type="button" aria-label="منبّه النوم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M15 3h4l-4 4h4" stroke-width="1.5"/></svg><b id="sleepT" class="bdg"></b></button>
         <button class="ibtn" id="rSet" type="button" aria-label="إعدادات القراءة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
         <button class="ibtn" id="fWarm" type="button" aria-label="وضع القراءة الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
       </div>
@@ -1310,31 +1386,25 @@ const fsVal = () => num(store.get("fs", 30), 20, 54, 30);
 const cnt = (v) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
 
 /* ============ prayer times ============ */
-const CITIES = [
-  { n: "القاهرة", lat: 30.0444, lng: 31.2357, tz: "Africa/Cairo", m: "egy" },
-  { n: "الجيزة", lat: 30.0131, lng: 31.2089, tz: "Africa/Cairo", m: "egy" },
-  { n: "الإسكندرية", lat: 31.2001, lng: 29.9187, tz: "Africa/Cairo", m: "egy" },
-  { n: "الزقازيق", lat: 30.5877, lng: 31.502, tz: "Africa/Cairo", m: "egy" },
-  { n: "المنصورة", lat: 31.0409, lng: 31.3785, tz: "Africa/Cairo", m: "egy" },
-  { n: "طنطا", lat: 30.7865, lng: 31.0004, tz: "Africa/Cairo", m: "egy" },
-  { n: "بورسعيد", lat: 31.2653, lng: 32.3019, tz: "Africa/Cairo", m: "egy" },
-  { n: "السويس", lat: 29.9668, lng: 32.5498, tz: "Africa/Cairo", m: "egy" },
-  { n: "أسيوط", lat: 27.1783, lng: 31.1859, tz: "Africa/Cairo", m: "egy" },
-  { n: "الأقصر", lat: 25.6872, lng: 32.6396, tz: "Africa/Cairo", m: "egy" },
-  { n: "أسوان", lat: 24.0889, lng: 32.8998, tz: "Africa/Cairo", m: "egy" },
-  { n: "مكة المكرمة", lat: 21.4225, lng: 39.8262, tz: "Asia/Riyadh", m: "umq" },
-  { n: "المدينة المنورة", lat: 24.4672, lng: 39.6111, tz: "Asia/Riyadh", m: "umq" },
-  { n: "الرياض", lat: 24.7136, lng: 46.6753, tz: "Asia/Riyadh", m: "umq" },
-  { n: "دبي", lat: 25.2048, lng: 55.2708, tz: "Asia/Dubai", m: "egy" },
-  { n: "الكويت", lat: 29.3759, lng: 47.9774, tz: "Asia/Kuwait", m: "egy" },
-  { n: "الدوحة", lat: 25.2854, lng: 51.531, tz: "Asia/Qatar", m: "egy" },
-  { n: "عمّان", lat: 31.9454, lng: 35.9284, tz: "Asia/Amman", m: "egy" },
-  { n: "القدس", lat: 31.7683, lng: 35.2137, tz: "Asia/Jerusalem", m: "egy" },
-  { n: "بغداد", lat: 33.3152, lng: 44.3661, tz: "Asia/Baghdad", m: "egy" },
-  { n: "الخرطوم", lat: 15.5007, lng: 32.5599, tz: "Africa/Khartoum", m: "egy" },
-  { n: "تونس", lat: 36.8065, lng: 10.1815, tz: "Africa/Tunis", m: "egy" },
-  { n: "الدار البيضاء", lat: 33.5731, lng: -7.5898, tz: "Africa/Casablanca", m: "egy" }
-];
+const METHODS = {
+  egy: { f: 19.5, i: 17.5, a: "الهيئة المصرية العامة للمساحة", b: "Egyptian General Authority of Survey" },
+  umq: { f: 18.5, m90: 1, r120: 1, a: "أم القرى", b: "Umm al-Qura" },
+  mwl: { f: 18, i: 17, a: "رابطة العالم الإسلامي", b: "Muslim World League" },
+  uae: { f: 18.2, i: 18.2, a: "الهيئة العامة للشؤون الإسلامية (الإمارات)", b: "UAE General Authority of Islamic Affairs" },
+  kwt: { f: 18, i: 17.5, a: "وزارة الأوقاف (الكويت)", b: "Kuwait Ministry of Awqaf" },
+  qat: { f: 18, m90: 1, a: "وزارة الأوقاف (قطر)", b: "Qatar Ministry of Awqaf" },
+  jor: { f: 18, i: 18, a: "وزارة الأوقاف (الأردن)", b: "Jordan Ministry of Awqaf" },
+  tun: { f: 18, i: 18, a: "وزارة الشؤون الدينية (تونس)", b: "Tunisia Ministry of Religious Affairs" },
+  dzi: { f: 18, i: 17, a: "وزارة الشؤون الدينية (الجزائر)", b: "Algeria Ministry of Religious Affairs" },
+  mar: { f: 19, i: 17, a: "وزارة الأوقاف (المغرب)", b: "Morocco Ministry of Awqaf" },
+  tur: { f: 18, i: 17, a: "رئاسة الشؤون الدينية (تركيا)", b: "Diyanet (Türkiye)" }
+};
+const GROUPS = [{"g": "القاهرة", "ge": "Cairo", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["القاهرة", "Cairo", 30.0444, 31.2357], ["مدينة نصر", "Nasr City", 30.0561, 31.3301], ["مصر الجديدة", "Heliopolis", 30.0875, 31.3225], ["حلوان", "Helwan", 29.8419, 31.3342], ["التجمع الخامس", "Fifth Settlement", 30.0074, 31.4913], ["العاصمة الإدارية", "New Administrative Capital", 30.02, 31.76]]}, {"g": "الجيزة", "ge": "Giza", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["الجيزة", "Giza", 30.0131, 31.2089], ["الهرم", "Haram", 29.987, 31.1613], ["6 أكتوبر", "6th of October", 29.9285, 30.9188], ["الشيخ زايد", "Sheikh Zayed", 30.0392, 30.9784]]}, {"g": "الإسكندرية", "ge": "Alexandria", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["الإسكندرية", "Alexandria", 31.2001, 29.9187], ["العجمي", "Agami", 31.1, 29.7667], ["برج العرب", "Borg El Arab", 30.85, 29.5833]]}, {"g": "القليوبية", "ge": "Qalyubia", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["بنها", "Banha", 30.466, 31.1848], ["شبرا الخيمة", "Shubra El Kheima", 30.1286, 31.2422], ["قليوب", "Qalyub", 30.1791, 31.2058], ["العبور", "Obour", 30.229, 31.477]]}, {"g": "الشرقية", "ge": "Sharqia", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["الزقازيق", "Zagazig", 30.5877, 31.502], ["العاشر من رمضان", "10th of Ramadan", 30.2917, 31.7417], ["بلبيس", "Belbeis", 30.418, 31.56], ["فاقوس", "Faqous", 30.7284, 31.7967],["مركز أولاد صقر","Awlad Saqr",30.9306,31.6986],["مركز كفر صقر","Kafr Saqr",30.7964,31.6261],["مركز أبو كبير","Abu Kabir",30.7251,31.6715],["قرية الصوفية","El Sufiya Village",30.9178,31.7696]]}, {"g": "الدقهلية", "ge": "Dakahlia", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["المنصورة", "Mansoura", 31.0409, 31.3785], ["ميت غمر", "Mit Ghamr", 30.7156, 31.2589], ["طلخا", "Talkha", 31.05, 31.37], ["دكرنس", "Dikirnis", 31.0833, 31.5833]]}, {"g": "الغربية", "ge": "Gharbia", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["طنطا", "Tanta", 30.7865, 31.0004], ["المحلة الكبرى", "El Mahalla El Kubra", 30.97, 31.1669], ["كفر الزيات", "Kafr El Zayat", 30.825, 30.813], ["زفتى", "Zifta", 30.7131, 31.2431], ["سمنود", "Samannoud", 30.96, 31.24]]}, {"g": "المنوفية", "ge": "Monufia", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["شبين الكوم", "Shebin El Kom", 30.5594, 31.0114], ["منوف", "Menouf", 30.4659, 30.9317], ["مدينة السادات", "Sadat City", 30.3667, 30.5167], ["أشمون", "Ashmoun", 30.297, 30.977]]}, {"g": "البحيرة", "ge": "Beheira", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["دمنهور", "Damanhur", 31.0341, 30.4682], ["كفر الدوار", "Kafr El Dawar", 31.1333, 30.1286], ["رشيد", "Rosetta", 31.404, 30.417], ["إدكو", "Edko", 31.307, 30.299]]}, {"g": "كفر الشيخ", "ge": "Kafr El Sheikh", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["كفر الشيخ", "Kafr El Sheikh", 31.1107, 30.9388], ["دسوق", "Desouk", 31.133, 30.65], ["بلطيم", "Baltim", 31.5594, 31.0828]]}, {"g": "دمياط", "ge": "Damietta", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["دمياط", "Damietta", 31.4165, 31.8133], ["رأس البر", "Ras El Bar", 31.5, 31.8333], ["فارسكور", "Faraskur", 31.327, 31.72]]}, {"g": "بورسعيد", "ge": "Port Said", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["بورسعيد", "Port Said", 31.2653, 32.3019], ["بورفؤاد", "Port Fuad", 31.2461, 32.3139]]}, {"g": "الإسماعيلية", "ge": "Ismailia", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["الإسماعيلية", "Ismailia", 30.5965, 32.2715], ["فايد", "Fayed", 30.3167, 32.3], ["القنطرة غرب", "Qantara West", 30.85, 32.3167]]}, {"g": "السويس", "ge": "Suez", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["السويس", "Suez", 29.9668, 32.5498], ["العين السخنة", "Ain Sokhna", 29.6, 32.3167]]}, {"g": "شمال سيناء", "ge": "North Sinai", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["العريش", "Arish", 31.1316, 33.7984], ["بئر العبد", "Bir al-Abd", 31.0167, 33.0167]]}, {"g": "جنوب سيناء", "ge": "South Sinai", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["شرم الشيخ", "Sharm El Sheikh", 27.9158, 34.33], ["دهب", "Dahab", 28.5091, 34.5136], ["نويبع", "Nuweiba", 29.0333, 34.6667], ["الطور", "El Tor", 28.2417, 33.6222], ["سانت كاترين", "Saint Catherine", 28.56, 33.95]]}, {"g": "الفيوم", "ge": "Faiyum", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["الفيوم", "Faiyum", 29.3084, 30.8428], ["سنورس", "Sinnuris", 29.4167, 30.8667], ["إطسا", "Itsa", 29.2333, 30.7833]]}, {"g": "بني سويف", "ge": "Beni Suef", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["بني سويف", "Beni Suef", 29.0661, 31.0994], ["الواسطى", "El Wasta", 29.338, 31.205], ["الفشن", "El Fashn", 28.8167, 30.9]]}, {"g": "المنيا", "ge": "Minya", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["المنيا", "Minya", 28.1099, 30.7503], ["ملوي", "Mallawi", 27.73, 30.84], ["مغاغة", "Maghagha", 28.6483, 30.8419], ["سمالوط", "Samalut", 28.3128, 30.7117]]}, {"g": "أسيوط", "ge": "Asyut", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["أسيوط", "Asyut", 27.1783, 31.1859], ["أبو تيج", "Abu Tig", 27.0431, 31.3143], ["ديروط", "Dairut", 27.56, 30.81], ["منفلوط", "Manfalut", 27.31, 30.97]]}, {"g": "سوهاج", "ge": "Sohag", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["سوهاج", "Sohag", 26.5569, 31.6948], ["طهطا", "Tahta", 26.769, 31.502], ["جرجا", "Girga", 26.338, 31.892]]}, {"g": "قنا", "ge": "Qena", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["قنا", "Qena", 26.1551, 32.716], ["نجع حمادي", "Nag Hammadi", 26.049, 32.241], ["دشنا", "Dishna", 26.129, 32.465], ["قوص", "Qus", 25.9167, 32.7667]]}, {"g": "الأقصر", "ge": "Luxor", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["الأقصر", "Luxor", 25.6872, 32.6396], ["إسنا", "Esna", 25.2933, 32.555], ["أرمنت", "Armant", 25.6167, 32.5333]]}, {"g": "أسوان", "ge": "Aswan", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["أسوان", "Aswan", 24.0889, 32.8998], ["كوم أمبو", "Kom Ombo", 24.476, 32.928], ["إدفو", "Edfu", 24.9778, 32.8742], ["أبو سمبل", "Abu Simbel", 22.3372, 31.6258]]}, {"g": "البحر الأحمر", "ge": "Red Sea", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["الغردقة", "Hurghada", 27.2579, 33.8116], ["سفاجا", "Safaga", 26.7292, 33.936], ["القصير", "Quseir", 26.1042, 34.2778], ["مرسى علم", "Marsa Alam", 25.0676, 34.8789], ["رأس غارب", "Ras Gharib", 28.36, 33.0833]]}, {"g": "الوادي الجديد", "ge": "New Valley", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["الخارجة", "Kharga", 25.439, 30.5586], ["الداخلة", "Mut", 25.4896, 28.9778], ["الفرافرة", "Farafra", 27.0583, 27.9714]]}, {"g": "مطروح", "ge": "Matrouh", "gov": 1, "tz": "Africa/Cairo", "m": "egy", "c": [["مرسى مطروح", "Marsa Matruh", 31.3543, 27.2373], ["العلمين", "El Alamein", 30.83, 28.95], ["سيوة", "Siwa", 29.2032, 25.5195], ["الضبعة", "El Dabaa", 31.0333, 28.45]]}, {"g": "السعودية", "ge": "Saudi Arabia", "gov": 0, "tz": "Asia/Riyadh", "m": "umq", "c": [["مكة المكرمة", "Makkah", 21.4225, 39.8262], ["المدينة المنورة", "Madinah", 24.4672, 39.6111], ["الرياض", "Riyadh", 24.7136, 46.6753], ["جدة", "Jeddah", 21.5433, 39.1728], ["الدمام", "Dammam", 26.4207, 50.0888], ["الطائف", "Taif", 21.2703, 40.4158], ["أبها", "Abha", 18.2164, 42.5053], ["تبوك", "Tabuk", 28.3835, 36.5662]]}, {"g": "الإمارات", "ge": "UAE", "gov": 0, "tz": "Asia/Dubai", "m": "uae", "c": [["دبي", "Dubai", 25.2048, 55.2708], ["أبوظبي", "Abu Dhabi", 24.4539, 54.3773], ["الشارقة", "Sharjah", 25.3463, 55.4209]]}, {"g": "الكويت", "ge": "Kuwait", "gov": 0, "tz": "Asia/Kuwait", "m": "kwt", "c": [["الكويت", "Kuwait City", 29.3759, 47.9774]]}, {"g": "قطر", "ge": "Qatar", "gov": 0, "tz": "Asia/Qatar", "m": "qat", "c": [["الدوحة", "Doha", 25.2854, 51.531]]}, {"g": "البحرين", "ge": "Bahrain", "gov": 0, "tz": "Asia/Bahrain", "m": "mwl", "c": [["المنامة", "Manama", 26.2285, 50.586]]}, {"g": "عُمان", "ge": "Oman", "gov": 0, "tz": "Asia/Muscat", "m": "mwl", "c": [["مسقط", "Muscat", 23.588, 58.3829]]}, {"g": "الأردن", "ge": "Jordan", "gov": 0, "tz": "Asia/Amman", "m": "jor", "c": [["عمّان", "Amman", 31.9454, 35.9284], ["إربد", "Irbid", 32.5556, 35.85], ["العقبة", "Aqaba", 29.532, 35.0063]]}, {"g": "فلسطين", "ge": "Palestine", "gov": 0, "tz": "Asia/Hebron", "m": "mwl", "c": [["القدس", "Jerusalem", 31.7683, 35.2137], ["رام الله", "Ramallah", 31.9038, 35.2034], ["الخليل", "Hebron", 31.5326, 35.0998]]}, {"g": "غزة", "ge": "Gaza", "gov": 0, "tz": "Asia/Gaza", "m": "mwl", "c": [["غزة", "Gaza", 31.5017, 34.4668]]}, {"g": "لبنان", "ge": "Lebanon", "gov": 0, "tz": "Asia/Beirut", "m": "mwl", "c": [["بيروت", "Beirut", 33.8938, 35.5018], ["طرابلس (لبنان)", "Tripoli (Lebanon)", 34.4367, 35.8497], ["صيدا", "Sidon", 33.563, 35.3688]]}, {"g": "سوريا", "ge": "Syria", "gov": 0, "tz": "Asia/Damascus", "m": "mwl", "c": [["دمشق", "Damascus", 33.5138, 36.2765], ["حلب", "Aleppo", 36.2021, 37.1343], ["حمص", "Homs", 34.7324, 36.7137]]}, {"g": "العراق", "ge": "Iraq", "gov": 0, "tz": "Asia/Baghdad", "m": "mwl", "c": [["بغداد", "Baghdad", 33.3152, 44.3661], ["البصرة", "Basra", 30.5081, 47.7835], ["الموصل", "Mosul", 36.335, 43.1189], ["كربلاء", "Karbala", 32.616, 44.0247], ["النجف", "Najaf", 32.0259, 44.3462], ["أربيل", "Erbil", 36.1901, 44.0089]]}, {"g": "اليمن", "ge": "Yemen", "gov": 0, "tz": "Asia/Aden", "m": "umq", "c": [["صنعاء", "Sanaa", 15.3694, 44.191], ["عدن", "Aden", 12.7855, 45.0187]]}, {"g": "السودان", "ge": "Sudan", "gov": 0, "tz": "Africa/Khartoum", "m": "mwl", "c": [["الخرطوم", "Khartoum", 15.5007, 32.5599], ["أم درمان", "Omdurman", 15.6445, 32.4777], ["بورتسودان", "Port Sudan", 19.6158, 37.2164]]}, {"g": "ليبيا", "ge": "Libya", "gov": 0, "tz": "Africa/Tripoli", "m": "mwl", "c": [["طرابلس", "Tripoli", 32.8872, 13.1913], ["بنغازي", "Benghazi", 32.1167, 20.0667]]}, {"g": "تونس", "ge": "Tunisia", "gov": 0, "tz": "Africa/Tunis", "m": "tun", "c": [["تونس", "Tunis", 36.8065, 10.1815], ["صفاقس", "Sfax", 34.7406, 10.7603], ["سوسة", "Sousse", 35.8256, 10.6084], ["القيروان", "Kairouan", 35.6781, 10.0963]]}, {"g": "الجزائر", "ge": "Algeria", "gov": 0, "tz": "Africa/Algiers", "m": "dzi", "c": [["الجزائر", "Algiers", 36.7538, 3.0588], ["وهران", "Oran", 35.6911, -0.6417], ["قسنطينة", "Constantine", 36.365, 6.6147]]}, {"g": "المغرب", "ge": "Morocco", "gov": 0, "tz": "Africa/Casablanca", "m": "mar", "c": [["الدار البيضاء", "Casablanca", 33.5731, -7.5898], ["الرباط", "Rabat", 34.0209, -6.8416], ["مراكش", "Marrakesh", 31.6295, -7.9811], ["فاس", "Fes", 34.0181, -5.0078], ["طنجة", "Tangier", 35.7595, -5.834]]}, {"g": "تركيا", "ge": "Türkiye", "gov": 0, "tz": "Europe/Istanbul", "m": "tur", "c": [["إسطنبول", "Istanbul", 41.0082, 28.9784], ["أنقرة", "Ankara", 39.9334, 32.8597]]}];
+const CITIES = []; GROUPS.forEach((g, gi) => g.c.forEach((c) => CITIES.push({ n: c[0], e: c[1], lat: c[2], lng: c[3], tz: g.tz, m: g.m, g: gi })));
+const OLD_CITIES = ["القاهرة", "الجيزة", "الإسكندرية", "الزقازيق", "المنصورة", "طنطا", "بورسعيد", "السويس", "أسيوط", "الأقصر", "أسوان", "مكة المكرمة", "المدينة المنورة", "الرياض", "دبي", "الكويت", "الدوحة", "عمّان", "القدس", "بغداد", "الخرطوم", "تونس", "الدار البيضاء"];
+const cn = (c) => (window.__LANG === "en" ? c.e : c.n);
+const gnm = (g) => (window.__LANG === "en" ? (g.gov ? g.ge + " Governorate" : g.ge) : (g.gov ? "محافظة " + g.g : g.g));
+const mnm = (m) => { const x = METHODS[m] || METHODS.egy; return window.__LANG === "en" ? x.b : x.a; };
 const RAD = 180 / Math.PI, DEG = Math.PI / 180;
 const sin = (a) => Math.sin(a * DEG), cos = (a) => Math.cos(a * DEG), tan = (a) => Math.tan(a * DEG);
 const acos = (x) => Math.acos(x) * RAD, asin = (x) => Math.asin(x) * RAD, atan2 = (y, x) => Math.atan2(y, x) * RAD;
@@ -1345,6 +1415,7 @@ function sunPos(D) {
   const RA = fixH(atan2(cos(e) * sin(L), cos(L)) / 15);
   return { decl: asin(sin(e) * sin(L)), eqt: q / 15 - RA };
 }
+function ramadanOn(y, m, d) { try { return hijriOf(new Date(Date.UTC(y, m - 1, d, 12)), "UTC").m === 9; } catch (e) { return false; } }
 function compute(y, m, d, c) {
   const jd = Date.UTC(y, m - 1, d, 12) / 864e5 + 2440587.5, D0 = jd - 2451545;
   let sp = sunPos(D0), dh = fixH(12 - sp.eqt - c.lng / 15);
@@ -1353,13 +1424,13 @@ function compute(y, m, d, c) {
     const v = (-sin(a) - sin(c.lat) * sin(sp.decl)) / (cos(c.lat) * cos(sp.decl));
     return acos(Math.max(-1, Math.min(1, v))) / 15;
   };
-  const fa = c.m === "umq" ? 18.5 : 19.5;
+  const M = METHODS[c.m] || METHODS.egy, fa = M.f;
   const asrA = -(Math.atan(1 / (1 + tan(Math.abs(c.lat - sp.decl)))) * RAD);
   const base = Date.UTC(y, m - 1, d), at = (h) => new Date(base + h * 36e5);
   const mag = dh + ha(0.833);
   return {
     fajr: at(dh - ha(fa)), sunrise: at(dh - ha(0.833)), dhuhr: at(dh), asr: at(dh + ha(asrA)),
-    maghrib: at(mag), isha: at(c.m === "umq" ? mag + 1.5 : dh + ha(17.5))
+    maghrib: at(mag), isha: at(M.m90 ? mag + ((M.r120 && ramadanOn(y, m, d)) ? 2 : 1.5) : dh + ha(M.i))
   };
 }
 function dayParts(date, tz) {
@@ -1368,7 +1439,7 @@ function dayParts(date, tz) {
   return { y: g("year"), m: g("month"), d: g("day") };
 }
 const PRAYERS = [["fajr", "الفجر"], ["sunrise", "الشروق"], ["dhuhr", "الظهر"], ["asr", "العصر"], ["maghrib", "المغرب"], ["isha", "العشاء"]];
-let cityIdx = num(store.get("city", 0), 0, CITIES.length - 1, 0);
+let cityIdx = (() => { const nm = store.get("cityn", ""); let k = typeof nm === "string" ? CITIES.findIndex((c) => c.n === nm) : -1; if (k < 0) { const o = num(store.get("city", 0), 0, OLD_CITIES.length - 1, 0); k = CITIES.findIndex((c) => c.n === OLD_CITIES[o]); } return k < 0 ? 0 : k; })();
 let cache = { key: "", t: null, next: null };
 
 function timesFor(now) {
@@ -1448,7 +1519,7 @@ function renderQuick() {
   $("#city").innerHTML = CITIES.map((c, i) => '<option value="' + i + '">' + c.n + "</option>").join("");
   $("#city").value = String(cityIdx);
   $("#city").addEventListener("change", (e) => {
-    cityIdx = +e.target.value; store.set("city", cityIdx); cache = { key: "" }; renderTimes.last = "";
+    cityIdx = num(+e.target.value, 0, CITIES.length - 1, 0); store.set("cityn", CITIES[cityIdx].n); store.set("city", 0); cache = { key: "" }; renderTimes.last = "";
     renderDates(); renderTimes(); tickHome();
   });
 })();
@@ -1719,8 +1790,10 @@ $("#tap").addEventListener("click", () => { if (window.__dragged) { window.__dra
   const end = () => { act = false; setTimeout(() => { window.__dragged = false; }, 60); };
   d.addEventListener("pointerup", end); d.addEventListener("pointercancel", end);
 })();
-(function () { let q = false; const upd = () => { q = false; const f = Math.max(0, 1 - (window.scrollY || 0) / 240); document.documentElement.style.setProperty("--cf", f.toFixed(3)); };
-  window.addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true }); upd(); })();
+(function () { let cur = 1, tgt = 1, run = false; const root = document.documentElement, ease = (t) => t * t * (3 - 2 * t);
+  const frame = () => { cur += (tgt - cur) * 0.14; if (Math.abs(tgt - cur) < 0.002) { cur = tgt; run = false; } root.style.setProperty("--cf", cur.toFixed(3)); if (run) requestAnimationFrame(frame); };
+  const upd = () => { tgt = 1 - ease(Math.min(1, Math.max(0, (window.scrollY || 0) / 280))); if (!run) { run = true; requestAnimationFrame(frame); } };
+  window.addEventListener("scroll", upd, { passive: true }); upd(); })();
 $("#presets").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (!b) return; tas.preset = +b.dataset.p; tas.count = 0; saveTas(); renderTas(); });
 $$("[data-target]").forEach((b) => b.addEventListener("click", () => { tas.target = +b.dataset.target; tas.count = 0; saveTas(); renderTas(); }));
 $("#tReset").addEventListener("click", () => { tas.count = 0; saveTas(); renderTas(); });
@@ -1854,7 +1927,7 @@ function rdText() {
   return en ? ["Continue your wird today", S0 ? "Pick up at Surah " + nm + " · Ayah " + l.a : "Open the Quran and read even one page"] : ["كمّل وردك اليوم", S0 ? "من حيث توقفت: سورة " + nm + " · آية " + ar(l.a) : "افتح المصحف واقرأ ولو صفحة"];
 }
 const ntfText = (e) => {
-  const when = fmtTime(new Date(e.at)), city = CITIES[cityIdx].n;
+  const when = fmtTime(new Date(e.at)), city = cn(CITIES[cityIdx]);
   if (e.kind === "rd") return rdText();
   if (e.kind === "sal") return ["صلِّ على النبي ﷺ", "اللهم صلِّ وسلِّم وبارك على سيدنا محمد"];
   return e.kind === "pre" ? ["اقترب موعد صلاة " + e.name, "بعد " + ar(ntf.lead) + (ntf.lead <= 10 ? " دقائق" : " دقيقة") + " · الساعة " + when + " · " + city] : ["حان الآن موعد أذان " + e.name, "حيَّ على الصلاة · الساعة " + when + " · " + city];
@@ -2094,7 +2167,7 @@ function renderQibla() {
   const el = $("#qibla"); if (!el) return; const [la, ln] = qPos(), br = qiblaBearing(la, ln);
   let t = ""; for (let i = 0; i < 72; i++) { const m = i % 6 === 0; t += '<line class="qtick' + (m ? " m" : "") + '" x1="120" y1="12" x2="120" y2="' + (m ? 24 : 19) + '" transform="rotate(' + i * 5 + " 120 120)\"/>"; }
   const svg = '<svg viewBox="0 0 240 240" aria-hidden="true"><circle class="qd-bg" cx="120" cy="120" r="112"/><g id="qDial">' + t + '<text class="qlet n" x="120" y="42">N</text><text class="qlet" x="198" y="121">E</text><text class="qlet" x="120" y="200">S</text><text class="qlet" x="42" y="121">W</text><g transform="rotate(' + br.toFixed(1) + ' 120 120)"><line x1="120" y1="120" x2="120" y2="52" stroke="rgba(244,220,155,.5)" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="translate(120 62)"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="#0b0b0b" stroke="#d9b25f" stroke-width="1.6"/><rect x="-11" y="-5" width="22" height="4" fill="#d9b25f"/></g></g></g><path class="qptr" d="M120 18 L110 -2 L130 -2 Z"/><circle cx="120" cy="120" r="7" fill="#d9b25f" stroke="#6e4f1c"/></svg>';
-  el.innerHTML = '<div class="xh"><h3>' + TX("اتجاه القبلة", "Qibla direction") + "</h3><small>" + (qb.lat !== null ? TX("موقعك الحالي", "Your location") : CITIES[cityIdx].n) + '</small></div><div class="qdial" id="qBox">' + svg + '</div><p class="qstat" id="qStat"></p><div class="btnrow"><button class="btn gold" type="button" data-x="qgo">' + (qb.on ? TX("إيقاف البوصلة", "Stop compass") : TX("تشغيل البوصلة", "Start compass")) + '</button><button class="btn" type="button" data-x="qloc">' + TX("حدّد موقعي بدقة", "Use my exact location") + '</button></div><p class="qnote">' + TX("المكعب الأسود يمثل الكعبة. ابعد الموبايل عن المعادن والمغناطيس وأمسكه أفقيًا للحصول على دقة أعلى.", "The black cube marks the Kaaba. Keep the phone flat and away from metal and magnets for better accuracy.") + "</p>";
+  el.innerHTML = '<div class="xh"><h3>' + TX("اتجاه القبلة", "Qibla direction") + "</h3><small>" + (qb.lat !== null ? TX("موقعك الحالي", "Your location") : cn(CITIES[cityIdx])) + '</small></div><div class="qdial" id="qBox">' + svg + '</div><p class="qstat" id="qStat"></p><div class="btnrow"><button class="btn gold" type="button" data-x="qgo">' + (qb.on ? TX("إيقاف البوصلة", "Stop compass") : TX("تشغيل البوصلة", "Start compass")) + '</button><button class="btn" type="button" data-x="qloc">' + TX("حدّد موقعي بدقة", "Use my exact location") + '</button></div><p class="qnote">' + TX("المكعب الأسود يمثل الكعبة. ابعد الموبايل عن المعادن والمغناطيس وأمسكه أفقيًا للحصول على دقة أعلى.", "The black cube marks the Kaaba. Keep the phone flat and away from metal and magnets for better accuracy.") + "</p>";
   qDraw();
 }
 function qStop() { if (!qb.on) return; qb.on = false; window.removeEventListener("deviceorientationabsolute", qb.h, true); window.removeEventListener("deviceorientation", qb.h, true); qb.h = null; qb.heading = null; renderQibla(); }
@@ -2288,7 +2361,7 @@ setInterval(applyWarm, 30000); applyWarm();
   const root = $("#gs"), inp = $("#gsq"), res = $("#gsr"), fab = $("#gsb");
   let t0 = 0;
   const lo = (x) => String(x).toLowerCase();
-  function syncFab() { const r = $("#reader"), hide = (r && !r.hidden && !$("#v-quran").hidden) || root.classList.contains("on") || !$("#auth").hidden; fab.classList.toggle("hide", !!hide); }
+  function syncFab() { const r = $("#reader"), hide = (r && !r.hidden && !$("#v-quran").hidden) || root.classList.contains("on") || !$("#auth").hidden; fab.classList.toggle("hide", !!hide); const ab = $("#ast"); if (ab) ab.classList.toggle("hide", !!hide || !!$("#astp")); }
   function open() { root.classList.add("on"); inp.placeholder = TX("ابحث في المصحف والأذكار والأسماء والصفحات…", "Search the Quran, adhkar, names and pages…"); $("#gsx").textContent = TX("إغلاق", "Close"); syncFab(); render(""); setTimeout(() => inp.focus(), 120); }
   function close() { root.classList.remove("on"); inp.blur(); syncFab(); }
   window.__fabSync = syncFab;
@@ -2327,6 +2400,199 @@ setInterval(applyWarm, 30000); applyWarm();
     else if (k === "name") { const n = NAMES[+v]; if (n) { go("names"); renderNames(n[0]); } }
   });
   syncFab();
+})();
+
+
+/* ============ مساعد المروة: مساعد ذكي صغير يعمل على الجهاز بدون إنترنت ============ */
+(function () {
+  const LANG = () => (window.__LANG === "en" ? "en" : "ar");
+  const MARKS = /[ؐ-ًؚ-ٰٟۖ-ۭـ]/g;
+  const nz = (s) => String(s || "").toLowerCase().replace(MARKS, "").replace(/[ٱأإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[^a-z0-9ء-ي\s']/g, " ").replace(/\s+/g, " ").trim();
+  const STOP = new Set(("من في على الي الى عن ما ماذا هل كيف اين متي هو هي هذا هذه ذلك لي لك انا انت اريد عايز عاوز عاوزه عايزه ممكن لو يا و او ان كان كل ازاي ايه ايش فين يعني ده دي دا ليه امتي اعمل اعمله اعرف اعرفه قولي اخبرني علمني عن لما اذا اللي الذي التي بي به بها لها له مع بعد قبل the a an is are to of how what when where do i can you me my in on for and or it this that does should").split(" "));
+  const stem = (t) => (t.length > 3 ? t.replace(/^(وال|بال|لل|ال)/, "") : t);
+  const toks = (s) => nz(s).split(" ").filter((t) => t.length > 1 && !STOP.has(t)).map(stem).filter((t) => t.length > 1);
+
+  const REC_NAMES = () => { try { return (window.__recList || []).map((r) => (LANG() === "en" ? r[1] : r[0])).join(LANG() === "en" ? ", " : "، "); } catch (e) { return ""; } };
+  const PN = { fajr: ["الفجر", "Fajr"], sunrise: ["الشروق", "Sunrise"], dhuhr: ["الظهر", "Dhuhr"], asr: ["العصر", "Asr"], maghrib: ["المغرب", "Maghrib"], isha: ["العشاء", "Isha"] };
+  const timesAns = () => {
+    const en = LANG() === "en", i = en ? 1 : 0, now = new Date(), c = CITIES[cityIdx];
+    try {
+      const { t } = timesFor(now), np = nextPrayer(now), mins = Math.max(0, Math.round((np.at - now) / 60000)), hh = Math.floor(mins / 60), mm = mins % 60;
+      const rest = en ? (hh ? hh + "h " : "") + mm + "m" : (hh ? hh + " س و " : "") + mm + " د";
+      return (en ? "Prayer times today in " + cn(c) + " (" + mnm(c.m) + "):\n" : "مواقيت اليوم في " + cn(c) + " (" + mnm(c.m) + "):\n") +
+        ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"].map((k) => PN[k][i] + ": " + fmtTime(t[k])).join("\n") +
+        "\n\n" + (en ? "Next: " + PN[np.key][1] + " at " + fmtTime(np.at) + " (in " + rest + ")" : "الصلاة القادمة: " + PN[np.key][0] + " الساعة " + fmtTime(np.at) + " (بعد " + rest + ")");
+    } catch (e) { return en ? "Open the Home page to see today's prayer times." : "افتح الصفحة الرئيسية لرؤية مواقيت اليوم."; }
+  };
+  const dateAns = () => { const d = $("#dates"); const t = d ? d.textContent.trim() : ""; return t || (LANG() === "en" ? "See the date at the top of the Home page." : "تجد التاريخ في أعلى الصفحة الرئيسية."); };
+  const adkAns = () => { try { const n = Object.keys(CATS).map((k) => CATS[k].n).join(LANG() === "en" ? ", " : "، "); return LANG() === "en" ? "The Adhkar page has sets for morning, evening, sleep, after prayer and more. Tap any set to read it and count. Sets: " + n : "في صفحة الأذكار: " + n + ". اختر القسم واقرأ الذكر ثم اضغط للعدّ."; } catch (e) { return ""; } };
+
+  /* [id, "كلمات ومفاتيح مفصولة بـ |", نص عربي (أو دالة), نص إنجليزي (أو دالة), أزرار "نوع:قيمة;..."] */
+  const KB = [
+    /* ---------- عن التطبيق ---------- */
+    ["ntf", "تنبيهات الصلاة|تنبيه الصلاة|اشعارات الصلاة|اشعار|منبه الصلاة|ينبهني قبل الصلاة|تفعيل التنبيه|notification|notifications|prayer alert|prayer reminder", "لتفعيل تنبيهات الصلاة: افتح الصفحة الرئيسية ← «تنبيهات الصلاة» ← تفعيل، ثم اسمح بالإشعارات من المتصفح.\nتعمل التنبيهات بدون إنترنت لأن المواقيت تُحسب على جهازك. وللتنبيه الأدق والتطبيق مغلق: ثبّت التطبيق على الشاشة الرئيسية وتجنّب وضع توفير الطاقة الصارم.", "To enable prayer alerts: Home → “Prayer notifications” → turn on, then allow notifications in your browser.\nThey work offline because times are computed on your device. For the most reliable alerts while the app is closed, install it to your home screen and avoid strict battery saver.", "go:home"],
+    ["city", "تغيير المدينة|غير المدينة|اختيار المدينة|المحافظة|محافظتي|مدينتي|موقعي|change city|choose city|location|governorate", "لتغيير المدينة أو المحافظة: اضغط اسم المدينة أعلى الصفحة الرئيسية ثم ابحث أو اختر.\nيضم التطبيق محافظات مصر الـ27 ومدنها ومدنًا عربية أخرى، وتُحسب المواقيت بحسب طريقة الجهة الرسمية لكل بلد.", "To change your city: tap the city name at the top of Home, then search or pick.\nThe app has all 27 Egyptian governorates with their cities plus other Arab cities, and prayer times follow each country's official method.", "city:"],
+    ["recite", "تشغيل التلاوة|استماع للسورة|اسمع السورة|القارئ|تغيير الشيخ|الشيخ|القراء|الشيوخ|reciter|listen|recitation|sheikh", () => "للاستماع: افتح أي سورة في المصحف ← اضغط زر التشغيل في شريط الاستماع، ويمكنك تغيير القارئ بالضغط على اسمه.\nالقرّاء المتاحون: " + REC_NAMES() + ".", () => "To listen: open any surah in the Mushaf → press play in the listening bar. Tap the reciter's name to change the reciter.\nAvailable reciters: " + REC_NAMES() + ".", "go:quran"],
+    ["dl", "تحميل التلاوة|تحميل الصوت|تنزيل السورة|التلاوة بدون نت|التلاوه بدون انترنت|offline recitation|download audio|download recitation", "لسماع التلاوة بدون إنترنت: افتح السورة ← اضغط زر التحميل بجانب شريط الاستماع ← اختر القارئ وابدأ التنزيل (مرة واحدة وأنت متصل). بعدها تُشغَّل السورة المحمّلة بدون إنترنت.", "To listen offline: open the surah → press the download button beside the listening bar → choose the reciter and start (once, while online). The downloaded surah then plays with no internet.", "go:quran"],
+    ["sleep", "منبه النوم|مؤقت النوم|ايقاف التلاوة تلقائيا|اوقف الصوت بعد|sleep timer|stop audio after|timer", "منبّه النوم: افتح المصحف ← زر الهلال ☾ في الشريط العلوي ← اختر المدة (من 10 إلى 90 دقيقة) أو «حتى نهاية السورة». يخفت الصوت ثم يتوقف تلقائيًا.", "Sleep timer: open the Mushaf → tap the crescent ☾ in the top bar → pick 10–90 minutes or “Until the surah ends”. The audio fades out and stops by itself.", "go:quran"],
+    ["offline", "بدون انترنت|بدون نت|من غير نت|اوفلاين|offline|no internet|without internet", "نعم، بعد أول فتح بالإنترنت يعمل التطبيق بدون إنترنت: المصحف كاملًا والأذكار والمواقيت والقبلة والسبحة والتنبيهات. التلاوة تحتاج تحميل السورة مسبقًا من زر التحميل، والخطوط تُحفظ بعد أول تشغيل متصل.", "Yes. After the first online launch the app works offline: the full Mushaf, adhkar, prayer times, qibla, tasbih and alerts. Recitation needs the surah downloaded first, and fonts are saved after the first online run.", ""],
+    ["points", "فلوس|اكسب فلوس|كسب المال|جنيه|ربح المال|earn money|make money|النقاط|نقاط|الجوائز|جوائز|المسابقه|مسابقة|اربح|الربح|ربح|المهام اليوميه|points|prizes|contest|reward|win money", "تكسب 300 نقطة عن كل مهمة يومية: فتح التطبيق، الورد، الأذكار، ٣٣ تسبيحة، القراءة، والاستماع.\nعند 100 ألف نقطة = 50 جنيهًا، 150 ألف = 100، 200 ألف = 150، 250 ألف = 200، 300 ألف = 250. للاستلام تواصل مع المطوّر عبر واتساب بالكود الظاهر في صفحة النقاط.\nتنبيه: النقاط محفوظة على جهازك.", "You earn 300 points for each daily task: opening the app, the wird, adhkar, 33 tasbih, reading, and listening.\n100k points = 50 EGP, 150k = 100, 200k = 150, 250k = 200, 300k = 250. To claim, message the developer on WhatsApp with the code shown on the Points page.\nNote: points are stored on your device.", "go:pts"],
+    ["acct", "حسابي|الحساب|تسجيل الدخول|انشاء حساب|اسمي|خلفيه التطبيق|الصوره الرمزيه|الضيف|اغير اسمي|account|sign up|profile|background|avatar|guest", "من الصفحة الرئيسية اضغط بطاقة حسابك لتغيير الاسم والصورة الرمزية وخلفية التطبيق. ويمكن للضيف إنشاء حساب حقيقي من نفس المكان.", "From Home, tap your account card to change your name, avatar and app background. Guests can create a real account from the same place.", "acct:"],
+    ["lang", "تغيير اللغه|اللغه|انجليزي|عربي|الوضع الداكن|الوضع الفاتح|الثيم|المظهر|language|english|dark mode|light mode|theme", "من الإعدادات ⚙︎ يمكنك تبديل اللغة (عربي / English) والمظهر (داكن / فاتح) ووضع الأداء الخفيف.", "In Settings ⚙︎ you can switch language (Arabic / English), theme (dark / light) and light performance mode.", "settings:"],
+    ["install", "تثبيت التطبيق|تنزيل التطبيق|تحميل التطبيق|apk|اضافه للشاشه الرئيسيه|install app|download app|home screen|add to home", "للتثبيت من المتصفح: قائمة المتصفح ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». وللحصول على نسخة الأندرويد (APK) تواصل مع المطوّر أو الدعم الفني.", "To install from your browser: browser menu ⋮ → “Install app” or “Add to Home screen”. For the Android APK, contact the developer or support.", "dev:"],
+    ["update", "التحديث|تحديث التطبيق|اصدار جديد|نسخه جديده|update|new version", "يتحدّث التطبيق تلقائيًا عند توفر نسخة جديدة. ويمكنك التحقق يدويًا من الإعدادات ← «التحقق من التحديثات».", "The app updates itself when a new version is available. You can also check manually: Settings → “Check for updates”.", "settings:"],
+    ["tasbih", "اسبح|كيف اسبح|تسبيح|السبحه|التسبيح|عداد التسبيح|عداد|tasbih|dhikr counter|beads|counter", "في صفحة السبحة اختر الذكر والهدف (٣٣ أو ١٠٠ أو مفتوح)، ثم المس الدائرة أو حرّك إصبعك دائريًا على الخرز: كل خرزة تُحسب تسبيحة. وتظهر إنجازاتك تحتها.", "On the Tasbih page choose the dhikr and a target (33, 100 or open), then tap the circle or swipe your finger around the beads — each bead counts one. Your achievements appear below.", "go:tasbih"],
+    ["wird", "الورد|الورد اليومي|ختمه|ختم القران|ختمه جماعيه|wird|khatma|daily reading", "صفحة «الورد»: حدّد وردك اليومي وسيتتبّع التطبيق تقدّمك وسلسلة أيامك، ويمكنك المشاركة في ختمة جماعية مع أصدقائك.", "On the “Wird” page set your daily reading; the app tracks your progress and streak, and you can join a group khatma with friends.", "go:wird"],
+    ["reader", "حجم الخط|تكبير الخط|تصغير الخط|اعدادات القراءه|نوع الخط|المصحف الليلي|الوضع الليلي|font size|reading settings|night mode|bigger font", "داخل المصحف اضغط زر الإعدادات لضبط حجم الخط وتباعد الأسطر ونوع الخط ولون الصفحة، وزر القمر للوضع الليلي الدافئ.", "Inside the Mushaf tap the settings button to adjust font size, line spacing, font and page colour; the moon button gives a warm night mode.", "go:quran"],
+    ["qibla", "القبله|اتجاه القبله|البوصله|qibla|compass|direction of kaaba", "اتجاه القبلة في الصفحة الرئيسية: فعّل البوصلة واسمح بالموقع والحساسات. وبدون ذلك يُحسب الاتجاه من مدينتك المختارة.", "Qibla is on the Home page: enable the compass and allow location/sensors. Without that, the direction is computed from your chosen city.", "go:home"],
+    ["names", "اسماء الله الحسني|الاسماء الحسني|99 اسم|names of allah|asma ul husna|99 names", "في صفحة «أسماء الله الحسنى» ستجد الأسماء التسعة والتسعين بمعانيها، ويمكنك البحث بالاسم هنا أيضًا مثل: معنى الرحيم.", "The “99 Names” page lists the names of Allah with their meanings. You can also ask me here, e.g. “meaning of Ar-Rahim”.", "go:names"],
+    ["adhkar", "الاذكار|اذكار الصباح|اذكار المساء|اذكار النوم|adhkar|azkar|morning adhkar|evening adhkar", adkAns, adkAns, "go:adhkar"],
+    ["support", "الدعم|الدعم الفني|عندي مشكله|مشكله|خطا|بلاغ|تواصل|تواصل معاك|support|problem|bug|contact|help me", "للدعم الفني: الإعدادات ← «الدعم الفني» لفتح محادثة تيليجرام @xx23_6 برسالة جاهزة. وللتواصل مع المطوّر المهندس عثمان: واتساب 01039288029 أو تيك توك 2OSMAN15 من صفحة المطوّر.", "For technical support: Settings → “Technical support” opens Telegram @xx23_6 with a ready message. To reach the developer Eng. Osman: WhatsApp 01039288029 or TikTok 2OSMAN15 from the Developer page.", "dev:"],
+    ["share", "مشاركه الايه|مشاركه ايه|شارك الايه|ارسل الايه|share ayah|share verse", "اضغط على أي آية في المصحف لتظهر أدوات الآية، وآية اليوم في الصفحة الرئيسية لها زر مشاركة عبر واتساب.", "Tap any ayah in the Mushaf to show its tools; the Ayah of the Day on Home has a WhatsApp share button.", "go:quran"],
+    ["searchapp", "البحث|ابحث|بحث|عن ايه|search|find ayah|find", "زر البحث العائم 🔍 يبحث في السور والآيات والأذكار وأسماء الله الحسنى والصفحات. ويمكنك أيضًا كتابة جزء من آية هنا وسأبحث لك عنها.", "The floating 🔍 button searches surahs, ayahs, adhkar, Names of Allah and pages. You can also type part of an ayah here and I'll look it up.", "search:"],
+    ["ramadan", "رمضان|وضع رمضان|السحور|الافطار|ramadan|suhoor|iftar", "يظهر قسم رمضان تلقائيًا في الصفحة الرئيسية خلال الشهر الكريم، ويساعدك في متابعة أيام الصيام وأوقات السحور والإفطار.", "The Ramadan section appears automatically on Home during the blessed month to help you follow fasting days and suhoor/iftar times.", "go:home"],
+    ["times", "مواقيت الصلاه|موعد الصلاه|اوقات الصلاه|الصلاه القادمه|الصلاه الجايه|متي الفجر|متي الظهر|متي العصر|متي المغرب|متي العشاء|اذان|prayer times|next prayer|when is fajr|when is dhuhr|when is asr|when is maghrib|when is isha|adhan time", timesAns, timesAns, "go:home"],
+    ["hijri", "التاريخ الهجري|تاريخ اليوم|اي تاريخ|اليوم كام|hijri date|today's date|what date", dateAns, dateAns, "go:home"],
+
+    /* ---------- أسئلة دينية عامة (مختصرة، وليست فتاوى) ---------- */
+    ["pillars", "اركان الاسلام|الاسلام اركانه|الاركان الخمسه|pillars of islam|five pillars", "أركان الإسلام خمسة (حديث ابن عمر، متفق عليه):\n١) شهادة أن لا إله إلا الله وأن محمدًا رسول الله\n٢) إقامة الصلاة\n٣) إيتاء الزكاة\n٤) صوم رمضان\n٥) حج البيت لمن استطاع إليه سبيلًا.", "The five pillars of Islam (hadith of Ibn Umar, agreed upon):\n1) The testimony that there is no god but Allah and Muhammad is His messenger\n2) Establishing prayer\n3) Paying zakat\n4) Fasting Ramadan\n5) Hajj for those who are able.", ""],
+    ["iman", "اركان الايمان|الايمان اركانه|اركان الايمان الستة|pillars of faith|articles of faith|six pillars", "أركان الإيمان ستة (حديث جبريل، رواه مسلم): الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره.", "The six articles of faith (hadith of Jibril, Muslim): belief in Allah, His angels, His books, His messengers, the Last Day, and divine decree — its good and its bad.", ""],
+    ["rakaat", "عدد ركعات الصلاه|كم ركعه|ركعات الفرائض|ركعات الصلاه المفروضه|rakaat|rakat|how many rakah|number of rakahs", "عدد ركعات الصلوات المفروضة:\nالفجر 2، الظهر 4، العصر 4، المغرب 3، العشاء 4.\nوصلاة الجمعة ركعتان بدل الظهر.", "Rak'ahs of the obligatory prayers:\nFajr 2, Dhuhr 4, Asr 4, Maghrib 3, Isha 4.\nFriday prayer is 2 rak'ahs in place of Dhuhr.", ""],
+    ["rawatib", "السنن الرواتب|سنه الفجر|سنه الظهر|سنن الصلاه|سنه المغرب|سنه العشاء|rawatib|sunnah prayers|sunnah rakah", "السنن الرواتب المؤكدة اثنتا عشرة ركعة في اليوم والليلة: أربع قبل الظهر وركعتان بعدها، وركعتان بعد المغرب، وركعتان بعد العشاء، وركعتان قبل الفجر (رواه الترمذي وغيره، وفي صحيح مسلم فضل المحافظة على اثنتي عشرة ركعة: «بُني له بيت في الجنة»).", "The confirmed regular sunnah prayers are 12 rak'ahs: four before Dhuhr and two after, two after Maghrib, two after Isha, and two before Fajr (Tirmidhi and others; Muslim reports that whoever keeps 12 rak'ahs has a house built for him in Paradise).", ""],
+    ["salah", "كيفيه الصلاه|كيف اصلي|طريقه الصلاه|تعلم الصلاه|خطوات الصلاه|how to pray|how to perform salah|steps of prayer|learn prayer", "خطوات الصلاة باختصار:\n١) النية واستقبال القبلة\n٢) تكبيرة الإحرام «الله أكبر» ثم دعاء الاستفتاح\n٣) قراءة الفاتحة وما تيسر من القرآن\n٤) الركوع «سبحان ربي العظيم»\n٥) الرفع والاعتدال «سمع الله لمن حمده، ربنا ولك الحمد»\n٦) السجود مرتين «سبحان ربي الأعلى» مع جلسة بينهما\n٧) التشهد في الركعة الثانية والأخيرة والصلاة الإبراهيمية\n٨) التسليم يمينًا ويسارًا.\nوللتفصيل راجع كتابًا موثوقًا أو اسأل عالمًا.", "Steps of prayer in brief:\n1) Intention and facing the qibla\n2) Opening takbeer “Allahu akbar”, then the opening supplication\n3) Recite Al-Fatihah and some Quran\n4) Ruku “Subhana Rabbiyal-Adheem”\n5) Rise saying “Sami'a Allahu liman hamidah, Rabbana wa lakal-hamd”\n6) Two prostrations “Subhana Rabbiyal-A'la” with a sitting between\n7) Tashahhud in the 2nd and final rak'ah, then the Ibrahimic salawat\n8) Salam to the right and left.\nFor detail, consult a trusted book or a scholar.", ""],
+    ["wudu", "كيفيه الوضوء|طريقه الوضوء|كيف اتوضا|الوضوء|how to perform wudu|wudu|ablution", "الوضوء كما ورد عن النبي ﷺ (البخاري ومسلم):\nالنية، التسمية، غسل الكفين ثلاثًا، المضمضة والاستنشاق، غسل الوجه ثلاثًا، غسل اليدين إلى المرفقين ثلاثًا، مسح الرأس والأذنين مرة، غسل الرجلين إلى الكعبين ثلاثًا. والفرائض المنصوص عليها في سورة المائدة (6): الوجه واليدان والمسح على الرأس والرجلان.", "Wudu as reported from the Prophet ﷺ (Bukhari & Muslim):\nIntention, saying Bismillah, wash the hands 3 times, rinse the mouth and nose, wash the face 3 times, wash the arms to the elbows 3 times, wipe the head and ears once, wash the feet to the ankles 3 times. The obligatory parts named in Surah Al-Ma'idah (5:6) are the face, arms, wiping the head, and feet.", ""],
+    ["nawaqid", "نواقض الوضوء|ما ينقض الوضوء|ينقض الوضوء|يبطل الوضوء|breaks wudu|invalidates wudu|nullify wudu", "من نواقض الوضوء المتفق عليها: خروج شيء من السبيلين (بول أو غائط أو ريح)، وزوال العقل بالنوم العميق أو الإغماء أو الجنون.\nوهناك مسائل اختلف فيها الفقهاء (كلمس المرأة، وأكل لحم الإبل، ومسّ الفرج)، فراجع ما يفتي به أهل بلدك أو مذهبك.", "Agreed-upon breakers of wudu: anything exiting the private parts (urine, stool, gas), and loss of consciousness through deep sleep, fainting or insanity.\nScholars differ on some matters (touching the opposite sex, eating camel meat, touching private parts), so follow what the scholars of your school or country advise.", ""],
+    ["ghusl", "الغسل|كيفيه الغسل|غسل الجنابه|الجنابه|الحيض|ghusl|major ablution|janabah", "يجب الغسل بعد الجنابة (الجماع أو خروج المني بشهوة) وبعد انقطاع الحيض والنفاس.\nكيفيته المجزئة: النية ثم تعميم الماء على الجسم كله مع المضمضة والاستنشاق. والأكمل (كما في حديث عائشة وميمونة): غسل الكفين والفرج، ثم وضوء الصلاة، ثم صبّ الماء على الرأس ثلاثًا، ثم سائر الجسد.", "Ghusl is required after janabah (intercourse or ejaculation with desire) and after menstruation and postnatal bleeding ends.\nMinimum: intention, then water over the whole body including rinsing mouth and nose. The complete way (hadith of Aisha and Maymunah): wash hands and private parts, perform wudu, pour water over the head three times, then the rest of the body.", ""],
+    ["fasting", "الصيام|الصوم|مفطرات الصيام|ما يفطر|شروط الصيام|احكام الصيام|fasting|siyam|sawm|what breaks the fast|break fast", "صوم رمضان واجب على المسلم البالغ العاقل القادر المقيم. يبدأ من طلوع الفجر الصادق إلى غروب الشمس، ويُمسك الصائم فيه عن الأكل والشرب والجماع، وينوي الصيام من الليل.\nيُرخَّص الفطر للمريض والمسافر مع القضاء، وللحائض والنفساء مع القضاء.\nتفاصيل بعض المفطرات المعاصرة فيها خلاف، فراجع دار الإفتاء.", "Fasting Ramadan is obligatory for the adult, sane, able, resident Muslim. It runs from true dawn to sunset, abstaining from food, drink and intercourse, with the intention made at night.\nThe sick and the traveller may break the fast and make it up later, as may women in menstruation or postnatal bleeding.\nSome modern cases are disputed, so ask your local Dar al-Ifta.", ""],
+    ["zakat", "الزكاه|نصاب الزكاه|زكاه المال|زكاه الذهب|حساب الزكاه|zakat|nisab|zakah", "الزكاة 2.5% من المال إذا بلغ النصاب وحال عليه الحول (سنة هجرية).\nنصاب الذهب نحو 85 جرامًا (عيار 24) أو ما يعادل قيمتها نقدًا، ونصاب الفضة نحو 595 جرامًا.\nمصارفها ثمانية في قوله تعالى: «إنما الصدقات للفقراء والمساكين والعاملين عليها والمؤلفة قلوبهم وفي الرقاب والغارمين وفي سبيل الله وابن السبيل» (التوبة: 60).\nولتفاصيل زكاة الأسهم والعقارات والتجارة راجع دار الإفتاء.", "Zakat is 2.5% of wealth that reaches the nisab and has been held for a full lunar year.\nThe gold nisab is about 85 grams (24k) or its cash equivalent; silver about 595 grams.\nIts eight recipients are listed in the Quran (9:60): the poor, the needy, zakat workers, those whose hearts are to be reconciled, freeing captives, debtors, in the cause of Allah, and the wayfarer.\nFor stocks, property and trade, ask a scholar.", ""],
+    ["hajj", "الحج|العمره|مناسك الحج|اركان الحج|hajj|umrah|pilgrimage", "الحج ركن من أركان الإسلام، يجب مرة في العمر على المستطيع. أركانه عند الجمهور: الإحرام، والوقوف بعرفة، وطواف الإفاضة، والسعي بين الصفا والمروة.\nالعمرة: إحرام، ثم طواف بالكعبة، ثم سعي، ثم حلق أو تقصير.", "Hajj is a pillar of Islam, obligatory once in a lifetime for those able. Its core rites (according to the majority): ihram, standing at Arafah, tawaf al-ifadah, and sa'i between Safa and Marwa.\nUmrah: ihram, tawaf around the Kaaba, sa'i, then shaving or trimming the hair.", ""],
+    ["jumuah", "صلاه الجمعه|الجمعه|يوم الجمعه|فضل الجمعه|friday prayer|jumuah|jummah", "صلاة الجمعة فرض عين على الرجل المسلم المقيم البالغ العاقل، وهي ركعتان بعد خطبتين، ووقتها وقت الظهر.\nمن سنن يوم الجمعة: الغسل والتطيّب وتبكير الذهاب والإكثار من الصلاة على النبي ﷺ وقراءة سورة الكهف.", "Friday prayer is obligatory for the adult, sane, resident Muslim man: two rak'ahs after two sermons, at Dhuhr time.\nSunnahs of Friday: ghusl, perfume, going early, sending many salawat on the Prophet ﷺ, and reading Surah Al-Kahf.", "surah:18"],
+    ["eid", "صلاه العيد|العيد|زكاه الفطر|عيد الفطر|عيد الاضحي|eid prayer|eid|zakat al fitr", "صلاة العيد ركعتان بعد شروق الشمس بقليل، تُصلّى جماعة بتكبيرات زائدة وتتبعها خطبة، ومن السنة التكبير في أيام العيد.\nزكاة الفطر تُخرج قبل صلاة عيد الفطر، وهي صاع من طعام الناس (أو قيمته عند من أجاز). وقدرها يعلنه سنويًا دار الإفتاء.", "Eid prayer is two rak'ahs shortly after sunrise, prayed in congregation with extra takbeers followed by a sermon; takbeer during the days of Eid is sunnah.\nZakat al-Fitr is paid before the Eid al-Fitr prayer: one saa' of staple food (or its value according to some scholars). The local Dar al-Ifta announces the amount yearly.", ""],
+    ["travel", "قصر الصلاه|صلاه المسافر|الجمع بين الصلاتين|الصلاه في السفر|travel prayer|shorten prayer|qasr|combine prayers", "المسافر يقصر الصلاة الرباعية (الظهر والعصر والعشاء) إلى ركعتين، ويجوز له الجمع بين الظهر والعصر وبين المغرب والعشاء.\nمسافة السفر المعتبرة عند الجمهور نحو 80–90 كم تقريبًا، ومدة الإقامة التي ينقطع بها القصر فيها اختلاف بين المذاهب، فراجع مذهبك أو دار الإفتاء.", "A traveller shortens the four-rak'ah prayers (Dhuhr, Asr, Isha) to two, and may combine Dhuhr with Asr and Maghrib with Isha.\nThe distance counted as travel is roughly 80–90 km according to most scholars; the length of stay that ends shortening differs between schools, so check with a scholar.", ""],
+    ["sahw", "سجود السهو|السهو في الصلاه|نسيت ركعه|شككت في الصلاه|sujud sahw|forgot rakah|doubt in prayer", "سجود السهو سجدتان يسجدهما المصلي إذا زاد في صلاته أو نقص أو شك. والأرجح أنهما قبل السلام في النقص وبعده في الزيادة عند كثير من الفقهاء، والأمر فيه سعة بحسب المذهب.\nمن شك في عدد الركعات يبني على الأقل (اليقين) ويسجد للسهو.", "Sujud as-sahw is two prostrations made when one adds, omits or doubts something in prayer. Many scholars make them before the salam for an omission and after it for an addition; schools allow some flexibility.\nIf unsure about the rak'ah count, build on the lower number (the certain one) and make the prostrations.", ""],
+    ["afterprayer", "اذكار بعد الصلاه|ما يقال بعد الصلاه|التسبيح بعد الصلاه|after prayer dhikr|after salah dhikr|dhikr after prayer", "من الوارد بعد السلام: الاستغفار ثلاثًا، «اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام»، ثم التسبيح 33 والتحميد 33 والتكبير 33 (ويُتمّ المئة بـ «لا إله إلا الله وحده لا شريك له...»)، وقراءة آية الكرسي والمعوذات. (البخاري ومسلم والنسائي)", "After the salam: seek forgiveness three times, “Allahumma antas-salam wa minkas-salam, tabarakta ya dhal-jalali wal-ikram”, then 33 tasbeeh, 33 tahmeed and 33 takbeer (completing 100 with “La ilaha illallah wahdahu la shareeka lah…”), then Ayat al-Kursi and the Mu'awwidhat. (Bukhari, Muslim, Nasa'i)", "go:adhkar"],
+    ["istikhara", "الاستخاره|دعاء الاستخاره|صلاه الاستخاره|istikhara|istikhaarah", "صلاة الاستخارة: ركعتان من غير الفريضة ثم الدعاء (رواه البخاري):\n«اللهم إني أستخيرك بعلمك، وأستقدرك بقدرتك، وأسألك من فضلك العظيم، فإنك تقدر ولا أقدر، وتعلم ولا أعلم، وأنت علّام الغيوب. اللهم إن كنت تعلم أن هذا الأمر (ويسمّي حاجته) خير لي في ديني ومعاشي وعاقبة أمري فاقدره لي ويسّره لي ثم بارك لي فيه، وإن كنت تعلم أن هذا الأمر شر لي في ديني ومعاشي وعاقبة أمري فاصرفه عني واصرفني عنه واقدر لي الخير حيث كان ثم أرضني به».", "Istikhara: pray two rak'ahs (not the obligatory ones) then make this dua (Bukhari):\n“O Allah, I seek Your guidance by Your knowledge, and ability by Your power, and I ask of Your great bounty. You have power and I have none; You know and I do not; You are the Knower of the unseen. O Allah, if You know this matter (name it) is good for me in my religion, my livelihood and the outcome of my affairs, then decree it for me, ease it for me and bless it for me. And if You know it is bad for me in my religion, livelihood and outcome, then turn it away from me and turn me away from it, and decree for me the good wherever it is, then make me content with it.”", ""],
+    ["qadr", "ليله القدر|علامات ليله القدر|دعاء ليله القدر|laylat al qadr|night of decree|lailatul qadr", "ليلة القدر خير من ألف شهر (سورة القدر)، وتُلتمس في العشر الأواخر من رمضان وأرجاها الليالي الوتر. ومن دعائها: «اللهم إنك عفوٌّ تحب العفو فاعفُ عني» (رواه الترمذي وصححه).", "Laylat al-Qadr is better than a thousand months (Surah Al-Qadr). Seek it in the last ten nights of Ramadan, especially the odd nights. A recommended dua: “Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni” (Tirmidhi, graded sahih).", "surah:97"],
+    ["tawba", "التوبه|شروط التوبه|كيف اتوب|الاستغفار|tawbah|repentance|how to repent|forgiveness", "شروط التوبة النصوح: الإقلاع عن الذنب، والندم عليه، والعزم على عدم العودة، ورد الحقوق والمظالم إلى أهلها إن كان الذنب متعلقًا بحق آدمي. والله يقبل التوبة ما لم يغرغر العبد أو تطلع الشمس من مغربها.\n«قل يا عبادي الذين أسرفوا على أنفسهم لا تقنطوا من رحمة الله» (الزمر: 53).", "Conditions of sincere repentance: stop the sin, regret it, resolve not to return, and restore any rights owed to people. Allah accepts repentance until the soul reaches the throat or the sun rises from the west.\n“Say: O My servants who have transgressed against themselves, do not despair of the mercy of Allah” (39:53).", ""],
+    ["witr", "الوتر|التراويح|قيام الليل|صلاه الليل|التهجد|witr|taraweeh|qiyam|tahajjud", "الوتر سنة مؤكدة، أقلّه ركعة، ووقته بعد العشاء إلى الفجر. وقيام الليل من أفضل النوافل. وفي رمضان تُصلّى التراويح جماعة، وقد وردت في عددها صور مختلفة (إحدى عشرة أو ثلاث وعشرون) وكلها مقبولة عند أهل العلم.", "Witr is a confirmed sunnah, at least one rak'ah, between Isha and Fajr. Night prayer is among the best voluntary acts. In Ramadan, taraweeh is prayed in congregation; reports of its number vary (11 or 23) and scholars accept both.", ""],
+    ["sunnahfast", "صيام التطوع|صيام الاثنين والخميس|صيام عاشوراء|صيام عرفه|الايام البيض|voluntary fasting|ashura|arafah fast|white days", "من صيام التطوع: الاثنين والخميس، والأيام البيض (13 و14 و15 من الشهر الهجري)، وست من شوال، ويوم عرفة لغير الحاج (يكفّر سنتين)، وعاشوراء 10 محرم (يكفّر سنة) ويُستحب معه التاسع. (رواه مسلم)", "Recommended voluntary fasts: Mondays and Thursdays, the White Days (13th–15th of each lunar month), six days of Shawwal, the Day of Arafah for non-pilgrims (expiates two years), and Ashura on 10 Muharram (expiates a year), with the 9th recommended too. (Muslim)", ""],
+    ["missed", "قضاء الصلاه|نسيت الصلاه|نمت عن الصلاه|فاتتني صلاه|الصلاه الفائته|missed prayer|qada|forgot prayer|slept through", "«من نسي صلاة أو نام عنها فكفّارتها أن يصلّيها إذا ذكرها» (متفق عليه). فتُقضى فور التذكّر أو الاستيقاظ بترتيبها. ومن ترك صلوات متعمدًا فعليه التوبة والمحافظة، وفي وجوب قضائها خلاف بين الفقهاء؛ فراجع عالمًا.", "“Whoever forgets a prayer or sleeps through it, its expiation is to pray it when he remembers” (agreed upon). Pray it as soon as you remember or wake up. For prayers left deliberately, repent and be consistent; scholars differ on making them up, so consult one.", ""],
+    ["nahy", "اوقات النهي|وقت النهي|الصلاه وقت الشروق|وقت الزوال|forbidden times for prayer|forbidden prayer times", "تُكره الصلاة النافلة في ثلاثة أوقات: بعد صلاة الفجر حتى ترتفع الشمس قدر رمح، وعند قيام الشمس في وسط السماء حتى تزول، وبعد صلاة العصر حتى تغرب الشمس (حديث عقبة بن عامر في مسلم). وللعلماء تفصيل في الصلوات ذات السبب كتحية المسجد.", "Voluntary prayer is disliked at three times: after Fajr until the sun rises a spear's length, when the sun is at its zenith until it passes, and after Asr until sunset (hadith of Uqbah ibn Amir in Muslim). Scholars give details for prayers with a cause, like greeting the mosque.", ""],
+    ["salawat", "الصلاه علي النبي|فضل الصلاه علي النبي|صلي علي النبي|salawat|send blessings on the prophet|durood", "قال النبي ﷺ: «من صلّى عليّ صلاةً صلّى الله عليه بها عشرًا» (رواه مسلم). وأقلها: «اللهم صلِّ وسلِّم على نبينا محمد». وأفضلها الصلاة الإبراهيمية في التشهد.", "The Prophet ﷺ said: “Whoever sends one blessing upon me, Allah sends ten upon him” (Muslim). Briefly: “Allahumma salli wa sallim 'ala nabiyyina Muhammad.” The best form is the Ibrahimic salawat in the tashahhud.", ""],
+    ["salahtime", "متي ينتهي وقت|بدايه وقت الصلاه|وقت الفجر من|اوقات الصلاه تعريف|when does the time of|start of prayer time", "الفجر: من طلوع الفجر الصادق إلى شروق الشمس. الظهر: من زوال الشمس إلى دخول العصر. العصر: من صيرورة ظل الشيء مثله (عند الجمهور) إلى غروب الشمس. المغرب: من الغروب إلى مغيب الشفق الأحمر. العشاء: من مغيب الشفق إلى منتصف الليل (وللضرورة إلى الفجر).", "Fajr: true dawn until sunrise. Dhuhr: after the sun passes zenith until Asr begins. Asr: when an object's shadow equals its height (majority view) until sunset. Maghrib: sunset until the red twilight fades. Isha: after twilight until midnight (and until Fajr in necessity).", "go:home"],
+    ["shahada", "كيف ادخل الاسلام|اريد ان اسلم|الشهادتين|الشهاده|become muslim|convert to islam|shahada|shahadah", "الدخول في الإسلام بنطق الشهادتين عن علم وإيمان: «أشهد أن لا إله إلا الله، وأشهد أن محمدًا رسول الله». ثم تتعلّم أركان الإسلام شيئًا فشيئًا، ويُستحب الاغتسال. مرحبًا بك، وأنصحك بالتواصل مع مسجد أو عالم قريب منك.", "Entering Islam is by sincerely declaring the shahada with knowledge and faith: “Ash-hadu an la ilaha illallah, wa ash-hadu anna Muhammadan rasulullah.” Then learn the pillars gradually; ghusl is recommended. Welcome — reach out to a mosque or scholar near you.", ""],
+    ["dua", "دعاء|ادعيه|ادعيه مستجابه|dua|duaa|supplication|prayers for", "الدعاء عبادة. ومن أجمع الأدعية: «ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار» (البقرة: 201). وفي قسم الأذكار تجد أدعية الصباح والمساء والنوم وبعد الصلاة.", "Dua is worship. One of the most comprehensive: “Our Lord, give us good in this world and good in the Hereafter and protect us from the punishment of the Fire” (2:201). The Adhkar section has duas for morning, evening, sleep and after prayer.", "go:adhkar"],
+    ["hello", "السلام عليكم|مرحبا|اهلا|هلا|صباح الخير|مساء الخير|hello|hi|hey|salam|assalamu alaikum", "وعليكم السلام ورحمة الله وبركاته 🌙 كيف أستطيع مساعدتك؟ اسألني عن التطبيق أو عن أمور دينك العامة.", "Wa alaykum assalam wa rahmatullah 🌙 How can I help? Ask about the app or general questions about your faith.", ""],
+    ["thanks", "شكرا|جزاك الله خيرا|بارك الله فيك|تسلم|thanks|thank you|jazak allah", "وجزاك الله خيرًا، وبارك الله فيك. أنا هنا متى احتجتني 🤍", "Jazakum Allahu khayran. I'm here whenever you need me 🤍", ""],
+    ["who", "من انت|انت مين|ما اسمك|مساعد|who are you|what are you|your name", "أنا «مساعد المروة»، مساعد صغير يعمل على جهازك بدون إنترنت. أجيب عن استخدام التطبيق، وعن أسئلة دينية عامة وأحكام العبادات المعروفة، وأبحث لك عن الآيات والأذكار وأسماء الله الحسنى. لست مفتيًا، فللمسائل الخاصة اسأل أهل العلم.", "I'm “Al-Marwa Assistant”, a small helper that runs on your device with no internet. I answer how to use the app, general questions about worship, and search ayahs, adhkar and the Names of Allah for you. I'm not a mufti — for personal rulings ask a scholar.", ""]
+  ];
+
+  const FATWA = /(حكم|يجوز|حلال|حرام|جايز|مكروه|هل يجوز|fatwa|halal|haram|permissible|ruling|allowed)/;
+  const FATWA_AR = "هذا سؤال في الحكم الشرعي، والأحكام تختلف باختلاف حال السائل وتفاصيل المسألة وآراء العلماء، ولا أُفتي فيها. أنصحك بسؤال عالم موثوق أو دار الإفتاء في بلدك (في مصر: دار الإفتاء المصرية). وإن كان سؤالك في أصل العبادات (الصلاة والوضوء والصيام والزكاة) فاسألني عنها مباشرة وسأذكر ما هو معروف.";
+  const FATWA_EN = "That is a question of religious ruling. Rulings depend on your exact situation and scholars' views, and I don't issue fatwas. Please ask a trusted scholar or your country's fatwa authority (in Egypt: Dar al-Ifta). For the basics of worship (prayer, wudu, fasting, zakat) ask me directly and I'll share what is well known.";
+  const NOTE_AR = "\n\nهذه معلومات عامة مختصرة وليست فتوى؛ وفي مسائل الخلاف راجع أهل العلم.";
+  const NOTE_EN = "\n\nThis is brief general information, not a fatwa; where scholars differ, consult them.";
+
+  /* ---------- الفهرسة والمطابقة ---------- */
+  const IDX = KB.map((e) => { const ph = e[1].split("|").map(nz).filter(Boolean); const set = new Set(); ph.forEach((p) => toks(p).forEach((t) => set.add(t))); return { e, ph, set }; });
+  const DF = {}; IDX.forEach((x) => x.set.forEach((t) => { DF[t] = (DF[t] || 0) + 1; }));
+  const W = (t) => Math.log(1 + KB.length / (DF[t] || 1));
+  const hit = (set, t) => { if (set.has(t)) return 1; if (t.length >= 4) { for (const s of set) { if (s.length >= 4 && (s.startsWith(t) || t.startsWith(s))) return 0.7; } } return 0; };
+  function match(q) {
+    const nq = nz(q), qt = toks(q); let best = null, second = null;
+    IDX.forEach((x) => {
+      let s = 0;
+      x.ph.forEach((p) => { if (p.length >= 3 && (nq === p || (" " + nq + " ").includes(" " + p + " "))) s += p.includes(" ") ? 4 : 2.2; });
+      qt.forEach((t) => { const h = hit(x.set, t); if (h) s += h * W(t); });
+      if (!best || s > best.s) { second = best; best = { x, s }; } else if (!second || s > second.s) second = { x, s };
+    });
+    return { best, second };
+  }
+  let AY = null;
+  const buildAY = () => { if (AY && AY.n === SURAHS.length) return AY; AY = []; AY.n = SURAHS.length; SURAHS.forEach((s) => s.ayat.forEach((a, i) => AY.push([s, i, nz(a).replace(/ا/g, "")]))); return AY; };
+  const SURAH_Q = (nq) => { const m = nq.match(/(?:^| )سوره ([^ ]+(?: [^ ]+)?)/); const key = m ? stem(m[1].split(" ")[0]) : "";
+    let found = null; SURAHS.forEach((s) => { const n = stem(nz(s.name).replace(/^سوره /, "")); if (!n) return; if (key && (n === key || n === stem(m[1]))) found = found || s; else if (!key && n.length >= 4 && (" " + nq + " ").includes(" " + n + " ")) found = found || s; else if (!key && n.length >= 4 && qtoks(nq).includes(n)) found = found || s; });
+    return found; };
+  const qtoks = (nq) => nq.split(" ").map(stem);
+  const NAME_Q = (nq) => { const t = qtoks(nq); for (let i = 0; i < NAMES.length; i++) { const n = stem(nz(NAMES[i][0])); if (n.length >= 3 && t.includes(n)) return i; } return -1; };
+  const ADK_Q = (nq) => { for (const k of Object.keys(CATS)) { const n = nz(CATS[k].n); if (n.length >= 4 && nq.includes(n)) return k; } return null; };
+
+  /* ---------- الرد ---------- */
+  function reply(q) {
+    const en = LANG() === "en" || !/[؀-ۿ]/.test(q), L = en ? 1 : 0; const nq = nz(q);
+    const R = (text, acts) => ({ text, acts: acts || [] });
+    const fat = FATWA.test(nq) || FATWA.test(q);
+    const { best } = match(q);
+    const fromKB = () => { const e = best.x.e, tx = typeof e[2 + L] === "function" ? e[2 + L]() : e[2 + L];
+      const rel = /^(hello|thanks|who|ntf|city|recite|dl|sleep|offline|points|acct|lang|install|update|tasbih|wird|reader|qibla|names|adhkar|support|share|searchapp|ramadan|times|hijri)$/.test(e[0]);
+      return R(tx + (fat && !rel ? (en ? NOTE_EN : NOTE_AR) : ""), e[4] ? e[4].split(";") : []); };
+    if (best && best.s >= 8) return fromKB();
+    const sr = SURAH_Q(nq);
+    if (sr) return R(en ? "Surah " + (SN_EN[sr.n - 1] || sr.name) + " — " + sr.ayat.length + " ayahs." : "سورة " + sr.name + " — " + sr.ayat.length + " آية.", ["surah:" + sr.id]);
+    const ni = NAME_Q(nq);
+    if (ni >= 0) return R(NAMES[ni][0] + " — " + (en ? NAMES[ni][2] : NAMES[ni][1]), ["name:" + ni]);
+    const ak = ADK_Q(nq);
+    if (ak) return R(en ? "Opening the adhkar: " + CATS[ak].n : "أذكار " + CATS[ak].n + " في صفحة الأذكار.", ["adk:" + ak]);
+    if (best && best.s >= 2.2) return fromKB();
+    if (fat && best && best.s >= 0.9) return fromKB();
+    if (fat) return R(en ? FATWA_EN : FATWA_AR, []);
+    const qt = toks(q).filter((t) => t.length >= 2);
+    if (qt.length >= 2 || (qt.length === 1 && qt[0].length >= 3)) {
+      const out = []; const qa = qt.map((t) => t.replace(/ا/g, "")).filter((t) => t.length >= 2); buildAY().forEach((a) => { if (out.length < 4 && qa.length && qa.every((t) => a[2].includes(t))) out.push(a); });
+      if (out.length) return R((en ? "Ayahs that contain your words:\n" : "آيات فيها كلماتك:\n") + out.slice(0, 3).map((a) => "﴿" + SURAHS.find((x) => x === a[0]).ayat[a[1]] + "﴾ (" + a[0].name + " " + (a[1] + 1) + ")").join("\n\n"), out.slice(0, 3).map((a) => "ayah:" + a[0].id + ":" + (a[1] + 1)));
+    }
+    return R(en ? "I couldn't find a clear answer. Try asking about the app (alerts, city, recitation, points), basics of worship (prayer, wudu, fasting, zakat), or type part of an ayah." : "لم أجد إجابة واضحة لسؤالك. جرّب أن تسأل عن التطبيق (التنبيهات، المدينة، التلاوة، النقاط) أو عن أساسيات العبادات (الصلاة، الوضوء، الصيام، الزكاة)، أو اكتب جزءًا من آية لأبحث عنها.", []);
+  }
+
+  /* ---------- الأزرار ---------- */
+  const TABN = { home: ["الرئيسية", "Home"], quran: ["المصحف", "Mushaf"], adhkar: ["الأذكار", "Adhkar"], tasbih: ["السبحة", "Tasbih"], wird: ["الورد", "Daily wird"], dev: ["المطوّر", "Developer"], names: ["أسماء الله الحسنى", "99 Names"], pts: ["النقاط", "Points"] };
+  const actLabel = (a) => { const [k, v] = [a.slice(0, a.indexOf(":")), a.slice(a.indexOf(":") + 1)], en = LANG() === "en";
+    if (k === "go") return (en ? "Open " : "افتح ") + (TABN[v] ? TABN[v][en ? 1 : 0] : v);
+    if (k === "city") return en ? "Choose city" : "اختر المدينة"; if (k === "settings") return en ? "Open settings" : "افتح الإعدادات"; if (k === "acct") return en ? "My account" : "حسابي";
+    if (k === "dev") return en ? "Developer & support" : "المطوّر والدعم"; if (k === "search") return en ? "Open search" : "افتح البحث";
+    if (k === "surah") return en ? "Open surah" : "افتح السورة"; if (k === "ayah") { const x = v.split(":"), sf = S[x[0]]; return (en ? "Open " : "افتح ") + (sf ? (en ? (SN_EN[sf.n - 1] || sf.name) : sf.name) : "") + " " + x[1]; } if (k === "adk") return en ? "Open adhkar" : "افتح الأذكار"; if (k === "name") return en ? "Open name" : "افتح الاسم"; return v; };
+  const RUN = (a) => { const i = a.indexOf(":"), k = a.slice(0, i), v = a.slice(i + 1); close();
+    setTimeout(() => {
+      if (k === "go") go(v); else if (k === "city") { if (window.__cityPicker) window.__cityPicker(); else go("home"); } else if (k === "settings") { $("#abSet").click(); }
+      else if (k === "acct") { go("home"); setTimeout(() => { const c = $(".pcard"); if (c) c.click(); }, 450); } else if (k === "dev") go("dev"); else if (k === "search") { $("#gsb").click(); }
+      else if (k === "surah") { go("quran"); openSurah(v); } else if (k === "ayah") { const x = v.split(":"); go("quran"); openSurah(x[0], +x[1]); }
+      else if (k === "adk") { if (CATS[v]) { adkCat = v; store.set("adkcat", adkCat); go("adhkar"); } } else if (k === "name") { const n = NAMES[+v]; if (n) { go("names"); renderNames(n[0]); } }
+    }, 260); };
+
+  /* ---------- الواجهة ---------- */
+  let panel = null, listEl = null, inEl = null, busy = false;
+  const SUG = [["متى الصلاة القادمة؟", "When is the next prayer?"], ["كيف أفعّل تنبيهات الصلاة؟", "How do I enable prayer alerts?"], ["كيف أصلي؟", "How do I pray?"], ["نصاب الزكاة", "Zakat nisab"], ["كيف أحمّل التلاوة بدون نت؟", "Download recitation offline"], ["كيف أكسب نقاط؟", "How do I earn points?"], ["دعاء الاستخارة", "Istikhara dua"], ["كيف أتوضأ؟", "How to perform wudu"], ["معنى الرحيم", "Meaning of Ar-Rahim"], ["منبه النوم", "Sleep timer"]];
+  const lite = () => document.documentElement.classList.contains("lite");
+  function add(kind, text, acts) {
+    const m = document.createElement("div"); m.className = "am " + kind; const t = document.createElement("div"); t.className = "amt"; t.textContent = text; m.appendChild(t);
+    if (acts && acts.length) { const bx = document.createElement("div"); bx.className = "aab"; acts.forEach((a) => { const b = document.createElement("button"); b.type = "button"; b.className = "aabtn"; b.textContent = actLabel(a); b.addEventListener("click", () => { buzz(8); RUN(a); }); bx.appendChild(b); }); m.appendChild(bx); }
+    listEl.appendChild(m); listEl.scrollTop = listEl.scrollHeight; return m;
+  }
+  function ask(q) {
+    q = String(q || "").trim().slice(0, 200); if (!q || busy) return; busy = true; add("me", q); inEl.value = "";
+    const dots = document.createElement("div"); dots.className = "am bot"; dots.innerHTML = '<div class="amt typing"><i></i><i></i><i></i></div>'; listEl.appendChild(dots); listEl.scrollTop = listEl.scrollHeight;
+    let r; try { r = reply(q); } catch (e) { r = { text: LANG() === "en" ? "Sorry, something went wrong. Please try again." : "عذرًا، حدث خطأ. حاول مرة أخرى.", acts: [] }; }
+    setTimeout(() => { dots.remove(); add("bot", r.text, r.acts); busy = false; }, lite() ? 60 : Math.min(900, 350 + r.text.length * 2));
+  }
+  function open() {
+    if (panel) return; const en = LANG() === "en";
+    panel = document.createElement("div"); panel.id = "astp"; panel.className = "astp"; panel.dir = $("#app") ? $("#app").dir || document.documentElement.dir : document.documentElement.dir; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", en ? "Al-Marwa Assistant" : "مساعد المروة");
+    panel.innerHTML = '<div class="asth"><button id="astx" class="ibtn" type="button" aria-label="' + (en ? "Close" : "إغلاق") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="astt"><b>' + (en ? "Al-Marwa Assistant" : "مساعد المروة") + '</b><small><i></i>' + (en ? "Works offline on your device" : "يعمل على جهازك بدون إنترنت") + '</small></div><span class="astlogo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" opacity=".7"/></svg></span></div><div class="astl" id="astl" aria-live="polite"></div><div class="astsg" id="astsg"></div><form class="astf" id="astf"><input id="astin" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="' + (en ? "Ask about the app or your faith…" : "اسأل عن التطبيق أو أمور الدين…") + '" aria-label="' + (en ? "Your question" : "سؤالك") + '"><button class="astsend" type="submit" aria-label="' + (en ? "Send" : "إرسال") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><p class="astn">' + (en ? "General brief answers, not fatwas. For personal rulings ask a scholar." : "إجابات عامة مختصرة وليست فتاوى. للمسائل الخاصة اسأل أهل العلم.") + "</p>";
+    document.body.appendChild(panel); listEl = panel.querySelector("#astl"); inEl = panel.querySelector("#astin");
+    requestAnimationFrame(() => panel.classList.add("on"));
+    const sg = panel.querySelector("#astsg"); SUG.sort(() => Math.random() - 0.5).slice(0, 8).forEach((s) => { const b = document.createElement("button"); b.type = "button"; b.className = "ascp"; b.textContent = s[en ? 1 : 0]; b.addEventListener("click", () => { buzz(6); ask(s[en ? 1 : 0]); }); sg.appendChild(b); });
+    panel.querySelector("#astx").addEventListener("click", close); panel.querySelector("#astf").addEventListener("submit", (e) => { e.preventDefault(); ask(inEl.value); });
+    add("bot", en ? "Peace be upon you 🌙 I'm Al-Marwa Assistant. Ask me how to use the app, general questions about prayer, wudu, fasting or zakat, or type part of an ayah and I'll find it." : "السلام عليكم ورحمة الله 🌙 أنا مساعد المروة. اسألني عن طريقة استخدام التطبيق، أو عن أساسيات الصلاة والوضوء والصيام والزكاة، أو اكتب جزءًا من آية لأبحث لك عنها.");
+    document.addEventListener("keydown", kd); const f = $("#gsb"); if (f) f.classList.add("hide"); const a = $("#ast"); if (a) a.classList.add("hide");
+  }
+  const kd = (e) => { if (e.key === "Escape") close(); };
+  function close() { if (!panel) return; const p = panel; panel = null; p.classList.remove("on"); document.removeEventListener("keydown", kd); setTimeout(() => { p.remove(); busy = false; if (window.__fabSync) window.__fabSync(); }, 300); }
+  const fab = document.createElement("button"); fab.id = "ast"; fab.type = "button"; fab.setAttribute("aria-label", "مساعد المروة");
+  fab.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" opacity=".75"/><path d="M5 16l.7 1.6L7.3 18.3 5.7 19 5 20.6 4.3 19 2.7 18.3 4.3 17.6z" opacity=".6"/></svg>';
+  fab.addEventListener("click", () => { buzz(10); open(); }); document.body.appendChild(fab);
+  window.__ast = { ask: (q) => reply(q), open: open, close: close, ids: KB.map((e) => e[0]), match: (q) => { const m = match(q).best; return { id: m && m.x.e[0], s: m && +m.s.toFixed(2) }; } };
+  if (window.__fabSync) window.__fabSync();
 })();
 
 
@@ -2407,6 +2673,7 @@ setInterval(applyWarm, 30000); applyWarm();
   const REC = [
     ["Alafasy_128kbps", "مشاري العفاسي", "Mishary Alafasy", "مرتّل", "Murattal"],
     ["qarafi", "عبد الله القرافي", "Abdullah Al-Qarafi", "السورة كاملة", "Full surah", "https://cdn.mp3quran.net/download/audio/abdullah-qarafi/r1/"],
+    ["shahat", "الشحات محمد أنور", "Al-Shahat Muhammad Anwar", "السورة كاملة", "Full surah", "https://archive.org/download/way2sona_20151219_2128/"],
     ["Minshawy_Murattal_128kbps", "محمد صديق المنشاوي", "Al-Minshawi", "مرتّل", "Murattal"],
     ["Minshawy_Mujawwad_192kbps", "المنشاوي (مجوّد)", "Al-Minshawi (Mujawwad)", "مجوّد", "Mujawwad"],
     ["Husary_128kbps", "محمود خليل الحصري", "Mahmoud Al-Husary", "مرتّل", "Murattal"],
@@ -2434,7 +2701,7 @@ setInterval(applyWarm, 30000); applyWarm();
   let on = false, idx = 0, seq = [], heard = 0, k = 0, tries = 0, wait = 0;
   const ico = $("#recIco"), PL = "M8 5v14l11-7z", PA = "M7 5h4v14H7zM13 5h4v14h-4z";
   const pad = (n, w) => String(n).padStart(w, "0");
-  const RB = {}; REC.forEach((r) => { if (r[5]) RB[r[0]] = r[5]; });
+  const RB = {}; REC.forEach((r) => { if (r[5]) RB[r[0]] = r[5]; }); window.__recList = REC.map((r) => [r[1], r[2]]);
   const url = (f) => urlOfW(f, who);
   function drawWho() { const b2 = $("#recWhoBtn"); if (b2) b2.querySelector("span").textContent = nameOf(who); const lb = $("#recAuto"); if (lb) { lb.classList.toggle("on", auto); lb.setAttribute("aria-pressed", String(auto)); } }
   function ui() { const en = window.__LANG === "en"; ico.setAttribute("d", on ? PA : PL); $("#recbar").classList.toggle("on", on); $("#recbar").classList.toggle("buf", on && !!wait);
@@ -2482,6 +2749,29 @@ setInterval(applyWarm, 30000); applyWarm();
   $("#recWhoBtn").addEventListener("click", () => sheet({ title: window.__LANG === "en" ? "Choose reciter" : "اختر القارئ", cur: who, items: REC.map((r) => ({ id: r[0], t: window.__LANG === "en" ? r[2] : r[1], s: window.__LANG === "en" ? r[4] : r[3], ic: (window.__LANG === "en" ? r[2] : r[1]).charAt(0) })),
     pick: (id) => { who = id; store.set("reciter", id); drawWho(); if (on) { au.forEach((x) => { x.dataset.f = ""; }); tries = 0; play(); } } }));
   $("#recAuto").addEventListener("click", () => { auto = !auto; store.set("recauto", auto); drawWho(); toast(auto ? (window.__LANG === "en" ? "Continues to the next surah" : "سيكمل للسورة التالية") : (window.__LANG === "en" ? "Stops at the end of the surah" : "سيتوقف عند نهاية السورة")); });
+
+  /* ---- sleep timer (stops recitation gently) ---- */
+  (function () {
+    let slEnd = 0, slT = 0, slTick = 0, slPrev = null, slSurah = false; const slBtn = $("#rSleep"), slBdg = $("#sleepT"); if (!slBtn) return;
+    const slDraw = () => { const left = slEnd ? Math.max(0, slEnd - Date.now()) : 0; slBtn.classList.toggle("on", !!(slEnd || slSurah)); slBdg.textContent = slEnd ? Math.max(1, Math.ceil(left / 60000)) + TX("د", "m") : (slSurah ? "●" : ""); };
+    const slClear = () => { clearTimeout(slT); clearInterval(slTick); slEnd = 0; slSurah = false; if (slPrev !== null) { auto = slPrev; slPrev = null; drawWho(); } slDraw(); };
+    const slStop = (soft) => { const v0 = au.map((x) => x.volume), t0 = Date.now(), fin = () => { stop(); try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} au.forEach((x) => { try { x.volume = 1; } catch (e) {} }); };
+      if (!soft || !on) { fin(); return; } const iv = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / 6000); au.forEach((x, i) => { try { x.volume = v0[i] * (1 - p); } catch (e) {} }); if (p >= 1) { clearInterval(iv); fin(); } }, 200); };
+    const slFire = () => { slClear(); slStop(true); toast(TX("تصبح على خير، تم إيقاف التلاوة", "Good night — playback stopped")); };
+    const slSet = (m) => { slClear(); slEnd = Date.now() + m * 60000; slT = setTimeout(slFire, m * 60000); slTick = setInterval(() => { if (Date.now() >= slEnd) slFire(); else slDraw(); }, 15000); slDraw(); toast(TX("سيتوقف الصوت بعد " + m + " دقيقة", "Audio will stop in " + m + " min")); };
+    document.addEventListener("visibilitychange", () => { if (slEnd && Date.now() >= slEnd) slFire(); else slDraw(); });
+    setInterval(() => { if (slSurah && !on) { slClear(); toast(TX("انتهت السورة، تصبح على خير", "Surah finished — good night")); } }, 1500);
+    slBtn.addEventListener("click", () => {
+      const items = [10, 15, 30, 45, 60, 90].map((m) => ({ id: "m" + m, ic: "☾", t: TX(m + " دقيقة", m + " minutes"), s: m >= 60 ? TX((m / 60) + (m === 60 ? " ساعة" : " ساعة ونصف"), m === 60 ? "1 hour" : "1.5 hours") : "" }));
+      items.push({ id: "end", ic: "●", t: TX("حتى نهاية السورة", "Until the surah ends"), s: TX("يتوقف دون الانتقال للسورة التالية", "Stops without moving to the next surah") });
+      if (slEnd || slSurah) items.push({ id: "off", ic: "✕", t: TX("إلغاء المنبّه", "Cancel timer") });
+      sheet({ title: TX("منبّه النوم", "Sleep timer"), items, cur: slSurah ? "end" : "", pick: (id) => {
+        if (id === "off") { slClear(); toast(TX("تم إلغاء المنبّه", "Timer cancelled")); return; }
+        if (id === "end") { if (!on) { toast(TX("ابدأ الاستماع أولاً", "Start listening first")); return; } slClear(); slSurah = true; slPrev = auto; auto = false; drawWho(); slDraw(); toast(TX("سيتوقف عند نهاية السورة", "Will stop at the end of the surah")); return; }
+        slSet(+id.slice(1));
+      } });
+    });
+  })();
   drawWho();
 
   /* ---- offline download manager ---- */
@@ -2531,10 +2821,33 @@ setInterval(applyWarm, 30000); applyWarm();
     btn.innerHTML = lb.querySelector("svg").outerHTML + '<span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     lb.replaceWith(btn);
     const keep = document.createElement("div"); keep.hidden = true; keep.appendChild(sel); document.body.appendChild(keep);
-    const draw = () => { const n = CITIES[cityIdx].n; btn.querySelector("span").textContent = n; };
+    const draw = () => { btn.querySelector("span").textContent = cn(CITIES[cityIdx]); };
     const en = (n) => { try { const m = window.__tr && window.__tr(n); return m || n; } catch (e) { return n; } };
-    btn.addEventListener("click", () => sheet({ title: window.__LANG === "en" ? "Choose city" : "اختر المدينة", cur: String(cityIdx), items: CITIES.map((c, i) => ({ id: String(i), t: c.n, s: c.m === "egy" ? (window.__LANG === "en" ? "Egyptian Survey Authority" : "الهيئة المصرية للمساحة") : (window.__LANG === "en" ? "Umm al-Qura" : "أم القرى"), ic: "◉" })),
-      pick: (id) => { sel.value = id; sel.dispatchEvent(new Event("change")); draw(); } }));
+    const norm = (t) => String(t || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+    const base = []; let acc = 0; GROUPS.forEach((g) => { base.push(acc); acc += g.c.length; });
+    function cityPicker() {
+      const old = $("#shx"); if (old) old.remove(); const en = window.__LANG === "en";
+      const w = document.createElement("div"); w.id = "shx"; w.className = "shx cps"; w.dir = document.documentElement.dir; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
+      const chips = GROUPS.map((g, gi) => '<button type="button" class="cchip" data-g="' + gi + '">' + escH(en ? g.ge : g.g) + "</button>").join("");
+      w.innerHTML = '<div class="shbk"></div><div class="shp"><i class="shg"></i><h3>' + TX("اختر المدينة", "Choose city") + '</h3><small class="cnote">' + TX("تُحسب مواقيت الصلاة بحسب طريقة الجهة الرسمية لكل بلد", "Prayer times follow each country's official method") + '</small><label class="csr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="csIn" type="search" autocomplete="off" maxlength="40" placeholder="' + TX("ابحث عن مدينة أو محافظة", "Search city or governorate") + '" aria-label="' + TX("بحث", "Search") + '"></label><div class="cchips">' + chips + '</div><div class="shl" id="csL"></div></div>';
+      document.body.appendChild(w); requestAnimationFrame(() => w.classList.add("on"));
+      const L = w.querySelector("#csL"), close = () => { w.classList.remove("on"); setTimeout(() => w.remove(), 320); document.removeEventListener("keydown", kd); }, kd = (e) => { if (e.key === "Escape") close(); }; document.addEventListener("keydown", kd);
+      const build = (q) => { q = norm(q.trim()); let h = "", any = false;
+        GROUPS.forEach((g, gi) => { const gm = q && (norm(g.g).includes(q) || norm(g.ge).includes(q) || norm("محافظة " + g.g).includes(q));
+          const rows = []; g.c.forEach((c, ci) => { if (!q || gm || norm(c[0]).includes(q) || norm(c[1]).includes(q)) rows.push(base[gi] + ci); });
+          if (!rows.length) return; any = true;
+          h += '<h4 class="cgh" data-g="' + gi + '"><span>' + escH(gnm(g)) + "</span><em>" + rows.length + "</em></h4>" + rows.map((k) => { const c = CITIES[k];
+            return '<button type="button" class="shi cit' + (k === cityIdx ? " on" : "") + '" data-i="' + k + '"><span class="sha">' + (g.gov ? "◉" : "✦") + '</span><span class="shm"><b>' + escH(cn(c)) + "</b><small>" + escH(g.gov ? (en ? "Egypt" : "مصر") : mnm(c.m)) + '</small></span><span class="shc">✓</span></button>'; }).join(""); });
+        L.innerHTML = any ? h : '<p class="cnone">' + TX("لا توجد نتائج", "No results") + "</p>"; };
+      build("");
+      w.querySelector("#csIn").addEventListener("input", (e) => { build(e.target.value); L.scrollTop = 0; });
+      w.addEventListener("click", (e) => {
+        if (e.target.classList.contains("shbk")) { close(); return; }
+        const ch = e.target.closest(".cchip"); if (ch) { w.querySelector("#csIn").value = ""; build(""); const el = L.querySelector('.cgh[data-g="' + ch.dataset.g + '"]'); if (el) L.scrollTo({ top: el.offsetTop - L.offsetTop, behavior: "smooth" }); return; }
+        const b2 = e.target.closest(".cit"); if (!b2) return; buzz(10); sel.value = b2.dataset.i; sel.dispatchEvent(new Event("change")); draw(); close(); });
+      const on = L.querySelector(".cit.on"); if (on) setTimeout(() => { try { L.scrollTo({ top: on.offsetTop - L.offsetTop - 80 }); } catch (e) {} }, 80);
+    }
+    window.__cityPicker = cityPicker; btn.addEventListener("click", cityPicker);
     sel.addEventListener("change", draw); draw();
   })();
 
@@ -2597,18 +2910,27 @@ setInterval(applyWarm, 30000); applyWarm();
       const old = $("#shx"); if (old) old.remove();
       const en = window.__LANG === "en", root = document.documentElement, light = root.getAttribute("data-theme") === "light";
       const w = document.createElement("div"); w.id = "shx"; w.className = "shx"; w.dir = $("#app").dir || "rtl";
-      const row = (id, ic, t, sub) => '<button type="button" class="shi" id="' + id + '"><span class="sha">' + ic + '</span><span class="shm"><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : "") + '</span></button>';
-      w.innerHTML = '<div class="shbk"></div><div class="shp"><i class="shg"></i><h3>' + T2("الإعدادات", "Settings") + '</h3><div class="shl setl">' +
+      const SV = (k) => ({ pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>', bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>', book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>', user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>', ref: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/></svg>', head: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>', info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>', trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>' })[k];
+      const row = (id, ic, t, sub) => '<button type="button" class="shi srw" id="' + id + '"><span class="sha">' + SV(ic) + '</span><span class="shm"><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : "") + '</span><i class="sgc">' + (en ? "›" : "‹") + '</i></button>';
+      const VER = String(((document.querySelector('meta[name="build"]') || {}).content || "").replace(/^v/, "")), cc = CITIES[cityIdx];
+      const sg = (t) => '<h4 class="sgh">' + t + '</h4>';
+      w.innerHTML = '<div class="shbk"></div><div class="shp"><i class="shg"></i><div class="sthd"><img src="icons/icon-192.png" alt="" width="48" height="48"><div><h3>' + T2("الإعدادات", "Settings") + '</h3><small>' + T2("المروة · الإصدار ", "Al-Marwa · version ") + VER + '</small></div></div><div class="shl setl">' +
+        sg(T2("المظهر واللغة", "Appearance & language")) + '<div class="sgrp">' +
         '<div class="srow"><b>' + T2("اللغة", "Language") + '</b><div class="sseg" data-k="lang"><button type="button" data-v="ar">العربية</button><button type="button" data-v="en">English</button></div></div>' +
-        '<div class="srow"><b>' + T2("وضع الأداء الخفيف", "Light performance mode") + '</b><div class="sseg" data-k="perf"><button type="button" data-v="auto">' + T2("تلقائي", "Auto") + '</button><button type="button" data-v="on">' + T2("تشغيل", "On") + '</button><button type="button" data-v="off">' + T2("إيقاف", "Off") + '</button></div></div>' +
         '<div class="srow"><b>' + T2("المظهر", "Theme") + '</b><div class="sseg" data-k="theme"><button type="button" data-v="dark">' + T2("داكن", "Dark") + '</button><button type="button" data-v="light">' + T2("فاتح", "Light") + '</button></div></div>' +
-        row("stAcc", "👤", T2("حسابي وخلفية التطبيق", "My account & background"), T2("الاسم والصورة والخلفية", "Name, avatar and background")) +
-        row("stNtf", "🔔", T2("تنبيهات الصلاة", "Prayer notifications"), T2("التنبيه والأذان والاهتزاز", "Alerts, adhan and vibration")) +
-        row("stRd", "📖", T2("إعدادات القراءة", "Reading settings"), T2("الخط والتباعد والصفحة والوضع الليلي", "Font, spacing, page and night mode")) +
-        row("stUp", "⟳", T2("التحقق من التحديثات", "Check for updates"), "") +
-        row("stSup", "🎧", T2("الدعم الفني", "Technical support"), T2("راسلنا على تيليجرام", "Message us on Telegram")) +
-        row("stAbout", "ℹ️", T2("عن التطبيق والمطوّر", "About & developer"), T2("المروة · الإصدار 28", "Al-Marwa · version 28")) +
-        row("stClr", "🗑", T2("مسح بيانات التطبيق", "Clear app data"), T2("يمسح التقدّم والإعدادات ويُبقي حسابك", "Clears progress and settings, keeps your account")) + '</div></div>';
+        '<div class="srow"><b>' + T2("وضع الأداء الخفيف", "Light performance mode") + '</b><div class="sseg" data-k="perf"><button type="button" data-v="auto">' + T2("تلقائي", "Auto") + '</button><button type="button" data-v="on">' + T2("تشغيل", "On") + '</button><button type="button" data-v="off">' + T2("إيقاف", "Off") + '</button></div></div></div>' +
+        sg(T2("الصلاة والموقع", "Prayer & location")) + '<div class="sgrp">' +
+        row("stCity", "pin", T2("المدينة والمحافظة", "City & governorate"), escH(cn(cc)) + " · " + escH(gnm(GROUPS[cc.g]))) +
+        row("stNtf", "bell", T2("تنبيهات الصلاة", "Prayer notifications"), T2("التنبيه والأذان والاهتزاز", "Alerts, adhan and vibration")) + '</div>' +
+        sg(T2("القراءة", "Reading")) + '<div class="sgrp">' +
+        row("stRd", "book", T2("إعدادات القراءة", "Reading settings"), T2("الخط والتباعد والصفحة والوضع الليلي", "Font, spacing, page and night mode")) + '</div>' +
+        sg(T2("الحساب", "Account")) + '<div class="sgrp">' +
+        row("stAcc", "user", T2("حسابي وخلفية التطبيق", "My account & background"), T2("الاسم والصورة والخلفية", "Name, avatar and background")) + '</div>' +
+        sg(T2("المساعدة", "Help")) + '<div class="sgrp">' +
+        row("stUp", "ref", T2("التحقق من التحديثات", "Check for updates"), "") +
+        row("stSup", "head", T2("الدعم الفني", "Technical support"), T2("راسلنا على تيليجرام", "Message us on Telegram")) +
+        row("stAbout", "info", T2("عن التطبيق والمطوّر", "About & developer"), T2("المهندس عثمان", "Eng. Osman")) + '</div>' +
+        '<div class="sgrp dng">' + row("stClr", "trash", T2("مسح بيانات التطبيق", "Clear app data"), T2("يمسح التقدّم والإعدادات ويُبقي حسابك", "Clears progress and settings, keeps your account")) + '</div></div></div>';
       document.body.appendChild(w); requestAnimationFrame(() => w.classList.add("on"));
       const close = () => { w.classList.remove("on"); setTimeout(() => w.remove(), 320); };
       const pfv = () => { try { return localStorage.getItem("ui_perf") || "auto"; } catch (x) { return "auto"; } };
@@ -2622,7 +2944,8 @@ setInterval(applyWarm, 30000); applyWarm();
           if (k === "lang" && v !== (en ? "en" : "ar")) { try { localStorage.setItem("ui_lang", v); } catch (x) {} location.reload(); return; }
           if (k === "theme" && v !== (root.getAttribute("data-theme") === "light" ? "light" : "dark")) { $("#bTheme").click(); mark(); } return; }
         const b = e.target.closest(".shi"); if (!b) return; buzz(8);
-        if (b.id === "stAcc") { close(); go("home"); setTimeout(() => { const c = $(".pcard"); if (c) c.click(); }, 450); }
+        if (b.id === "stCity") { close(); setTimeout(() => { if (window.__cityPicker) window.__cityPicker(); }, 330); }
+        else if (b.id === "stAcc") { close(); go("home"); setTimeout(() => { const c = $(".pcard"); if (c) c.click(); }, 450); }
         else if (b.id === "stNtf") { close(); go("home"); setTimeout(() => { const n = $("#ntf"); if (n) n.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350); }
         else if (b.id === "stRd") { close(); go("quran"); if (!cur) { openSurah("1"); } setTimeout(() => { const g = $("#rSet"); if (g) g.click(); }, 500); }
         else if (b.id === "stUp") { close(); if (window.__chkUpd) window.__chkUpd(); toast(T2("جارٍ التحقق من التحديثات…", "Checking for updates…")); try { navigator.serviceWorker.getRegistration().then((r) => r ? r.update() : null).then(() => setTimeout(() => toast(T2("التطبيق محدّث. لو ظهر شريط التحديث اضغط عليه.", "You're up to date. If an update banner appears, tap it.")), 1500)).catch(() => {}); } catch (x) {} }
@@ -2773,9 +3096,10 @@ setInterval(tickHome, 1000);
   const BGS = [["الزمرد", "Emerald", "#0d4630", "#07160f"], ["الليل", "Midnight", "#0c2a5c", "#060d1d"], ["الملكي", "Royal", "#3a1670", "#0d0619"], ["العنابي", "Ruby", "#5e1220", "#14050a"], ["الفحمي", "Charcoal", "#2a2a2e", "#050506"], ["المحيط", "Ocean", "#0b5560", "#04141a"]];
   const AVS = ["🌙", "⭐", "🕌", "📖", "🤲", "🌿", "🕋", "🌹", "🦋", "🦅", "🌸", "☀️"];
   const PK = "prof_" + String(sess.id || "g").slice(0, 60);
-  const gp = () => { try { const v = JSON.parse(localStorage.getItem(PK) || "{}"); return { bg: Math.max(0, Math.min(5, +v.bg | 0)), av: Math.max(0, Math.min(AVS.length - 1, +v.av | 0)), name: typeof v.name === "string" ? v.name.slice(0, 30) : "" }; } catch (e) { return { bg: 0, av: 0, name: "" }; } };
+  const gp = () => { try { const v = JSON.parse(localStorage.getItem(PK) || "{}"); return { bg: Math.max(0, Math.min(5, +v.bg | 0)), av: Math.max(0, Math.min(AVS.length - 1, +v.av | 0)), name: typeof v.name === "string" ? v.name.slice(0, 30) : "", img: (typeof v.img === "string" && v.img.length < 900000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v.img)) ? v.img : "", full: !!v.full }; } catch (e) { return { bg: 0, av: 0, name: "", img: "", full: false }; } };
   const sp = (o) => { try { localStorage.setItem(PK, JSON.stringify(o)); } catch (e) {} };
-  const applyBg = () => { document.documentElement.dataset.bg = sess.guest ? "0" : String(gp().bg); };
+  const setPbg = (img, full) => { let d = document.getElementById("pbg"); if (img && full) { if (!d) { d = document.createElement("div"); d.id = "pbg"; d.setAttribute("aria-hidden", "true"); document.body.insertBefore(d, document.body.firstChild); } d.style.backgroundImage = 'url("' + img + '")'; document.documentElement.classList.add("hasimg"); } else { if (d) d.remove(); document.documentElement.classList.remove("hasimg"); } };
+  const applyBg = () => { const q = gp(); document.documentElement.dataset.bg = sess.guest ? "0" : String(q.bg); setPbg(sess.guest ? "" : q.img, q.full); };
   applyBg();
   const first = (n) => String(n || "").trim().split(/\s+/)[0] || "";
   function draw() {
@@ -2787,33 +3111,48 @@ setInterval(tickHome, 1000);
       c.addEventListener("click", () => { try { localStorage.setItem("auth_want", "up"); localStorage.removeItem("auth_session"); } catch (e) {} location.reload(); });
     } else {
       const p = gp(), nm = p.name || sess.name, b = BGS[p.bg];
-      c.className = "pcard"; c.style.setProperty("--c1", b[2]); c.style.setProperty("--c2", b[3]);
-      c.innerHTML = '<span class="pav">' + AVS[p.av] + '</span><span class="pmid"><b>' + T2("أهلًا ", "Hello ") + escH(first(nm)) + '</b><small>' + T2("اضغط لتعديل اسمك وخلفيتك", "Tap to edit your name and background") + '</small></span>'
+      c.className = "pcard" + (p.img ? " hasimg" : ""); c.style.setProperty("--c1", b[2]); c.style.setProperty("--c2", b[3]); if (p.img) c.style.backgroundImage = 'linear-gradient(135deg, rgba(0,0,0,.6), rgba(0,0,0,.2)), url("' + p.img + '")';
+      c.innerHTML = '<span class="pav">' + AVS[p.av] + '</span><span class="pmid"><b>' + T2("أهلًا ", "Hello ") + escH(first(nm)) + '</b><small>' + T2("اضغط لتعديل اسمك وصورتك وخلفيتك", "Tap to edit your name, photo and background") + '</small></span>'
       const sg = document.createElement("span"); sg.className = "pgo spk2"; sg.setAttribute("role", "button"); sg.setAttribute("aria-label", "تحية صوتية"); sg.textContent = "🔊"; sg.addEventListener("click", (ev) => { ev.stopPropagation(); const h = new Date().getHours(); speakAr(T2((h < 12 ? "صباح الخير" : h < 18 ? "مساء الخير" : "مساء النور") + " يا " + first(nm) + ". السلام عليكم ورحمة الله وبركاته. أسأل الله أن يتقبل منك.", "Hello " + first(nm))); }); c.appendChild(sg);
       c.addEventListener("click", edit);
     }
     row.appendChild(c);
   }
   function edit() {
-    const p = gp(); let bg = p.bg, av = p.av;
+    const p = gp(); let bg = p.bg, av = p.av, img = p.img, full = p.full;
     const w = document.createElement("div"); w.className = "shx"; w.dir = document.documentElement.dir;
     w.innerHTML = '<div class="shbk"></div><div class="shp"><i class="shg"></i><h3>' + T2("حسابي", "My account") + '</h3><div class="shl pf">' +
       '<label>' + T2("الاسم", "Name") + '<input id="pfN" maxlength="30" autocomplete="off"></label>' +
       '<div><b style="font-size:.9rem">' + T2("الصورة", "Avatar") + '</b><div class="pgrid" id="pfA" style="margin-top:6px">' + AVS.map((a, i) => '<button type="button" data-i="' + i + '">' + a + '</button>').join("") + '</div></div>' +
       '<div><b style="font-size:.9rem">' + T2("خلفية التطبيق", "App background") + '</b><div class="pgrid bgs" id="pfB" style="margin-top:6px">' + BGS.map((x, i) => '<button type="button" data-i="' + i + '" style="background:linear-gradient(135deg,' + x[2] + ',' + x[3] + ')">' + T2(x[0], x[1]) + '</button>').join("") + '</div></div>' +
+      '<div><b style="font-size:.9rem">' + T2("صورتي من المعرض", "My photo from gallery") + '</b><div class="pph"><div class="ppv" id="pfPv" role="img" aria-label="' + T2("معاينة الصورة", "Photo preview") + '"></div><div class="ppb"><button type="button" id="pfPh">' + T2("اختيار صورة", "Choose photo") + '</button><button type="button" id="pfPhX" hidden>' + T2("إزالة", "Remove") + '</button></div></div><label class="pchk"><input type="checkbox" id="pfFull"><span>' + T2("استخدامها كخلفية للتطبيق كله", "Use it as the whole app background") + '</span></label><small class="pnote" id="pfMsg">' + T2("تبقى الصورة على جهازك فقط ولا تُرفع لأي مكان.", "The photo stays on your device and is never uploaded.") + '</small><input type="file" id="pfFile" accept="image/*" hidden></div>' +
       '<div class="pbtns"><button type="button" id="pfOut">' + T2("تسجيل الخروج", "Sign out") + '</button><button type="button" class="sv" id="pfSv">' + T2("حفظ", "Save") + '</button></div></div></div>';
     document.body.appendChild(w); requestAnimationFrame(() => w.classList.add("on"));
     const close = () => { w.classList.remove("on"); setTimeout(() => w.remove(), 320); };
     const nI = w.querySelector("#pfN"); nI.value = p.name || sess.name || "";
-    const mark = () => { w.querySelectorAll("#pfA button").forEach((b) => b.classList.toggle("on", +b.dataset.i === av)); w.querySelectorAll("#pfB button").forEach((b) => b.classList.toggle("on", +b.dataset.i === bg)); document.documentElement.dataset.bg = String(bg); };
+    const mark = () => { w.querySelectorAll("#pfA button").forEach((b) => b.classList.toggle("on", +b.dataset.i === av)); w.querySelectorAll("#pfB button").forEach((b) => b.classList.toggle("on", +b.dataset.i === bg)); document.documentElement.dataset.bg = String(bg); const pv = w.querySelector("#pfPv"); pv.style.backgroundImage = img ? 'url("' + img + '")' : ""; pv.classList.toggle("has", !!img); w.querySelector("#pfPhX").hidden = !img; w.querySelector("#pfPh").textContent = img ? T2("تغيير الصورة", "Change photo") : T2("اختيار صورة", "Choose photo"); w.querySelector("#pfFull").checked = full; w.querySelector("#pfFull").disabled = !img; setPbg(img, full); };
+    const msg = (t) => { w.querySelector("#pfMsg").textContent = t; };
+    const shrink = async (file) => {
+      let bmp = null; try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (e) { bmp = null; }
+      if (!bmp) { const url = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file); }); bmp = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = url; }); }
+      const W0 = bmp.width || bmp.naturalWidth, H0 = bmp.height || bmp.naturalHeight; if (!W0 || !H0) throw new Error("size");
+      let k = Math.min(1, 1000 / Math.max(W0, H0)), q = 0.8, out = "";
+      for (let i = 0; i < 6; i++) { const cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(W0 * k)); cv.height = Math.max(1, Math.round(H0 * k)); const cx = cv.getContext("2d"); cx.fillStyle = "#000"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height); out = cv.toDataURL("image/jpeg", q); if (out.length < 600000) break; k *= 0.8; q = Math.max(0.55, q - 0.05); }
+      try { if (bmp.close) bmp.close(); } catch (e) {} if (out.length >= 900000 || !/^data:image\/jpeg;base64,/.test(out)) throw new Error("big"); return out; };
+    w.querySelector("#pfFile").addEventListener("change", async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+      if (!/^image\//.test(f.type)) { msg(T2("اختر ملف صورة فقط.", "Please choose an image file.")); return; } if (f.size > 25 * 1024 * 1024) { msg(T2("الصورة كبيرة جدًا، اختر صورة أصغر.", "That photo is too large; pick a smaller one.")); return; }
+      msg(T2("جارٍ تجهيز الصورة…", "Preparing photo…")); try { img = await shrink(f); if (!full) full = true; mark(); msg(T2("تم! اضغط «حفظ» لتثبيتها.", "Done! Tap Save to keep it.")); } catch (x) { msg(T2("تعذّر قراءة الصورة، جرّب صورة أخرى.", "Couldn't read that photo; try another.")); } });
+    w.querySelector("#pfFull").addEventListener("change", (e) => { full = !!e.target.checked; mark(); });
     mark();
     w.addEventListener("click", (e) => {
       if (e.target.classList.contains("shbk")) { applyBg(); close(); return; }
       const a = e.target.closest("#pfA button"), b2 = e.target.closest("#pfB button");
       if (a) { av = +a.dataset.i; mark(); } else if (b2) { bg = +b2.dataset.i; mark(); }
+      if (e.target.id === "pfPh") w.querySelector("#pfFile").click();
+      if (e.target.id === "pfPhX") { img = ""; full = false; mark(); msg(T2("تمت الإزالة. اضغط «حفظ».", "Removed. Tap Save.")); }
       if (e.target.id === "pfOut") { try { localStorage.removeItem("auth_session"); } catch (x) {} location.reload(); }
       if (e.target.id === "pfSv") {
-        const nm = nI.value.trim().slice(0, 30) || sess.name; sp({ bg: bg, av: av, name: nm });
+        const nm = nI.value.trim().slice(0, 30) || sess.name; sp({ bg: bg, av: av, name: nm, img: img, full: full && !!img });
         try { const se = JSON.parse(localStorage.getItem("auth_session") || "null"); if (se) { se.name = nm; localStorage.setItem("auth_session", JSON.stringify(se)); } const us = JSON.parse(localStorage.getItem("auth_users") || "{}"); if (us && us[sess.id]) { us[sess.id].name = nm; localStorage.setItem("auth_users", JSON.stringify(us)); } } catch (x) {}
         sess.name = nm; applyBg(); draw(); close();
       }
@@ -2875,7 +3214,7 @@ setInterval(tickHome, 1000);
 "الفجر":"Fajr","الشروق":"Sunrise","الظهر":"Dhuhr","العصر":"Asr","المغرب":"Maghrib","العشاء":"Isha","ص":"AM","م":"PM",
 "الأحد":"Sunday","الاثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday","السبت":"Saturday",
 "القاهرة":"Cairo","الجيزة":"Giza","الإسكندرية":"Alexandria","الزقازيق":"Zagazig","المنصورة":"Mansoura","طنطا":"Tanta","بورسعيد":"Port Said","السويس":"Suez","أسيوط":"Asyut","الأقصر":"Luxor","أسوان":"Aswan","مكة المكرمة":"Makkah","المدينة المنورة":"Madinah","الرياض":"Riyadh","دبي":"Dubai","الكويت":"Kuwait City","الدوحة":"Doha","عمّان":"Amman","القدس":"Jerusalem","بغداد":"Baghdad","الخرطوم":"Khartoum","تونس":"Tunis","الدار البيضاء":"Casablanca",
-"المواقيت محسوبة تقريبية بحسب المدينة (الهيئة المصرية للمساحة، وأم القرى لمدن الحجاز). قد تختلف دقيقة أو دقيقتين عن التقويم الرسمي.":"Times are approximate for the selected city (Egyptian General Authority of Survey; Umm al-Qura for Hejaz cities). They may differ by a minute or two from the official calendar.",
+"المواقيت محسوبة على جهازك بحسب مدينتك وطريقة الجهة الرسمية لبلدك (الهيئة المصرية للمساحة لمصر، وأم القرى للسعودية، وهكذا). قد تختلف دقيقة أو دقيقتين عن التقويم الرسمي.":"Times are computed on your device for your city using your country's official method (Egyptian Survey Authority for Egypt, Umm al-Qura for Saudi Arabia, etc.). They may differ by a minute or two from the official calendar.",
 "آية اليوم":"Ayah of the day","شارك على واتساب":"Share on WhatsApp","افتح في المصحف":"Open in Mushaf","التاريخ والمناسبات":"Date and occasions","يوم":"days","هـ":"AH","الآن":"Now",
 "التواريخ الهجرية بتقويم أم القرى، وقد تختلف يومًا عن رؤية الهلال في بلدك.":"Hijri dates follow the Umm al-Qura calendar and may differ by a day from local moon sighting.",
 "ليلة الإسراء والمعراج":"Isra and Mi'raj","أول أيام رمضان":"First day of Ramadan","ليلة ٢٧ رمضان":"Laylat al-Qadr (27 Ramadan)","عيد الفطر":"Eid al-Fitr","عيد الأضحى":"Eid al-Adha","يوم عرفة":"Day of Arafah","يوم عاشوراء":"Day of Ashura","المولد النبوي الشريف":"Mawlid an-Nabi","بداية العام الهجري":"Islamic New Year","يوم الجمعة":"Friday",
