@@ -34,7 +34,7 @@ jobs:
             const fs = require("fs");
             const config = JSON.parse(fs.readFileSync("capacitor.config.json"));
             config.server = {
-              url: "https://github.io",
+              url: "https://osman667529.github.io/ALMARWAQR/
               cleartext: true
             };
             fs.writeFileSync("capacitor.config.json", JSON.stringify(config, null, 2));
