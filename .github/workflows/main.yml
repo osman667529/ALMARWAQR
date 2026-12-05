@@ -39,9 +39,11 @@ jobs:
             };
             fs.writeFileSync("capacitor.config.json", JSON.stringify(config, null, 2));
           '
+      - name: 4. Add Android Platform
+        run: |
           npx cap add android
 
-- name: 5. تركيب أيقونة التطبيق
+      - name: 5. Setup App Icon
         run: |
           if [ -f "icons/icon-512.png" ]; then
             mkdir -p assets
