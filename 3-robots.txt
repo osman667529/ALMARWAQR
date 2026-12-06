@@ -1,0 +1,59 @@
+# robots.txt — المروة / Elmarwa
+# https://osman667529.github.io/ALMARWAQR/
+#
+# ملاحظة: الموقع مستضاف على GitHub Pages كصفحة مشروع، فمسار هذا الملف هو
+# https://osman667529.github.io/ALMARWAQR/robots.txt
+# والقواعد القياسية تُقرأ من جذر النطاق (https://osman667529.github.io/robots.txt)
+# وهذا الجذر ليس تحت سيطرتنا. الملف هنا للزوار الذين يقرأونه من مسار المشروع،
+# وخريطة الموقع مُعلنة أيضًا في llms.txt وفي صفحة «عن التطبيق».
+
+User-agent: *
+Allow: /
+
+# مساعدات الذكاء الاصطناعي — مسموح لها بالزحف والفهرسة
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://osman667529.github.io/ALMARWAQR/sitemap.xml
