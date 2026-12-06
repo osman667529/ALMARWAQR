@@ -1,9 +1,9 @@
 <!doctype html><html><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+TUP4BZZzunjfRhy6oi3DwIweW/CV/cdejYRP4+14qs=' 'sha256-PpX+fuBV1mnnSYFPl99P6pqbi9qgVx345TZFB0/m/dY=' 'sha256-XtKGzi2c1BlDa9SaUxFX69zidYOy/zdaAib/7WpMJaU=' 'sha256-gq7OhOrQq8HYVsOI0/6kmSnc2ssOiG5sUnxp8OW6lKI=' 'sha256-iEMeKuhhOPiyf/l4BdRsqcgCG+i11Cr5ahR9QHTa7kE=' 'sha256-O1RxOt7C284zzMXv5bXwexoyaPP/tAP0wRyDhT4y844=' 'sha256-PkaVNglf72ds6RkbgX212o2cdvUVeih5EgHJS80E9Kg=' 'sha256-fr1msFk4cPQHGj3uw1O011ojPhwBfYA6elK7Zl+rETM=' 'sha256-/bI6DA8r8SaKV9DFDc/rlbRV0OTRHPqJaN7Gn2h0fVs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: https://everyayah.com https://cdn.mp3quran.net https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; connect-src 'self' https://everyayah.com https://cdn.mp3quran.net https://api.alquran.cloud https://identitytoolkit.googleapis.com https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+TUP4BZZzunjfRhy6oi3DwIweW/CV/cdejYRP4+14qs=' 'sha256-PpX+fuBV1mnnSYFPl99P6pqbi9qgVx345TZFB0/m/dY=' 'sha256-S2XTH2mYaaOFMA9aKYvprm1jBtYwiJclOHLDjVTACJY=' 'sha256-gq7OhOrQq8HYVsOI0/6kmSnc2ssOiG5sUnxp8OW6lKI=' 'sha256-iEMeKuhhOPiyf/l4BdRsqcgCG+i11Cr5ahR9QHTa7kE=' 'sha256-O1RxOt7C284zzMXv5bXwexoyaPP/tAP0wRyDhT4y844=' 'sha256-PkaVNglf72ds6RkbgX212o2cdvUVeih5EgHJS80E9Kg=' 'sha256-fr1msFk4cPQHGj3uw1O011ojPhwBfYA6elK7Zl+rETM=' 'sha256-/bI6DA8r8SaKV9DFDc/rlbRV0OTRHPqJaN7Gn2h0fVs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: https://everyayah.com https://cdn.mp3quran.net https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; connect-src 'self' https://everyayah.com https://cdn.mp3quran.net https://api.alquran.cloud https://identitytoolkit.googleapis.com https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="build" content="v62">
+<meta name="build" content="v63">
 <meta name="fb-key" content="">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#06100c">
@@ -3561,7 +3561,7 @@ setInterval(tickHome, 1000);
   const PK = "prof_" + String(sess.id || "g").slice(0, 60);
   const gp = () => { try { const v = JSON.parse(localStorage.getItem(PK) || "{}"); return { bg: Math.max(0, Math.min(5, +v.bg | 0)), av: Math.max(0, Math.min(AVS.length - 1, +v.av | 0)), name: typeof v.name === "string" ? v.name.slice(0, 30) : "", img: (typeof v.img === "string" && v.img.length < 900000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v.img)) ? v.img : "", full: !!v.full }; } catch (e) { return { bg: 0, av: 0, name: "", img: "", full: false }; } };
   const sp = (o) => { try { localStorage.setItem(PK, JSON.stringify(o)); } catch (e) {} };
-  const setPbg = (img, full) => { let d = document.getElementById("pbg"); if (img && full) { if (!d) { d = document.createElement("div"); d.id = "pbg"; d.setAttribute("aria-hidden", "true"); document.body.insertBefore(d, document.body.firstChild); } d.style.backgroundImage = 'url("' + img + '")'; document.documentElement.classList.add("hasimg"); } else { if (d) d.remove(); document.documentElement.classList.remove("hasimg"); } };
+  const setPbg = () => { const d = document.getElementById("pbg"); if (d) d.remove(); document.documentElement.classList.remove("hasimg"); };
   const applyBg = () => { const q = gp(); document.documentElement.dataset.bg = sess.guest ? "0" : String(q.bg); setPbg(sess.guest ? "" : q.img, q.full); };
   applyBg();
   const first = (n) => String(n || "").trim().split(/\s+/)[0] || "";
@@ -3576,6 +3576,7 @@ setInterval(tickHome, 1000);
       const p = gp(), nm = p.name || sess.name, b = BGS[p.bg];
       c.className = "pcard" + (p.img ? " hasimg" : ""); c.style.setProperty("--c1", b[2]); c.style.setProperty("--c2", b[3]); if (p.img) c.style.backgroundImage = 'linear-gradient(135deg, rgba(0,0,0,.6), rgba(0,0,0,.2)), url("' + p.img + '")';
       c.innerHTML = '<span class="pav">' + AVS[p.av] + '</span><span class="pmid"><b>' + T2("أهلًا ", "Hello ") + escH(first(nm)) + '</b><small>' + T2("اضغط لتعديل اسمك وصورتك وخلفيتك", "Tap to edit your name, photo and background") + '</small></span>'
+      if (p.img) { const av0 = c.querySelector(".pav"); if (av0) { av0.textContent = ""; av0.style.backgroundImage = 'url("' + p.img + '")'; av0.style.backgroundSize = "cover"; av0.style.backgroundPosition = "center"; av0.style.borderColor = "rgba(217,178,95,.75)"; } }
       const sg = document.createElement("span"); sg.className = "pgo spk2"; sg.setAttribute("role", "button"); sg.setAttribute("aria-label", "تحية صوتية"); sg.textContent = "🔊"; sg.addEventListener("click", (ev) => { ev.stopPropagation(); const h = new Date().getHours(); speakAr(T2((h < 12 ? "صباح الخير" : h < 18 ? "مساء الخير" : "مساء النور") + " يا " + first(nm) + ". السلام عليكم ورحمة الله وبركاته. أسأل الله أن يتقبل منك.", "Hello " + first(nm))); }); c.appendChild(sg);
       c.addEventListener("click", edit);
     }
