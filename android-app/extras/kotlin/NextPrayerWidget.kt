@@ -1,4 +1,4 @@
-package com.almarwa.app
+package io.github.osman667529.twa
 
 import android.app.AlarmManager
 import android.app.PendingIntent
