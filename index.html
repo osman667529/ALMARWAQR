@@ -1,9 +1,9 @@
 <!doctype html><html><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+TUP4BZZzunjfRhy6oi3DwIweW/CV/cdejYRP4+14qs=' 'sha256-nN3kGY6EQm6GeDazz85GXdmqGSXo4O6RR40rwfx2fVk=' 'sha256-S2XTH2mYaaOFMA9aKYvprm1jBtYwiJclOHLDjVTACJY=' 'sha256-gq7OhOrQq8HYVsOI0/6kmSnc2ssOiG5sUnxp8OW6lKI=' 'sha256-iEMeKuhhOPiyf/l4BdRsqcgCG+i11Cr5ahR9QHTa7kE=' 'sha256-O1RxOt7C284zzMXv5bXwexoyaPP/tAP0wRyDhT4y844=' 'sha256-PkaVNglf72ds6RkbgX212o2cdvUVeih5EgHJS80E9Kg=' 'sha256-fr1msFk4cPQHGj3uw1O011ojPhwBfYA6elK7Zl+rETM=' 'sha256-0wGTEYFW0NXHqIkQSaYgFriVDWUD21HgVvJbtV0g8is='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: https://everyayah.com https://cdn.mp3quran.net https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; connect-src 'self' https://everyayah.com https://cdn.mp3quran.net https://api.alquran.cloud https://identitytoolkit.googleapis.com https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+TUP4BZZzunjfRhy6oi3DwIweW/CV/cdejYRP4+14qs=' 'sha256-PYjf6vde5EuZFvDvxBW0j285iBA4bCAE8u63FGY9E+8=' 'sha256-S2XTH2mYaaOFMA9aKYvprm1jBtYwiJclOHLDjVTACJY=' 'sha256-gq7OhOrQq8HYVsOI0/6kmSnc2ssOiG5sUnxp8OW6lKI=' 'sha256-iEMeKuhhOPiyf/l4BdRsqcgCG+i11Cr5ahR9QHTa7kE=' 'sha256-FNLm2vjNZ2ZDljVWZBja4H+NFf3kBk5aGrWlRf29yzY=' 'sha256-PkaVNglf72ds6RkbgX212o2cdvUVeih5EgHJS80E9Kg=' 'sha256-fr1msFk4cPQHGj3uw1O011ojPhwBfYA6elK7Zl+rETM=' 'sha256-0wGTEYFW0NXHqIkQSaYgFriVDWUD21HgVvJbtV0g8is='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: https://everyayah.com https://cdn.mp3quran.net https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; connect-src 'self' https://everyayah.com https://cdn.mp3quran.net https://api.alquran.cloud https://identitytoolkit.googleapis.com https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="build" content="v73">
+<meta name="build" content="v75">
 <meta name="fb-key" content="">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#06100c">
@@ -416,16 +416,10 @@ body::before { background: #0a2a1c; }
 .qstat { font-family: var(--font-label); color: var(--ivory); min-height: 1.6em; }
 .qstat.ok { color: #7ff0b0; }
 .qnote { color: var(--muted); font-size: .8rem; margin-top: 6px; }
-.achtop { display: flex; gap: 10px; margin-bottom: 12px; }
 .stat { flex: 1; text-align: center; border: 1px solid var(--line-soft); border-radius: 14px; padding: 10px 6px; background: rgba(0,0,0,.18); }
 .stat b { display: block; font-family: var(--font-label); font-size: 1.5rem; color: var(--gold-hi); line-height: 1.2; } .stat small { color: var(--muted); font-size: .78rem; }
 .stat.fire b::before { content: "\1F525"; font-size: 1.1rem; margin-inline-end: 4px; }
-.badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .bdg { text-align: center; border: 1px solid var(--line-soft); border-radius: 14px; padding: 10px 4px 8px; background: rgba(0,0,0,.14); }
-.bdg svg { width: 46px; height: 46px; display: block; margin: 0 auto 4px; }
-.bdg span { display: block; font-family: var(--font-label); font-size: .76rem; line-height: 1.35; color: var(--ivory); }
-.bdg.lock { opacity: .5; filter: grayscale(.85); }
-.bdg.on { border-color: var(--gold); box-shadow: 0 0 18px rgba(217,178,95,.25); }
 .ct.tg .ico { background: linear-gradient(145deg, #37aee2, #1e6fb0); }
 .ramcard { position: relative; overflow: hidden; text-align: center; border-color: rgba(244,220,155,.6); background: radial-gradient(100% 80% at 50% 0%, rgba(244,220,155,.22), transparent 65%), linear-gradient(165deg, #1b5a3d, #08170f); }
 .ramcard[hidden] { display: none; }
@@ -536,16 +530,8 @@ html[lang="en"] .arr svg, html[lang="en"] .back svg, html[lang="en"] #rBack svg 
 html[lang="en"] .item .nm { font-family: var(--font-label); font-size: 1.15rem; }
 
 /* ===== v17 ===== */
-.khat { display: flex; flex-direction: column; gap: 6px; }
 .khin { width: 100%; margin-top: 4px; padding: .7rem .9rem; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.2); color: var(--ivory); font: inherit; }
 html[data-theme="light"] .khin { background: rgba(255,255,255,.7); }
-.khjuz { display: flex; flex-wrap: wrap; gap: 8px; }
-.kj { border: 1px solid var(--line); background: rgba(217,178,95,.08); color: var(--gold-hi); border-radius: 12px; padding: .45rem .9rem; font-family: var(--font-label); font-weight: 700; }
-.kj.on { background: linear-gradient(100deg, var(--gold), var(--gold-hi)); color: #1a1405; border-color: transparent; }
-.khlist { margin-top: 12px; border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; }
-.khlist div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; font-family: var(--font-label); }
-.khlist div + div { border-top: 1px solid var(--line-soft); }
-.khlist div.me { background: rgba(217,178,95,.16); }
 
 /* ===== v19: names of Allah + warm night reading ===== */
 .nmday { text-align: center; display: flex; flex-direction: column; gap: 4px; padding: 18px; }
@@ -1262,7 +1248,7 @@ html.lite #v-home, html.lite #v-quran, html.lite #v-adhkar, html.lite #v-tasbih,
   <button class="skip" id="onbSkip" type="button">تخطي</button>
   <div class="vp"><div class="trk" id="onbTrk">
     <div class="sl"><div class="art"><svg viewBox="0 0 100 62" aria-hidden="true"><defs><linearGradient id="crownG4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".55" stop-color="#e3b957"/><stop offset="1" stop-color="#8d6a2a"/></linearGradient></defs><path d="M8 52 L12 24 Q13 21 16 23 L32 37 L47 12 Q50 7 53 12 L68 37 L84 23 Q87 21 88 24 L92 52 Z" fill="url(#crownG4)" stroke="#6e4f1c" stroke-width="1.6" stroke-linejoin="round"/><rect x="7" y="51" width="86" height="10" rx="3.5" fill="url(#crownG4)" stroke="#6e4f1c" stroke-width="1.6"/><circle cx="13" cy="19" r="4.4" fill="#fff2c4"/><circle cx="50" cy="6.5" r="5.2" fill="#fff2c4"/><circle cx="87" cy="19" r="4.4" fill="#fff2c4"/><path d="M50 28 L56 36 L50 44 L44 36 Z" fill="#9c1b3d"/></svg></div><h2>أهلًا بك في Elmarwa</h2><p>المصحف كاملًا والأذكار ومواقيت الصلاة في مكان واحد، وكلها تعمل بدون إنترنت.</p></div>
-    <div class="sl"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="#f4dc9b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="rgba(244,220,155,.12)"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="rgba(244,220,155,.35)"/></svg></div><h2>كل ما تحتاجه يوميًا</h2><div class="chips"><span>القبلة</span><span>آية اليوم</span><span>الورد والختمة</span><span>السبحة</span><span>المناسبات</span></div><p>تابع إنجازاتك وأيام قراءتك المتتالية، وشارك آية اليوم كصورة.</p></div>
+    <div class="sl"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="#f4dc9b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="rgba(244,220,155,.12)"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="rgba(244,220,155,.35)"/></svg></div><h2>كل ما تحتاجه يوميًا</h2><div class="chips"><span>القبلة</span><span>آية اليوم</span><span>الورد والختمة</span><span>السبحة</span><span>المناسبات</span></div><p>تابع وردك اليومي وأيام قراءتك المتتالية، وشارك آية اليوم كصورة.</p></div>
     <div class="sl"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="#f4dc9b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z" fill="rgba(244,220,155,.15)"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h2>ذكّرني بالصلاة</h2><p>فعّل التنبيهات لتصلك قبل كل صلاة، وللصلاة على النبي ﷺ كل ٥ ساعات.</p><button class="alt" id="onbNtf" type="button">تفعيل التنبيهات</button></div>
   </div></div>
   <div class="dots" id="onbDots"><i class="on"></i><i></i><i></i></div>
@@ -1387,7 +1373,6 @@ html.lite #v-home, html.lite #v-quran, html.lite #v-adhkar, html.lite #v-tasbih,
         <div class="stat"><b id="sTotal">٠</b><span>الإجمالي</span></div>
       </div>
     </div>
-    <section class="card ach" id="ach"></section>
   </section>
 
   <!-- FATIHA / MEMORIAL -->
@@ -1466,7 +1451,6 @@ html.lite #v-home, html.lite #v-quran, html.lite #v-adhkar, html.lite #v-tasbih,
       <div class="juz" id="juz"></div>
       <div><button class="btn warn" id="kReset" type="button">بدء ختمة جديدة</button></div>
     </div>
-    <section class="card khat" id="khat"></section>
   </section>
 
   <!-- NAMES -->
@@ -2275,10 +2259,10 @@ function go(tab) {
   if (tab === "adhkar") renderAdk();
   if (tab === "names") renderNames();
   if (tab === "pts" && window.__renderPts) window.__renderPts();
-  if (tab === "tasbih") { renderTas(); if (typeof renderAch === "function") renderAch(); }
+  if (tab === "tasbih") { renderTas(); }
   if (tab === "fatiha") { var fa = document.getElementById("fAyat"); if (fa && !fa.dataset.done && window.__fillFatiha) window.__fillFatiha(); }
   document.body.classList.toggle("tas", tab === "tasbih" || tab === "fatiha");
-  if (tab === "wird") { renderWird(); if (typeof renderKhat === "function") renderKhat(); }
+  if (tab === "wird") { renderWird(); }
   moveInd(); if (window.__barUpd) window.__barUpd(); if (window.__fabSync) window.__fabSync();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -2571,25 +2555,6 @@ async function qStart() {
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) qStop(); });
 window.addEventListener("hashchange", () => { if (location.hash !== "#home") qStop(); });
-/* achievements */
-function activityDays() { const set = new Set(); [cleanTas(store.get("tas", {})).day, cleanWd(store.get("wird", {})).days].forEach((m) => Object.keys(m).forEach((k) => { if (m[k] > 0) set.add(k); })); return set; }
-function streaks(set) {
-  let cur2 = 0; const d = new Date(); if (!set.has(d.toLocaleDateString("en-CA"))) d.setDate(d.getDate() - 1);
-  while (set.has(d.toLocaleDateString("en-CA")) && cur2 < 2000) { cur2++; d.setDate(d.getDate() - 1); }
-  let best = 0, run = 0, prev = null;
-  Array.from(set).sort().forEach((k) => { const t = Date.parse(k + "T12:00:00Z"); run = prev !== null && Math.round((t - prev) / 864e5) === 1 ? run + 1 : 1; prev = t; if (run > best) best = run; });
-  return { cur: cur2, best: Math.max(best, cur2) };
-}
-const medal = (g) => '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3h8l3 12h-8z" fill="#9c1b3d"/><path d="M33 3h-8l-3 12h8z" fill="#b8284d"/><circle cx="24" cy="29" r="16" fill="#e3b957" stroke="#6e4f1c" stroke-width="1.6"/><circle cx="24" cy="29" r="12" fill="none" stroke="#fff2c4" stroke-opacity=".7" stroke-width="1.2"/><text x="24" y="34" text-anchor="middle" font-size="' + (g.length > 3 ? 11 : g.length > 2 ? 13 : 16) + '" font-weight="700" fill="#3d2a08" font-family="Reem Kufi, Cairo, sans-serif">' + g + "</text></svg>";
-function renderAch() {
-  const el = $("#ach"); if (!el) return;
-  const set = activityDays(), st = streaks(set), tasT = cleanTas(store.get("tas", {})).total, w = cleanWd(store.get("wird", {})), pages = Object.keys(w.days).reduce((n, k) => n + w.days[k], 0);
-  const B = [["first", "البداية", "First step", "★", set.size >= 1], ["s3", "٣ أيام متتالية", "3-day streak", "3", st.best >= 3], ["s7", "أسبوع متواصل", "7-day streak", "7", st.best >= 7], ["s30", "٣٠ يومًا متواصلة", "30-day streak", "30", st.best >= 30], ["t100", "١٠٠ تسبيحة", "100 tasbih", "100", tasT >= 100], ["t1k", "١٠٠٠ تسبيحة", "1,000 tasbih", "1K", tasT >= 1000], ["t10k", "١٠٠٠٠ تسبيحة", "10,000 tasbih", "10K", tasT >= 10000], ["p50", "٥٠ صفحة", "50 pages", "50", pages >= 50], ["khatma", "ختمة كاملة", "Full khatma", "✔", pages >= 604 || w.juz.length >= 30]];
-  const seen = store.get("bdg", []), seenA = Array.isArray(seen) ? seen.filter((x) => typeof x === "string") : [], now = B.filter((b) => b[4]).map((b) => b[0]), fresh = now.filter((x) => !seenA.includes(x));
-  if (fresh.length) { store.set("bdg", now); if (seenA.length || set.size) { const b = B.find((x) => x[0] === fresh[0]); toast(TX("إنجاز جديد: ", "New achievement: ") + TX(b[1], b[2])); } }
-  el.innerHTML = '<div class="xh"><h3>' + TX("إنجازاتي", "My achievements") + '</h3><small>' + ar(now.length) + "/" + ar(B.length) + '</small></div><div class="achtop"><div class="stat fire"><b>' + ar(st.cur) + "</b><small>" + TX("أيام متتالية", "day streak") + '</small></div><div class="stat"><b>' + ar(st.best) + "</b><small>" + TX("أفضل تتابع", "best streak") + '</small></div><div class="stat"><b>' + ar(pages) + "</b><small>" + TX("صفحة قرأتها", "pages read") + '</small></div></div><div class="badges">' +
-    B.map((b) => '<div class="bdg ' + (b[4] ? "on" : "lock") + '">' + medal(b[3]) + "<span>" + TX(b[1], b[2]) + "</span></div>").join("") + "</div>";
-}
 /* ramadan */
 const LANT = '<svg class="lant LC" viewBox="0 0 54 100" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".6" stop-color="#e3b957"/><stop offset="1" stop-color="#8d6a2a"/></linearGradient></defs><path d="M27 0v14" stroke="#d9b25f" stroke-width="2"/><circle cx="27" cy="16" r="4" fill="url(#lgG)"/><path d="M19 24h16l3 6H16z" fill="url(#lgG)" stroke="#6e4f1c" stroke-width="1"/><path d="M16 30h22l5 38H11z" fill="rgba(255,214,120,.28)" stroke="url(#lgG)" stroke-width="2.2"/><path d="M27 30v38M19 30l-4 38M35 30l4 38" stroke="#d9b25f" stroke-opacity=".6" stroke-width="1"/><path d="M13 68h28l-3 8H16z" fill="url(#lgG)" stroke="#6e4f1c" stroke-width="1"/><circle cx="27" cy="50" r="6" fill="#ffe9a8" opacity=".85"/><path d="M24 76l3 10 3-10" fill="#d9b25f"/></svg>';
 function renderRam() {
@@ -2636,51 +2601,8 @@ $("#v-home").addEventListener("click", (e) => {
   setTimeout(() => { o.hidden = false; go2(0); }, 3600);
 })();
 
-/* ============ group khatma (split the 30 juz among friends) ============ */
 const escH = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-function cleanKh(v) {
-  v = v && typeof v === "object" ? v : {}; const n = Math.min(30, Math.max(2, Math.floor(+v.n) || 5));
-  const names = Array.isArray(v.names) ? v.names.slice(0, 30).map((x) => String(x).slice(0, 24)) : [], done = {};
-  if (v.done && typeof v.done === "object") for (let j = 1; j <= 30; j++) if (v.done[j] === true) done[j] = true;
-  return { on: v.on === true, n, me: Math.min(n, Math.max(1, Math.floor(+v.me) || 1)), names, done };
-}
-let kh = cleanKh(store.get("kh", {}));
-const saveKh = () => store.set("kh", kh);
-const khRange = (i) => [Math.floor((i * 30) / kh.n) + 1, Math.floor(((i + 1) * 30) / kh.n)];
-const khName = (i) => kh.names[i] || TX("الشخص " + ar(i + 1), "Person " + (i + 1));
-const khText = () => TX("ختمة جماعية للقرآن الكريم 🌙", "Group Quran khatma 🌙") + "\n" + Array.from({ length: kh.n }, (_, i) => { const r = khRange(i); return (i + 1) + ". " + khName(i) + ": " + TX("الجزء ", "Juz ") + (r[0] === r[1] ? r[0] : r[0] + "–" + r[1]); }).join("\n") + "\n" + TX("تقبّل الله منا ومنكم ✨ (تطبيق Elmarwa)", "May Allah accept from us all ✨ (Elmarwa app)") + "\n" + TX("حمّل التطبيق (APK): ", "Download the app (APK): ") + APK_URL;
-function renderKhat() {
-  const el = $("#khat"); if (!el) return;
-  let h = '<div class="xh"><h3>' + TX("ختمة جماعية", "Group khatma") + "</h3><small>" + TX("وزّع الأجزاء على أصدقائك", "Split the juz among friends") + "</small></div>";
-  h += '<div class="row" style="justify-content:space-between"><p class="label">' + TX("عدد المشاركين", "Participants") + '</p><div class="step"><button class="ibtn" type="button" data-kh="nm" aria-label="-">−</button><b>' + ar(kh.n) + '</b><button class="ibtn" type="button" data-kh="np" aria-label="+">+</button></div></div>';
-  if (!kh.on) {
-    h += '<p class="note">' + TX("كل واحد ياخد جزء أو أكتر، وتخلصوا الختمة سوا. ابدأ وشارك الجدول على واتساب.", "Everyone takes one or more juz and you finish the khatma together. Start, then share the table on WhatsApp.") + '</p><button class="btn solid" type="button" data-kh="start">' + TX("ابدأ ختمة جماعية", "Start a group khatma") + "</button>";
-  } else {
-    const r = khRange(kh.me - 1), mine = []; for (let j = r[0]; j <= r[1]; j++) mine.push(j);
-    const dn = mine.filter((j) => kh.done[j]).length;
-    h += '<label class="label" style="display:block;margin-top:10px">' + TX("أسماء المشاركين (اختياري، افصل بفاصلة)", "Names (optional, comma separated)") + '</label><input class="khin" id="khNames" type="text" maxlength="400" value="' + escH(kh.names.join("، ")) + '" autocomplete="off">';
-    h += '<p class="label" style="margin-top:10px">' + TX("ترتيبي في المجموعة", "My place in the group") + '</p><div class="chips">' + Array.from({ length: kh.n }, (_, i) => '<button type="button" class="chip' + (kh.me === i + 1 ? " on" : "") + '" data-kh="me" data-i="' + (i + 1) + '">' + ar(i + 1) + "</button>").join("") + "</div>";
-    h += '<p class="label" style="margin-top:10px">' + TX("نصيبي", "My share") + ' <small class="note">' + ar(dn) + "/" + ar(mine.length) + '</small></p><div class="khjuz">' + mine.map((j) => '<button type="button" class="kj' + (kh.done[j] ? " on" : "") + '" data-kh="j" data-j="' + j + '">' + TX("جزء ", "Juz ") + ar(j) + (kh.done[j] ? " ✓" : "") + "</button>").join("") + "</div>";
-    h += '<div class="khlist">' + Array.from({ length: kh.n }, (_, i) => { const q = khRange(i); return "<div" + (kh.me === i + 1 ? ' class="me"' : "") + "><span>" + escH(khName(i)) + "</span><b>" + TX("جزء ", "Juz ") + (q[0] === q[1] ? ar(q[0]) : ar(q[0]) + "–" + ar(q[1])) + "</b></div>"; }).join("") + "</div>";
-    h += '<div class="row" style="margin-top:12px"><button class="btn solid" type="button" data-kh="share">' + TX("مشاركة على واتساب", "Share on WhatsApp") + '</button><button class="btn" type="button" data-kh="copy">' + TX("نسخ الجدول", "Copy table") + '</button><button class="btn warn" type="button" data-kh="end">' + TX("إنهاء", "End") + "</button></div>";
-  }
-  el.innerHTML = h;
-  const inp = $("#khNames"); if (inp) inp.addEventListener("change", () => { kh.names = inp.value.split(/[,،]/).map((x) => x.trim()).filter(Boolean).slice(0, 30); if (kh.names.length > kh.n) { kh.n = Math.min(30, kh.names.length); } saveKh(); renderKhat(); });
-}
-$("#khat").addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b || !b.dataset.kh) return; const a = b.dataset.kh;
-  if (a === "nm") { kh.n = Math.max(2, kh.n - 1); kh.me = Math.min(kh.me, kh.n); kh.done = {}; }
-  else if (a === "np") { kh.n = Math.min(30, kh.n + 1); kh.done = {}; }
-  else if (a === "start") { kh.on = true; kh.done = {}; }
-  else if (a === "me") { kh.me = Math.min(kh.n, Math.max(1, +b.dataset.i || 1)); kh.done = {}; }
-  else if (a === "j") { const j = +b.dataset.j; if (j >= 1 && j <= 30) { kh.done[j] = !kh.done[j]; if (!kh.done[j]) delete kh.done[j]; } }
-  else if (a === "share") { try { window.open("https://wa.me/?text=" + encodeURIComponent(khText()), "_blank", "noopener,noreferrer"); } catch (x) {} return; }
-  else if (a === "copy") { try { navigator.clipboard.writeText(khText()).then(() => toast(TX("تم النسخ", "Copied")), () => toast(TX("تعذر النسخ", "Could not copy"))); } catch (x) { toast(TX("تعذر النسخ", "Could not copy")); } return; }
-  else if (a === "end") { if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = TX("اضغط مرة أخرى للتأكيد", "Tap again to confirm"); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = TX("إنهاء", "End"); } }, 3000); return; } kh = cleanKh({}); }
-  saveKh(); renderKhat();
-});
 const _tapEl = $("#tap"); if (_tapEl) _tapEl.addEventListener("click", () => { _tapEl.classList.remove("pop"); void _tapEl.offsetWidth; _tapEl.classList.add("pop"); });
-if (_tapEl) _tapEl.addEventListener("click", () => setTimeout(() => { if (typeof renderAch === "function") renderAch(); }, 50));
 
 /* ============ 99 names of Allah ============ */
 const NAMES = [["الرحمن", "واسع الرحمة بجميع خلقه", "The Most Gracious"], ["الرحيم", "المتفضل برحمته على المؤمنين", "The Most Merciful"], ["الملك", "المالك لكل شيء والمتصرف فيه", "The King"], ["القدوس", "المنزّه عن كل نقص وعيب", "The Most Holy"], ["السلام", "السالم من كل عيب ومصدر السلامة", "The Source of Peace"], ["المؤمن", "المصدّق لرسله والمؤمّن لعباده", "The Giver of Security"], ["المهيمن", "الرقيب الشاهد على كل شيء", "The Guardian"], ["العزيز", "الغالب الذي لا يُقهر", "The Almighty"], ["الجبار", "الذي يجبر الكسر ويقهر كل شيء بعظمته", "The Compeller"], ["المتكبر", "المتعالي عن صفات الخلق", "The Supreme"], ["الخالق", "المقدّر لكل شيء قبل إيجاده", "The Creator"], ["البارئ", "الموجد للخلق على غير مثال", "The Maker"], ["المصوّر", "الذي صوّر المخلوقات كيف شاء", "The Fashioner"], ["الغفار", "كثير المغفرة للذنوب", "The Ever-Forgiving"], ["القهار", "الغالب لكل شيء", "The Subduer"], ["الوهاب", "كثير العطاء بلا مقابل", "The Bestower"], ["الرزاق", "المتكفل بأرزاق جميع الخلق", "The Provider"], ["الفتاح", "فاتح أبواب الرزق والرحمة والحكم", "The Opener"], ["العليم", "الذي أحاط علمه بكل شيء", "The All-Knowing"], ["القابض", "الذي يقبض الرزق والأرواح بحكمته", "The Withholder"], ["الباسط", "الذي يبسط الرزق لمن يشاء", "The Expander"], ["الخافض", "الذي يخفض الجبابرة والمتكبرين", "The Abaser"], ["الرافع", "الذي يرفع المؤمنين والصالحين", "The Exalter"], ["المعز", "الذي يعطي العزة لمن يشاء", "The Giver of Honor"], ["المذل", "الذي يذل من يشاء بعدله", "The Giver of Dishonor"], ["السميع", "يسمع كل صوت وإن خفي", "The All-Hearing"], ["البصير", "يرى كل شيء ولو دقّ", "The All-Seeing"], ["الحكم", "الفاصل بين الخلق بالحق", "The Judge"], ["العدل", "المنزّه عن الظلم", "The Utterly Just"], ["اللطيف", "الرفيق بعباده العالم بخفايا الأمور", "The Subtle"], ["الخبير", "العالم ببواطن الأمور", "The All-Aware"], ["الحليم", "الذي لا يعجل بالعقوبة", "The Forbearing"], ["العظيم", "ذو العظمة والجلال", "The Magnificent"], ["الغفور", "كثير الستر والمغفرة", "The Great Forgiver"], ["الشكور", "يجازي على القليل بالكثير", "The Appreciative"], ["العلي", "المتعالي فوق خلقه", "The Most High"], ["الكبير", "ذو الكبرياء والعظمة", "The Most Great"], ["الحفيظ", "يحفظ كل شيء ولا يغيب عنه شيء", "The Preserver"], ["المقيت", "الموصل القوت إلى كل مخلوق", "The Sustainer"], ["الحسيب", "الكافي الذي يحاسب عباده", "The Reckoner"], ["الجليل", "ذو الجلال والعظمة", "The Majestic"], ["الكريم", "كثير الخير والعطاء", "The Generous"], ["الرقيب", "الحافظ المطّلع على كل شيء", "The Watchful"], ["المجيب", "الذي يجيب دعاء من دعاه", "The Responsive"], ["الواسع", "واسع الفضل والعلم والرحمة", "The All-Encompassing"], ["الحكيم", "الذي يضع الأمور في مواضعها", "The Wise"], ["الودود", "المحب لعباده الصالحين", "The Loving"], ["المجيد", "ذو المجد والكرم الواسع", "The Glorious"], ["الباعث", "الذي يبعث الخلق يوم القيامة", "The Resurrector"], ["الشهيد", "الحاضر الذي لا يغيب عنه شيء", "The Witness"], ["الحق", "الثابت الذي لا شك في وجوده", "The Truth"], ["الوكيل", "المتكفل بأمور عباده", "The Trustee"], ["القوي", "صاحب القدرة التامة", "The Most Strong"], ["المتين", "شديد القوة الذي لا يلحقه ضعف", "The Firm"], ["الولي", "الناصر والمتولي لأمور المؤمنين", "The Protecting Friend"], ["الحميد", "المستحق للحمد والثناء", "The Praiseworthy"], ["المحصي", "الذي أحصى كل شيء عددًا", "The Counter"], ["المبدئ", "الذي بدأ الخلق من العدم", "The Originator"], ["المعيد", "الذي يعيد الخلق بعد الموت", "The Restorer"], ["المحيي", "واهب الحياة", "The Giver of Life"], ["المميت", "الذي يقدّر الموت على من يشاء", "The Taker of Life"], ["الحي", "الدائم الحياة الذي لا يموت", "The Ever-Living"], ["القيوم", "القائم بنفسه المقيم لغيره", "The Self-Sustaining"], ["الواجد", "الذي لا يعجزه شيء ولا يفوته مطلوب", "The Finder"], ["الماجد", "ذو المجد الواسع والكرم", "The Noble"], ["الواحد", "المنفرد في ذاته وصفاته", "The One"], ["الأحد", "الذي لا شريك له ولا نظير", "The Unique"], ["الصمد", "الذي يُقصد في الحوائج", "The Eternal Refuge"], ["القادر", "الذي لا يعجزه شيء", "The Capable"], ["المقتدر", "بالغ القدرة", "The Omnipotent"], ["المقدّم", "الذي يقدّم من يشاء", "The Expediter"], ["المؤخّر", "الذي يؤخّر من يشاء", "The Delayer"], ["الأول", "الذي ليس قبله شيء", "The First"], ["الآخر", "الذي ليس بعده شيء", "The Last"], ["الظاهر", "الذي ظهر فوق كل شيء", "The Manifest"], ["الباطن", "العالم بالخفايا والمحتجب عن الأبصار", "The Hidden"], ["الوالي", "المتصرف في شؤون الخلق", "The Governor"], ["المتعالي", "المنزّه عن صفات الخلق", "The Self-Exalted"], ["البر", "كثير الإحسان والخير", "The Source of Goodness"], ["التواب", "يقبل التوبة ويغفر لعبده", "The Accepter of Repentance"], ["المنتقم", "يعاقب من عصاه بعدله", "The Avenger"], ["العفو", "يتجاوز عن السيئات ويمحوها", "The Pardoner"], ["الرؤوف", "شديد الرحمة والرأفة", "The Compassionate"], ["مالك الملك", "المتصرف في ملكه كيف يشاء", "Master of the Kingdom"], ["ذو الجلال والإكرام", "صاحب العظمة والفضل", "Lord of Majesty and Generosity"], ["المقسط", "العادل في حكمه", "The Equitable"], ["الجامع", "يجمع الخلق ليوم القيامة", "The Gatherer"], ["الغني", "الذي لا يحتاج إلى أحد", "The Self-Sufficient"], ["المغني", "الذي يغني من يشاء من عباده", "The Enricher"], ["المانع", "الذي يمنع ما يشاء بحكمته", "The Preventer"], ["الضار", "الذي يقدّر الضر لحكمة", "The Distresser"], ["النافع", "الذي يقدّر النفع لمن يشاء", "The Benefactor"], ["النور", "منوّر السماوات والأرض وهادي القلوب", "The Light"], ["الهادي", "الذي يهدي القلوب إلى الحق", "The Guide"], ["البديع", "الذي أبدع الخلق على غير مثال", "The Incomparable Originator"], ["الباقي", "الدائم الذي لا يفنى", "The Everlasting"], ["الوارث", "الباقي بعد فناء الخلق", "The Inheritor"], ["الرشيد", "الذي يرشد الخلق إلى مصالحهم", "The Guide to the Right Path"], ["الصبور", "الذي لا يعاجل بالعقوبة", "The Patient"]];
@@ -2730,9 +2652,7 @@ setInterval(applyWarm, 30000); applyWarm();
     ["quran", "المصحف", "Quran", "القرآن المصحف الأجزاء السور العلامات quran mushaf juz surah bookmarks", ""],
     ["adhkar", "الأذكار", "Adhkar", "أذكار الصباح المساء النوم بعد الصلاة أدعية adhkar morning evening sleep dua", ""],
     ["tasbih", "السبحة", "Tasbih", "تسبيح عداد سبحة tasbih counter dhikr", ""],
-    ["tasbih", "الإنجازات", "Achievements", "إنجازات أوسمة أيام متتالية achievements badges streak medals", "ach"],
     ["wird", "الورد اليومي", "Daily wird", "ورد ختمة هدف صفحات wird khatma goal pages", ""],
-    ["wird", "ختمة جماعية", "Group khatma", "ختمة جماعية أصدقاء توزيع الأجزاء واتساب group khatma friends juz", "khat"],
     ["names", "أسماء الله الحسنى", "99 Names of Allah", "أسماء الله الحسنى asma ul husna names of allah 99", ""],
     ["pts", "المسابقات والنقاط", "Contest and points", "مسابقة نقاط جوائز جنيه ربح مهام contest points prizes rewards win", ""],
     ["dev", "المطوّر والتواصل", "Developer and contact", "المطور تواصل واتساب تيك توك تيليجرام عثمان developer contact whatsapp tiktok telegram osman", ""]
@@ -2821,8 +2741,8 @@ setInterval(applyWarm, 30000); applyWarm();
     ["lang", "تغيير اللغه|اللغه|انجليزي|عربي|الوضع الداكن|الوضع الفاتح|الثيم|المظهر|language|english|dark mode|light mode|theme", "من الإعدادات ⚙︎ يمكنك تبديل اللغة (عربي / English) والمظهر (داكن / فاتح) ووضع الأداء الخفيف.", "In Settings ⚙︎ you can switch language (Arabic / English), theme (dark / light) and light performance mode.", "settings:"],
     ["install", "تثبيت التطبيق|تنزيل التطبيق|تحميل التطبيق|apk|اضافه للشاشه الرئيسيه|install app|download app|home screen|add to home", "للتثبيت من المتصفح: قائمة المتصفح ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». وللحصول على نسخة الأندرويد (APK) تواصل مع المطوّر أو الدعم الفني.", "To install from your browser: browser menu ⋮ → “Install app” or “Add to Home screen”. For the Android APK, contact the developer or support.", "dev:"],
     ["update", "التحديث|تحديث التطبيق|اصدار جديد|نسخه جديده|update|new version", "يتحدّث التطبيق تلقائيًا عند توفر نسخة جديدة. ويمكنك التحقق يدويًا من الإعدادات ← «التحقق من التحديثات».", "The app updates itself when a new version is available. You can also check manually: Settings → “Check for updates”.", "settings:"],
-    ["tasbih", "اسبح|كيف اسبح|تسبيح|السبحه|التسبيح|عداد التسبيح|عداد|tasbih|dhikr counter|beads|counter", "في صفحة السبحة اختر الذكر والهدف (٣٣ أو ١٠٠ أو مفتوح)، ثم المس الدائرة أو حرّك إصبعك دائريًا على الخرز: كل خرزة تُحسب تسبيحة. وتظهر إنجازاتك تحتها.", "On the Tasbih page choose the dhikr and a target (33, 100 or open), then tap the circle or swipe your finger around the beads — each bead counts one. Your achievements appear below.", "go:tasbih"],
-    ["wird", "الورد|الورد اليومي|ختمه|ختم القران|ختمه جماعيه|wird|khatma|daily reading", "صفحة «الورد»: حدّد وردك اليومي وسيتتبّع التطبيق تقدّمك وسلسلة أيامك، ويمكنك المشاركة في ختمة جماعية مع أصدقائك.", "On the “Wird” page set your daily reading; the app tracks your progress and streak, and you can join a group khatma with friends.", "go:wird"],
+    ["tasbih", "اسبح|كيف اسبح|تسبيح|السبحه|التسبيح|عداد التسبيح|عداد|tasbih|dhikr counter|beads|counter", "في صفحة السبحة اختر الذكر والهدف (٣٣ أو ١٠٠ أو مفتوح)، ثم المس الدائرة أو حرّك إصبعك دائريًا على الخرز: كل خرزة تُحسب تسبيحة. وسيُحفظ لك إجمالي التسبيحات اليومي.", "On the Tasbih page choose the dhikr and a target (33, 100 or open), then tap the circle or swipe your finger around the beads — each bead counts one. Your daily tasbih total is saved for you.", "go:tasbih"],
+    ["wird", "الورد|الورد اليومي|ختمه|ختم القران|wird|daily reading", "صفحة «الورد»: حدّد وردك اليومي وسيتتبّع التطبيق تقدّمك وسلسلة أيامك، .", "On the “Wird” page set your daily reading; the app tracks your progress and streak.", "go:wird"],
     ["reader", "حجم الخط|تكبير الخط|تصغير الخط|اعدادات القراءه|نوع الخط|المصحف الليلي|الوضع الليلي|font size|reading settings|night mode|bigger font", "داخل المصحف اضغط زر الإعدادات لضبط حجم الخط وتباعد الأسطر ونوع الخط ولون الصفحة، وزر القمر للوضع الليلي الدافئ.", "Inside the Mushaf tap the settings button to adjust font size, line spacing, font and page colour; the moon button gives a warm night mode.", "go:quran"],
     ["qibla", "القبله|اتجاه القبله|البوصله|qibla|compass|direction of kaaba", "اتجاه القبلة في الصفحة الرئيسية: فعّل البوصلة واسمح بالموقع والحساسات. وبدون ذلك يُحسب الاتجاه من مدينتك المختارة.", "Qibla is on the Home page: enable the compass and allow location/sensors. Without that, the direction is computed from your chosen city.", "go:home"],
     ["names", "اسماء الله الحسني|الاسماء الحسني|99 اسم|names of allah|asma ul husna|99 names", "في صفحة «أسماء الله الحسنى» ستجد الأسماء التسعة والتسعين بمعانيها، ويمكنك البحث بالاسم هنا أيضًا مثل: معنى الرحيم.", "The “99 Names” page lists the names of Allah with their meanings. You can also ask me here, e.g. “meaning of Ar-Rahim”.", "go:names"],
@@ -2848,7 +2768,6 @@ setInterval(applyWarm, 30000); applyWarm();
     ["app_quran", "المصحف|القران الكامل|المصحف الشريف|كيف اقرا القران|فتح المصحف|ازاي اقرا|mushaf|read quran|open quran|quran reader", "افتح تبويب «المصحف» واختر السورة (أو ابحث بالاسم). اضغط على أي آية لأدوات الآية، وحرّك للقراءة، ويُحفظ مكان قراءتك تلقائيًا لتكمل من حيث توقفت. والمصحف كاملًا يعمل بدون إنترنت.", "Open the “Mushaf” tab and pick a surah (or search by name). Tap any ayah for its tools; your reading position is saved so you can continue where you stopped. The full Mushaf works offline.", "go:quran"],
     ["app_bookmark", "علامه مرجعيه|حفظ مكان القراءه|احفظ الايه|المفضله|اكمل من حيث توقفت|اخر قراءه|bookmark|save place|last read|favorites|continue reading", "اضغط على الآية في المصحف واختر «علامة» لحفظها، ويُحفظ آخر موضع قراءة تلقائيًا فيظهر لك زر «أكمل من حيث توقفت» في الصفحة الرئيسية.", "Tap an ayah in the Mushaf and choose “Bookmark”. Your last position is saved automatically, and a “Continue where you left off” button appears on the Home page.", "go:quran"],
     ["app_ayahday", "ايه اليوم|اية اليوم|آية اليوم|ayah of the day|verse of the day|daily verse", "«آية اليوم» تظهر في الصفحة الرئيسية وتتغيّر كل يوم، ويمكنك مشاركتها بزر واتساب.", "“Ayah of the Day” is on the Home page and changes daily; share it with the WhatsApp button.", "go:home"],
-    ["app_achv", "الانجازات|انجازات|السلسله|سلسله الايام|الستريك|اوسمه|achievements|streak|badges", "الإنجازات وسلسلة الأيام المتتالية تجدها في صفحة «السبحة». كلما واظبت على الأذكار والورد والقراءة تفتح إنجازات جديدة وتزيد السلسلة.", "Achievements and your daily streak are on the “Tasbih” page. Keep up adhkar, wird and reading to unlock more and grow your streak.", "go:tasbih"],
     ["app_look", "الستاره|الفوانيس|الفانوس|شكل التطبيق|الديكور|الخلفيه الخضراء|curtain|lanterns|lantern|look and feel|design", "الستارة الخضراء والفوانيس الذهبية زينة التطبيق وتتلاشى بسلاسة عند النزول بالصفحة. وتتوقف تلقائيًا في وضع التوفير على الأجهزة الضعيفة.", "The green curtain and golden lanterns decorate the app and fade smoothly as you scroll. They simplify automatically on weak devices.", ""],
     ["app_photo", "صوره الحساب|صورتي|خلفيه الحساب|صوره من المعرض|صوره من الاستوديو|اغير صورتي|اضع صورتي|حط صورتي|account photo|my photo|gallery photo|photo as background|profile picture", "اضغط بطاقة حسابك في الصفحة الرئيسية ← «صورتي من المعرض» ← اختر صورة. تظهر خلف بطاقة الحساب، ويمكنك تفعيل «استخدامها كخلفية للتطبيق كله». تُحفظ على جهازك فقط، وزر «إزالة» يرجّع الشكل العادي.", "Tap your account card on Home → “My photo from gallery” → choose a photo. It shows behind your account card, and you can enable “Use as whole-app background”. It stays on your device only; “Remove” restores the default look.", "acct:"],
     ["app_asst", "ماذا تستطيع|بتعمل ايه|تقدر تعمل ايه|اسالك عن ايه|كيف استخدمك|ايه الي تعرفه|what can you do|how to use you|what can i ask|help", "أستطيع الإجابة عن: استخدام التطبيق وميزاته والمطوّر، وأساسيات العبادات (الصلاة، الوضوء، الصيام، الزكاة، الحج)، وأدعية وأذكار مأثورة، ومعلومات عن القرآن. وأفتح لك السور والأذكار وأسماء الله مباشرة، وأبحث عن آية إن كتبت جزءًا منها. اختر موضوعًا من الأعلى أو اكتب سؤالك.", "I can answer about the app, its features and the developer, basics of worship (prayer, wudu, fasting, zakat, Hajj), authentic duas and adhkar, and Quran facts. I can open surahs, adhkar and the Names for you, and search for an ayah if you type part of it. Pick a topic above or type your question.", ""],
@@ -3753,7 +3672,6 @@ setInterval(tickHome, 1000);
     [/^الأحد، (.+)$/, null],
     [/^تقدم اليوم · (.+)$/, function (m) { return "Today's progress · " + tr(m[1]); }],
     [/^سلسلة (.+)$/, function (m) { return "Streak " + dg(m[1]); }],
-    [/^إنجاز جديد: (.+)$/, function (m) { return "New achievement: " + tr(m[1]); }],
     [/^اتجاه القبلة: (.+)$/, function (m) { return "Qibla direction: " + dirTr(m[1]); }],
     [/^مرحبًا، (.+)$/, function (m) { return "Hello, " + m[1]; }],
     [/^حان الآن موعد أذان (.+)$/, function (m) { return "It is now time for the adhan of " + tr(m[1]); }],
