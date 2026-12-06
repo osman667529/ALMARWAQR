@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#06100c">
+<title>تحميل تطبيق المروة</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(65% 38% at 100% 0%, rgba(217,178,95,.26), transparent 68%),
+      radial-gradient(60% 42% at 0% 30%, rgba(47,226,122,.16), transparent 72%),
+      linear-gradient(165deg, #0d4630 0%, #07160f 48%, #14301f 100%);
+    background-attachment: fixed;
+    color: #f3ead7;
+    font-family: "Cairo", "Segoe UI", system-ui, -apple-system, "Noto Naskh Arabic", Tahoma, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    padding: 32px 20px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .logo { width: 96px; height: 96px; border-radius: 26px; display: block; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .name { font-size: 34px; font-weight: 700; color: #f4dc9b; margin: 16px 0 2px; letter-spacing: .02em; text-shadow: 0 1px 0 rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.35); }
+  .latin { font-size: 15px; letter-spacing: .34em; color: #d9b25f; opacity: .9; margin: 0 0 30px; }
+  .btn {
+    display: block; width: 100%; max-width: 420px;
+    padding: 22px 18px;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1b1405;
+    text-decoration: none;
+    background: linear-gradient(180deg, #f4dc9b, #d9b25f 62%, #b8913f);
+    box-shadow: 0 14px 34px rgba(217,178,95,.28), 0 1px 0 rgba(255,255,255,.4) inset;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: translateY(1px); }
+  .steps { width: 100%; max-width: 420px; margin: 34px 0 0; padding: 0; list-style: none; }
+  .steps li {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: rgba(14,33,26,.72);
+    border: 1px solid rgba(217,178,95,.24);
+    border-radius: 16px;
+    padding: 16px 16px 16px 18px;
+    margin-bottom: 12px;
+    font-size: 20px;
+    line-height: 1.65;
+  }
+  .num {
+    flex: 0 0 auto;
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(217,178,95,.16);
+    border: 1px solid rgba(217,178,95,.42);
+    color: #f4dc9b; font-size: 18px; font-weight: 700;
+  }
+  .note {
+    width: 100%; max-width: 420px;
+    margin: 10px 0 0;
+    font-size: 18px;
+    line-height: 1.75;
+    color: #cfe0d6;
+    background: rgba(6,16,12,.5);
+    border: 1px dashed rgba(217,178,95,.3);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .hint { width: 100%; max-width: 420px; margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #9db3a6; text-align: center; }
+</style>
+</head>
+<body>
+  <img class="logo" src="icons/icon-192.png" alt="المروة" width="96" height="96">
+  <div class="name">المروة</div>
+  <div class="latin">ELMARWA</div>
+
+  <a class="btn" href="https://github.com/osman667529/ALMARWAQR/releases/latest/download/almarwa.apk" rel="noopener">حمّل التطبيق</a>
+
+  <ol class="steps">
+    <li><span class="num">١</span><span>دوس على الزرار فوق.</span></li>
+    <li><span class="num">٢</span><span>لو ظهرلك تحذير، اختار «تنزيل» أو «السماح» ثم «تثبيت».</span></li>
+    <li><span class="num">٣</span><span>افتح التطبيق واقرأ.</span></li>
+  </ol>
+
+  <p class="note">لازم تسمح للمتصفح إنه يثبّت تطبيقات على الموبايل: من الإعدادات، دور على «تثبيت تطبيقات غير معروفة» وسمّح للمتصفح.</p>
+  <p class="hint">لو التحميل ما اشتغلش جوه واتساب، دوس على النقط الثلاثة فوق واختار «فتح في Chrome».</p>
+</body>
+</html>
