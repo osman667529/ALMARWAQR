@@ -1,5 +1,5 @@
 {
-  "appId": "com.almarwa.app",
+  "appId": "io.github.osman667529.twa",
   "appName": "المروة",
   "webDir": "www",
   "android": { "allowMixedContent": false },
