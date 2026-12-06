@@ -1740,7 +1740,7 @@ const SUP_MSG = "أهلًا يا هندستنا، عندي مشكلة وحابّ
 const supUser = () => TG_SUP.replace(/[^A-Za-z0-9_]/g, "");
 const supLink = () => "https://t.me/" + supUser() + "?text=" + encodeURIComponent(window.__LANG === "en" ? "Hello Eng! I have a problem and I'd like you to explain or fix it for me." : SUP_MSG);
 (function () { const a = document.getElementById("supLink"); if (!a) return; a.href = supLink(); document.getElementById("supName").textContent = "@" + supUser(); document.getElementById("supCp").setAttribute("data-copy", window.__LANG === "en" ? "Hello Eng! I have a problem and I'd like you to explain or fix it for me." : SUP_MSG); })();
-const APK_URL = "https://github.com/osman667529/ALMARWAQR/releases/latest/download/almarwa.apk";
+const APK_URL = "https://github.com/osman667529/ALMARWAQR/releases/latest";
 const fsVal = () => num(store.get("fs", 30), 20, 54, 30);
 const cnt = (v) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
 
