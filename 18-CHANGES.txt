@@ -1,0 +1,50 @@
+ALMARWAQR — ما اتغيّر بالتفصيل (مقارنة بـ commit 4ccc971)
+============================================================
+
+• head: <title>, fonts links and <style> moved into <head>
+• rename: <meta name="apple-mobile-web-app-title" content="المروة">
+• rename: <title>المروة</title>
+• rename: <div id="splash" role="img" aria-label="المروة">
+• rename: <h1 class="au-name">المروة</h1>
+• rename: <p class="au-foot"><b>المروة</b>
+• rename: <h2>أهلًا بك في المروة</h2>
+• rename: <h1 class="brandname" aria-label="المروة">
+• rename: <p class="devrole">المطوّر الرئيسي لتطبيق المروة</p>
+• rename: <span>تطبيق المروة</span>
+• rename: <p class="devfoot"><b>المروة</b><br>
+• rename: <b id="abTitle">المروة</b>
+• rename: showNtf("تنبيه تجريبي · المروة"
+• rename: TX("من تطبيق المروة", "From the Almarwa app")
+• rename: (تطبيق المروة)", "May Allah accept from us all ✨ (Al-Marwa app)"
+• rename: "Al-Marwa is an all-in-one Islamic app
+• rename: "Al-Marwa was developed by Eng. Osman
+• rename: I'm “Al-Marwa Assistant”
+• rename: ["ما هو تطبيق المروة؟", "What is Al-Marwa?"]
+• rename: en ? "Al-Marwa Assistant" : "مساعد المروة"  (×2)
+• rename: I'm Al-Marwa Assistant. Ask me how
+• rename: { home: ["المروة", "Al-Marwa"]
+• rename: T2("المروة · الإصدار ", "Al-Marwa · version ")
+• rename: "مستخدم المروة"
+• rename: نقطة في تطبيق المروة وأطلب جائزة
+• rename: «المروة» تطبيق إسلامي شامل
+• rename: مطوّر «المروة» هو المهندس عثمان
+• rename: أنا «مساعد المروة»، مساعد صغير
+• rename: "المروة":"Al-Marwa","المروه":"Al-Marwa"
+• rename: "تنبيه تجريبي · المروة":"Test alert · Al-Marwa"
+• rename: "المطوّر الرئيسي لتطبيق المروة":"Lead developer of Al-Marwa"
+• rename: "تطبيق المروة · ENG OSMAN":"Al-Marwa app · ENG OSMAN"
+• rename: "تطبيق المروة":"Al-Marwa app"
+• rename: "أهلًا بك في المروة":"Welcome to Al-Marwa"
+• rename: تحديث جديد للمروة  (×2)
+• rename: "تحديث جديد · Elmarwa":"New update for Al-Marwa"
+• rename: /* ---- Al-Marwa assistant ---- */
+• rename: document.title = "Al-Marwa · Quran, Adhkar and Prayer Times"
+• Arabic 'المروة' left untouched (wordmark / الصفا والمروة / search keywords)  (×9)
+• meta build v47 -> v48
+• sw.js CACHE almarwa-app-v47 -> v48
+• CSP script-src recomputed: 6 inline scripts (was 6 hashes)
+• manifest.json name/short_name -> Elmarwa
+
+ملفات جديدة: fonts.css، fonts/ (15 ملف woff2, 344KB)، precache.json (15 سطر)، build.py
+ملفات متغيّرة: index.html، manifest.json، sw.js (سطر الكاش)
+ملفات مش متغيّرة: quran.json، adhan.mp3، icons/، _headers، build-offline.py
