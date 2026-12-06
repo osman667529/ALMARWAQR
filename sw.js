@@ -37,15 +37,6 @@ self.addEventListener("fetch", (e) => {
   if (url.hostname === "api.alquran.cloud") return;
   /* فحص النسخة: دايمًا من الشبكة */
   if (url.searchParams.has("__v")) return;
-  /* الخطوط الخارجية: من الكاش لو موجودة وتتحدّث في الخلفية */
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith((async () => {
-      const c = await caches.open("almarwa-fonts"), hit = await c.match(req);
-      const net = fetch(req).then((r) => { if (r && (r.ok || r.type === "opaque")) c.put(req, r.clone()).catch(() => {}); return r; }).catch(() => null);
-      return hit || (await net) || Response.error();
-    })());
-    return;
-  }
   if (url.origin !== self.location.origin) return;
   /* الصفحات: من الكاش أولًا (النسخة المثبّتة) وتتغيّر فقط عند ضغط «تحديث الآن»؛ وإن لم توجد في الكاش فمن الشبكة */
   if (req.mode === "navigate") {
@@ -90,7 +81,12 @@ async function checkSchedule() {
   } catch (e) {}
 }
 self.addEventListener("periodicsync", (e) => { if (e.tag === "prayer-check") e.waitUntil(checkSchedule()); });
-self.addEventListener("message", (e) => { if (e.data === "check") e.waitUntil(checkSchedule()); if (e.data === "skip") self.skipWaiting(); });
+self.addEventListener("message", (e) => {
+  /* only the app itself may drive the worker */
+  if (e.origin && e.origin !== self.location.origin) return;
+  if (e.data === "check") e.waitUntil(checkSchedule());
+  if (e.data === "skip") self.skipWaiting();
+});
 
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
