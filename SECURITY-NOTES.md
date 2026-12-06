@@ -34,12 +34,14 @@ A `<meta>` CSP cannot carry `frame-ancestors`, `report-uri`, `report-to` or
 ## The APK download link depends on the release asset name
 
 `APK_URL` in `index.html` is
-`https://github.com/osman667529/ALMARWAQR/releases/latest/download/almarwa.apk`.
+`https://github.com/osman667529/ALMARWAQR/releases/latest`, the releases page
+itself, not a direct asset path. The newest release currently publishes an asset
+named `almarwa.apk`, so the page loads and the download works.
 
-GitHub serves that path only when the newest release has an asset named exactly
-`almarwa.apk`. Current releases use a versioned name (`Elmarwa-1.1.0.apk`), so the
-link 404s. Either rename the asset to `almarwa.apk` on every release, or change
-`APK_URL` to match.
+Because the link is the releases page rather than a fixed asset path, a renamed
+asset does not break it; the user lands on the latest release and picks the APK.
+If you ever switch `APK_URL` to `releases/latest/download/<name>`, keep `<name>`
+in sync with the asset on every release, or the link will 404.
 
 Note that `releases/latest/download/<fixed-name>` is a mutable pointer: whoever can
 publish a release can replace the APK that every user is told to install. The app
