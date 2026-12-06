@@ -2,7 +2,7 @@
    - يخزّن التطبيق ليعمل بدون إنترنت (الصفحة تُجلب من الشبكة أولًا ثم من الكاش)
    - يفحص مواعيد التنبيهات في الخلفية (periodicsync) كمحاولة إضافية
    - يفتح التطبيق عند الضغط على التنبيه */
-const CACHE = "almarwa-app-v60";
+const CACHE = "almarwa-app-v61";
 const KEEP = [CACHE, "almarwa-quran-v1", "almarwa-sched", "almarwa-fonts", "almarwa-audio"];
 const CORE = ["./", "index.html", "manifest.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 /* ملفات اختيارية: لو مش موجودة التثبيت مش بيفشل */

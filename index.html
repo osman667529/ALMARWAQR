@@ -1,9 +1,9 @@
 <!doctype html><html><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+TUP4BZZzunjfRhy6oi3DwIweW/CV/cdejYRP4+14qs=' 'sha256-al8aEFkXnKtA0mcdFSbZWl4RMyYolL3+0PLLEesJDGE=' 'sha256-XtKGzi2c1BlDa9SaUxFX69zidYOy/zdaAib/7WpMJaU=' 'sha256-gq7OhOrQq8HYVsOI0/6kmSnc2ssOiG5sUnxp8OW6lKI=' 'sha256-iEMeKuhhOPiyf/l4BdRsqcgCG+i11Cr5ahR9QHTa7kE=' 'sha256-CaSreaxvBX2B2on8jeN4Ncm8qP12AUS8/a1E47eFxmU=' 'sha256-PkaVNglf72ds6RkbgX212o2cdvUVeih5EgHJS80E9Kg=' 'sha256-fr1msFk4cPQHGj3uw1O011ojPhwBfYA6elK7Zl+rETM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: https://everyayah.com https://cdn.mp3quran.net https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; connect-src 'self' https://everyayah.com https://cdn.mp3quran.net https://api.alquran.cloud https://identitytoolkit.googleapis.com https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+TUP4BZZzunjfRhy6oi3DwIweW/CV/cdejYRP4+14qs=' 'sha256-3MxGvYLWx5BE7e3s+vCFuF/IbDxL14CgY2vguxvZImc=' 'sha256-XtKGzi2c1BlDa9SaUxFX69zidYOy/zdaAib/7WpMJaU=' 'sha256-gq7OhOrQq8HYVsOI0/6kmSnc2ssOiG5sUnxp8OW6lKI=' 'sha256-iEMeKuhhOPiyf/l4BdRsqcgCG+i11Cr5ahR9QHTa7kE=' 'sha256-CaSreaxvBX2B2on8jeN4Ncm8qP12AUS8/a1E47eFxmU=' 'sha256-PkaVNglf72ds6RkbgX212o2cdvUVeih5EgHJS80E9Kg=' 'sha256-fr1msFk4cPQHGj3uw1O011ojPhwBfYA6elK7Zl+rETM=' 'sha256-/bI6DA8r8SaKV9DFDc/rlbRV0OTRHPqJaN7Gn2h0fVs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: https://everyayah.com https://cdn.mp3quran.net https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; connect-src 'self' https://everyayah.com https://cdn.mp3quran.net https://api.alquran.cloud https://identitytoolkit.googleapis.com https://archive.org https://*.us.archive.org https://*.mp3quran.net https://media.way2quran.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="build" content="v60">
+<meta name="build" content="v61">
 <meta name="fb-key" content="">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#06100c">
@@ -976,7 +976,7 @@ html.lite .recbar::before, html.lite .rb-fx, html.lite .rb-wave { display: none;
 .ppb { display: grid; gap: 6px; flex: 1; } .ppb button { padding: 11px; border-radius: 14px; border: 1px solid rgba(217,178,95,.5); background: rgba(217,178,95,.12); color: var(--gold-hi, #f4dc9b); font: inherit; font-size: .92rem; cursor: pointer; } .ppb button:first-child { background: linear-gradient(145deg, #f4dc9b, #c99a3c); color: #2a1e04; font-weight: 700; border: 0; }
 .pchk { display: flex !important; grid-template-columns: none; align-items: center; gap: 10px; margin-top: 8px; font-weight: 500 !important; } .pchk input { width: 20px; height: 20px; accent-color: #d9b25f; } .pchk input:disabled + span { opacity: .5; }
 .pnote { display: block; margin-top: 4px; color: #9db3a6; font-size: .76rem; }
-#pbg { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: center/cover no-repeat; } #pbg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,14,10,.72), rgba(4,14,10,.84)); }
+#pbg { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: center/cover no-repeat; filter: saturate(.28) brightness(.45); } #pbg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,14,10,.86), rgba(4,14,10,.92)); }
 html[data-theme="light"] #pbg::after { background: linear-gradient(180deg, rgba(247,239,217,.78), rgba(247,239,217,.9)); }
 html.hasimg body { background: transparent !important; }
 html.lite *, html.lite *::before, html.lite *::after { animation-iteration-count: 1 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
@@ -1088,6 +1088,23 @@ html[data-theme="light"] .ftext { color: #1b2a21; }
 .fatihentry small { display: block; color: #9db3a6; font-size: .78rem; margin-top: 3px; }
 .fatihentry .fa { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(217,178,95,.4); color: var(--gold-hi); }
 
+
+/* ===== cat companion (home only, never on a screen with a text input) ===== */
+.catwrap { display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 6px 0 2px; }
+.catwrap svg { width: min(46vw, 168px); height: auto; overflow: visible; }
+.catwrap .cateye { transition: transform .18s ease-out; }
+.catwrap .cattail { transform-origin: 74px 96px; animation: catsway 3.6s ease-in-out infinite; }
+@keyframes catsway { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+.catwrap .catlid { opacity: 0; animation: catblink 6.4s infinite; }
+@keyframes catblink { 0%,93%,100% { opacity: 0; } 95%,97% { opacity: 1; } }
+.catwrap .catbody { transform-origin: 80px 120px; animation: catbreathe 4.8s ease-in-out infinite; }
+.catwrap .carear-l { transform-origin: 60px 30px; animation: cattwitch 9s ease-in-out infinite; }
+.catwrap .carear-r { transform-origin: 100px 30px; animation: cattwitch 11.5s ease-in-out infinite; animation-delay: -4s; }
+@keyframes cattwitch { 0%,88%,100% { transform: rotate(0); } 91% { transform: rotate(-7deg); } 94% { transform: rotate(3deg); } }
+@keyframes catbreathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.018); } }
+html.lite .catwrap .cattail, html.lite .catwrap .catlid, html.lite .catwrap .catbody, html.lite .catwrap .carear-l, html.lite .catwrap .carear-r { animation: none; }
+@media (prefers-reduced-motion: reduce) { .catwrap .cattail, .catwrap .catlid, .catwrap .catbody, .catwrap .carear-l, .catwrap .carear-r { animation: none !important; } .catwrap .cateye { transition: none; } }
+
 /* ===== v53: one motion language for page switches; taps stay instant, no double-tap zoom ===== */
 #v-home, #v-quran, #v-adhkar, #v-tasbih, #v-dev, #v-wird, #v-names, #v-pts { animation: viewIn 260ms cubic-bezier(.22, .61, .36, 1) both; }
 @keyframes viewIn { from { opacity: 0; transform: translateX(var(--dx, 0px)); } to { opacity: 1; transform: none; } }
@@ -1099,7 +1116,37 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html.lite #v-home, html.lite #v-quran, html.lite #v-adhkar, html.lite #v-tasbih, html.lite #v-dev, html.lite #v-wird, html.lite #v-names, html.lite #v-pts { animation-duration: 170ms; }
 @media (prefers-reduced-motion: reduce) { #v-home, #v-quran, #v-adhkar, #v-tasbih, #v-dev, #v-wird, #v-names, #v-pts { animation: none !important; } }
 </style>
+<style id="lanterns61">
+/* v61: approved lantern backdrop (Osman's reference image) + CSS-only motion */
+.curt { display: none !important; }
+#scn { position: fixed; left: 0; top: 0; width: 100%; height: 330px; z-index: -1; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg,#000 0,#000 56%,rgba(0,0,0,.35) 80%,transparent 100%);
+  mask-image: linear-gradient(180deg,#000 0,#000 56%,rgba(0,0,0,.35) 80%,transparent 100%); }
+#scn .bg { position: absolute; left: 0; top: 0; width: 100%; padding-top: 133.93%; background: url(img/lanterns.jpg) center top / 100% auto no-repeat; }
+#scn .g { position: absolute; width: 34%; aspect-ratio: 1; margin: -17% 0 0 -17%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,208,120,.62), rgba(255,178,70,.20) 42%, rgba(255,170,60,0) 70%);
+  mix-blend-mode: screen; animation: br 3.6s ease-in-out infinite; }
+@keyframes br { 0%,100% { opacity: .62; transform: scale(.94); } 38% { opacity: 1; transform: scale(1.06); } 66% { opacity: .68; transform: scale(.99); } }
+#scn .moon { position: absolute; left: 49.5%; top: 12.5%; width: 22%; aspect-ratio: 1; margin: -11% 0 0 -11%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(214,255,240,.55), rgba(150,235,205,.16) 40%, rgba(120,220,190,0) 68%);
+  mix-blend-mode: screen; animation: sh 6.2s ease-in-out infinite; }
+@keyframes sh { 0%,100% { opacity: .5; transform: scale(.92); } 45% { opacity: 1; transform: scale(1.1); } }
+#scn .d { position: absolute; bottom: 4%; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,232,170,.95);
+  box-shadow: 0 0 6px rgba(255,214,120,.9); opacity: 0; }
+#scn .d0 { animation: d0 linear infinite; } #scn .d1 { animation: d1 linear infinite; }
+#scn .d2 { animation: d2 linear infinite; } #scn .d3 { animation: d3 linear infinite; }
+@keyframes d0 { 0% { transform: translate(0,20px) scale(.7); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(14px,-190px) scale(1); opacity: 0; } }
+@keyframes d1 { 0% { transform: translate(0,10px) scale(.6); opacity: 0; } 20% { opacity: .8; } 100% { transform: translate(-18px,-160px) scale(1); opacity: 0; } }
+@keyframes d2 { 0% { transform: translate(0,26px) scale(.8); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(8px,-210px) scale(.9); opacity: 0; } }
+@keyframes d3 { 0% { transform: translate(0,6px) scale(.6); opacity: 0; } 22% { opacity: .75; } 100% { transform: translate(-10px,-140px) scale(1); opacity: 0; } }
+#scn .scrim { position: absolute; inset: 0;
+  background: radial-gradient(72% 60% at 73% 13%, rgba(3,17,13,.56), rgba(3,17,13,.14) 56%, rgba(3,17,13,0) 74%),
+              linear-gradient(180deg, rgba(3,17,13,.30), rgba(3,17,13,0) 46%); }
+@media (prefers-reduced-motion: reduce) { #scn .g, #scn .moon, #scn .d0, #scn .d1, #scn .d2, #scn .d3 { animation: none !important; } }
+</style>
 </head><body>
+<div id="scn" aria-hidden="true"><div class="bg"></div><i class="g" style="left:28.9%;top:24.9%;animation-duration:3.6s;animation-delay:0s"></i><i class="g" style="left:69.1%;top:24.9%;animation-duration:4.3s;animation-delay:-1.2s"></i><i class="g" style="left:91.5%;top:31.6%;animation-duration:3.1s;animation-delay:-2.1s"></i><i class="g" style="left:37.7%;top:28.2%;animation-duration:4.9s;animation-delay:-.6s"></i><i class="g" style="left:78.0%;top:38.2%;animation-duration:3.9s;animation-delay:-3.0s"></i><i class="g" style="left:24.1%;top:38.3%;animation-duration:3.3s;animation-delay:-1.7s"></i><i class="g" style="left:6.8%;top:31.4%;animation-duration:4.6s;animation-delay:-2.6s"></i><i class="g" style="left:60.0%;top:28.6%;animation-duration:3.7s;animation-delay:-.9s"></i><i class="moon"></i><b class="d d0" style="left:8%;animation-duration:14.0s;animation-delay:0.0s"></b><b class="d d1" style="left:18%;animation-duration:15.7s;animation-delay:-2.3s"></b><b class="d d2" style="left:29%;animation-duration:17.4s;animation-delay:-4.6s"></b><b class="d d3" style="left:41%;animation-duration:19.1s;animation-delay:-6.9s"></b><b class="d d0" style="left:52%;animation-duration:20.8s;animation-delay:-9.2s"></b><b class="d d1" style="left:63%;animation-duration:22.5s;animation-delay:-11.5s"></b><b class="d d2" style="left:74%;animation-duration:24.2s;animation-delay:-13.8s"></b><b class="d d3" style="left:86%;animation-duration:25.9s;animation-delay:-16.1s"></b><b class="d d0" style="left:93%;animation-duration:27.6s;animation-delay:-18.4s"></b><b class="d d1" style="left:35%;animation-duration:29.3s;animation-delay:-20.7s"></b><div class="scrim"></div></div>
+
 <div class="curt" aria-hidden="true"><i class="dr l"></i><i class="dr r"></i><i class="val"></i><i class="arch"></i><span class="lt l"><svg viewBox="0 0 80 170" focusable="false"><defs><radialGradient id="ga" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#fffdf0"/><stop offset=".25" stop-color="#ffe9a0"/><stop offset=".6" stop-color="#f5a931"/><stop offset="1" stop-color="#9c4d0a"/></radialGradient><linearGradient id="ma" x1="0" x2="1"><stop offset="0" stop-color="#7a560f"/><stop offset=".3" stop-color="#f7e3a1"/><stop offset=".55" stop-color="#c8963a"/><stop offset="1" stop-color="#6e4a0b"/></linearGradient><linearGradient id="ha" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
 <path d="M40 0V30" stroke="#d9b25f" stroke-width="1.4" stroke-dasharray="3 2"/><circle cx="40" cy="33" r="4" fill="none" stroke="url(#ma)" stroke-width="2"/><circle cx="40" cy="41" r="3" fill="url(#ma)"/>
 <path d="M17 68Q19 48 40 42Q61 48 63 68Z" fill="url(#ma)" stroke="#f7e3a1" stroke-width=".8"/><path d="M24 66Q27 54 40 49M56 66Q53 54 40 49M40 44V66" stroke="#6e4a0b" stroke-width=".8" fill="none" opacity=".7"/><path d="M17 68Q22 74 28 68Q34 74 40 68Q46 74 52 68Q58 74 63 68" fill="url(#ma)" stroke="#f7e3a1" stroke-width=".8"/>
@@ -1245,6 +1292,61 @@ html.lite #v-home, html.lite #v-quran, html.lite #v-adhkar, html.lite #v-tasbih,
     </button>
     <section class="card qibla" id="qibla"></section>
     <div class="card ntf" id="ntf"></div>
+
+            <div class="catwrap" id="catwrap" aria-hidden="true">
+      <svg viewBox="0 0 160 132" focusable="false">
+        <defs>
+          <linearGradient id="catFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9a6b"/><stop offset=".42" stop-color="#186f4b"/><stop offset="1" stop-color="#08321f"/></linearGradient>
+          <linearGradient id="catFurTop" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#49b183"/><stop offset=".45" stop-color="#1d7a52"/><stop offset="1" stop-color="#0d4530"/></linearGradient>
+          <linearGradient id="catGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#e6c274"/><stop offset="1" stop-color="#a3762a"/></linearGradient>
+          <linearGradient id="catChest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(247,227,161,.22)"/><stop offset="1" stop-color="rgba(247,227,161,0)"/></linearGradient>
+          <radialGradient id="catGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="rgba(255,214,120,.32)"/><stop offset="1" stop-color="rgba(255,214,120,0)"/></radialGradient>
+        </defs>
+        <ellipse cx="80" cy="121" rx="42" ry="8" fill="rgba(0,0,0,.45)"/>
+        <ellipse cx="80" cy="96" rx="54" ry="42" fill="url(#catGlow)"/>
+        <g class="catbody">
+          <path class="cattail" d="M106 106c20 5 30-5 25-20-3-9-10-13-10-13" fill="none" stroke="url(#catGold)" stroke-width="9.5" stroke-linecap="round"/>
+          <path class="cattail" d="M106 106c20 5 30-5 25-20-3-9-10-13-10-13" fill="none" stroke="rgba(8,50,31,.42)" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="3 12"/>
+          <path class="cattail" d="M118 78c2-6 5-9 9-9" fill="none" stroke="rgba(255,246,214,.75)" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M50 108c0-28 11-46 30-46s30 18 30 46c0 8-7 11-30 11s-30-3-30-11z" fill="url(#catFur)" stroke="rgba(217,178,95,.28)" stroke-width="1.1"/>
+          <path d="M50 108c0-28 11-46 30-46s30 18 30 46c0 8-7 11-30 11s-30-3-30-11z" fill="none" stroke="rgba(255,246,214,.14)" stroke-width="2.4" stroke-dasharray="26 60" stroke-linecap="round"/>
+          <path d="M80 72c13 8 18 20 18 30 0 7-8 10-18 10s-18-3-18-10c0-10 5-22 18-30z" fill="url(#catChest)"/>
+          <path d="M80 86q-7 6-6 14M80 86q7 6 6 14" fill="none" stroke="rgba(247,227,161,.22)" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M64 112q0 7 8 7t8-7" fill="none" stroke="rgba(247,227,161,.32)" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M80 112q0 7 8 7t8-7" fill="none" stroke="rgba(247,227,161,.32)" stroke-width="1.4" stroke-linecap="round"/>
+          <path class="carear-l" d="M60 30 50 7l23 11z" fill="url(#catFurTop)" stroke="rgba(217,178,95,.45)" stroke-width="1.1"/>
+          <path class="carear-r" d="M100 30 110 7 87 18z" fill="url(#catFurTop)" stroke="rgba(217,178,95,.45)" stroke-width="1.1"/>
+          <path d="M62 27 57 14l13 7z" fill="rgba(247,227,161,.5)"/>
+          <path d="M98 27 103 14 90 21z" fill="rgba(247,227,161,.5)"/>
+          <path d="M54 48c0-16 11-27 26-27s26 11 26 27-11 27-26 27-26-11-26-27z" fill="url(#catFurTop)" stroke="rgba(217,178,95,.28)" stroke-width="1.1"/>
+          <path d="M57 40c2-11 10-18 20-19" fill="none" stroke="rgba(255,246,214,.30)" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M103 46c0 9-4 17-11 21" fill="none" stroke="rgba(8,50,31,.35)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M52 56l-6 4 6 4M108 56l6 4-6 4" fill="none" stroke="rgba(255,246,214,.18)" stroke-width="1.6" stroke-linecap="round"/>
+          <g class="cateye" id="catEye">
+            <ellipse cx="68" cy="47" rx="7.6" ry="8.4" fill="#06211a"/>
+            <ellipse cx="92" cy="47" rx="7.6" ry="8.4" fill="#06211a"/>
+            <ellipse cx="68" cy="47.4" rx="4.9" ry="5.9" fill="url(#catGold)"/>
+            <ellipse cx="92" cy="47.4" rx="4.9" ry="5.9" fill="url(#catGold)"/>
+            <ellipse cx="68" cy="47.4" rx="2.2" ry="4.6" fill="#06211a"/>
+            <ellipse cx="92" cy="47.4" rx="2.2" ry="4.6" fill="#06211a"/>
+            <circle cx="66" cy="44.6" r="1.5" fill="#fffdf0" opacity=".95"/>
+            <circle cx="90" cy="44.6" r="1.5" fill="#fffdf0" opacity=".95"/>
+            <path d="M60 40q8-5 16 0M84 40q8-5 16 0" fill="none" stroke="rgba(255,246,214,.35)" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <g class="catlid">
+            <path d="M60.5 47q7.5 5 15 0M84.5 47q7.5 5 15 0" fill="none" stroke="#2f9a6b" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <path d="M80 54.6l-3.4 3.6h6.8z" fill="url(#catGold)"/>
+          <path d="M80 58.2q-4.4 4.6-8.4 1.2M80 58.2q4.4 4.6 8.4 1.2" fill="none" stroke="rgba(247,227,161,.78)" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="80" cy="64.4" r="1" fill="rgba(247,227,161,.5)"/>
+          <path d="M52 52h-16M52 58l-16 3.5M108 52h16M108 58l16 3.5" stroke="rgba(247,227,161,.38)" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M70 100h20" stroke="url(#catGold)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M80 100l5 5-5 5-5-5z" fill="url(#catGold)" stroke="#0b3324" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+
+
   </section>
 
   <!-- MUSHAF -->
@@ -3051,20 +3153,21 @@ setInterval(applyWarm, 30000); applyWarm();
     $("#recSub").textContent = on && seq[idx] && seq[idx].a ? (en ? "Ayah " : "الآية ") + seq[idx].a : (on && seq[idx] && seq[idx].whole ? (en ? "Full surah" : "السورة كاملة") : (en ? "For those who can't read" : "للذي لا يستطيع القراءة")); drawWho(); prog(); }
   function mark(a) { $$(".ay.rec").forEach((e) => e.classList.remove("rec")); const el = a && $('.ay[data-a="' + a + '"]'); if (el) { el.classList.add("rec"); try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} } }
   const AC = "almarwa-audio", urlOfW = (f, w) => (RB[w] || ("https://everyayah.com/data/" + w + "/")) + f + ".mp3";
+  let altHost = false; const AY2 = "https://www.everyayah.com/data/";
   let tok = 0;
   async function srcOf(x, f) {
     try { if (window.caches) { const c = await caches.open(AC), m = await c.match(urlOfW(f, who)); if (m) { const bl = new Blob([await m.arrayBuffer()], { type: "audio/mpeg" }); if (x._u) URL.revokeObjectURL(x._u); x._u = URL.createObjectURL(bl); return x._u; } } } catch (e) {}
-    return url(f);
+    return (altHost && !RB[who]) ? (AY2 + who + "/" + f + ".mp3") : url(f);
   }
-  async function pre(i) { const q = seq[i]; if (!q) return; const o = au[1 - k], key = q.f + who; if (o.dataset.f === key) return; o.dataset.f = key; const sr = await srcOf(o, q.f); if (o.dataset.f !== key) return; o.src = sr; try { o.load(); } catch (e) {} }
+  async function pre(i) { const q = seq[i]; if (!q) return; const o = au[1 - k], key = q.f + who; if (o.dataset.f === key || o.dataset.p === key) return; o.dataset.p = key; const sr = await srcOf(o, q.f); if (o.dataset.p !== key) return; o.src = sr; o.dataset.f = key; delete o.dataset.p; try { o.load(); } catch (e) {} }
   async function play() {
     if (!on || !seq[idx]) { finish(); return; }
     const q = seq[idx], x = au[k], key = q.f + who, my = ++tok;
-    if (x.dataset.f !== key) { x.dataset.f = key; const sr = await srcOf(x, q.f); if (my !== tok || !on) return; x.src = sr; }
+    if (x.dataset.f !== key) { const sr = await srcOf(x, q.f); if (my !== tok || !on) return; x.src = sr; x.dataset.f = key; }
     mark(q.a); ui(); pre(idx + 1);
     const pr = x.play(); if (pr && pr.catch) pr.catch(() => { if (on && my === tok) retry(); });
   }
-  function retry() { if (!on) return; if (tries < 2) { tries++; const x = au[k]; x.dataset.f = ""; setTimeout(play, 600 * tries); } else { toast(window.__LANG === "en" ? "Audio needs internet" : "الصوت يحتاج اتصالًا بالإنترنت"); stop(); } }
+  function retry() { if (!on) return; if (tries < 2) { tries++; const x = au[k]; x.dataset.f = ""; setTimeout(play, 700 * tries); return; } if (!altHost && !RB[who]) { altHost = true; tries = 0; au.forEach((x) => { x.dataset.f = ""; }); setTimeout(play, 350); return; } const off = (typeof navigator !== "undefined" && navigator.onLine === false); toast(off ? TX("لا يوجد اتصال بالإنترنت", "No internet connection") : TX("تعذر تشغيل هذا القارئ. جرّب قارئًا آخر أو أعد المحاولة.", "Couldn't load this reciter. Try another or retry.")); stop(); }
   function stop() { on = false; wait = 0; tok++; au.forEach((x) => { try { x.pause(); } catch (e) {} }); mark(0); ui(); }
   function finish() {
     if (heard >= 5) award("listen"); const i = SURAHS.findIndex((x) => x.id === cur);
@@ -3080,7 +3183,7 @@ setInterval(applyWarm, 30000); applyWarm();
     x.addEventListener("playing", () => { if (n === k && wait) { wait = 0; ui(); } });
     x.addEventListener("stalled", () => { if (n === k && on) setTimeout(() => { if (on && wait && x.readyState < 3) { try { x.load(); x.play().catch(() => {}); } catch (e) {} } }, 5000); });
   });
-  function startSurah() {
+  function startSurah() { altHost = false;
     const sd = cur && S[cur]; if (!sd) return; const n = +sd.n || +cur; if (!(n >= 1 && n <= 114)) return;
     seq = []; if (RB[who]) { seq.push({ f: pad(n, 3), a: 0, whole: 1 }); au.forEach((x) => { x.dataset.f = ""; }); idx = 0; heard = 0; tries = 0; k = 0; on = true; play(); return; }
     if (sd.basmala && n !== 1 && n !== 9) seq.push({ f: "001001", a: 0 });
@@ -3088,9 +3191,23 @@ setInterval(applyWarm, 30000); applyWarm();
     au.forEach((x) => { x.dataset.f = ""; }); idx = 0; heard = 0; tries = 0; k = 0; on = true; play();
   }
   $("#recPlay").addEventListener("click", () => { if (on) { stop(); return; } startSurah(); });
-  $("#recWhoBtn").addEventListener("click", () => sheet({ title: window.__LANG === "en" ? "Choose reciter" : "اختر القارئ", cur: who, items: REC.map((r) => ({ id: r[0], t: window.__LANG === "en" ? r[2] : r[1], s: window.__LANG === "en" ? r[4] : r[3], ic: (window.__LANG === "en" ? r[2] : r[1]).charAt(0) })),
-    pick: (id) => { who = id; store.set("reciter", id); drawWho(); if (on) { au.forEach((x) => { x.dataset.f = ""; }); tries = 0; play(); } } }));
+  $("#recWhoBtn").addEventListener("click", () => sheet({ title: window.__LANG === "en" ? "Choose reciter" : "اختر القارئ", cur: who, items: REC.map((r) => ({ id: r[0], t: window.__LANG === "en" ? r[2] : r[1], s: window.__LANG === "en" ? r[4] : r[3], ic: (window.__LANG === "en" ? r[2] : r[1]).charAt(0) })).concat([{ id: "__test", t: window.__LANG === "en" ? "Test this reciter" : "اختبار هذا القارئ", s: window.__LANG === "en" ? "Plays one second" : "يشغّل ثانية واحدة للتأكد", ic: "✓" }]),
+    pick: (id) => { if (id === "__test") { recTest(); return; } who = id; store.set("reciter", id); altHost = false; drawWho(); if (on) { au.forEach((x) => { x.dataset.f = ""; }); tries = 0; play(); } } }));
   $("#recAuto").addEventListener("click", () => { auto = !auto; store.set("recauto", auto); drawWho(); toast(auto ? (window.__LANG === "en" ? "Continues to the next surah" : "سيكمل للسورة التالية") : (window.__LANG === "en" ? "Stops at the end of the surah" : "سيتوقف عند نهاية السورة")); });
+
+  function recTest() {
+    const en = window.__LANG === "en", n = (cur && S[cur]) ? (+S[cur].n || +cur) : 1;
+    const f = RB[who] ? pad(n, 3) : "001001";
+    const a = new Audio(); a.preload = "auto";
+    a.src = (altHost && !RB[who]) ? (AY2 + who + "/" + f + ".mp3") : url(f);
+    toast(en ? "Testing this reciter…" : "جارٍ اختبار هذا القارئ…");
+    const done = (ok) => { clearTimeout(tm); try { a.pause(); } catch (e) {}
+      toast(ok ? (en ? "✓ This reciter works" : "✓ هذا القارئ يعمل") : (en ? "This reciter's server is not responding" : "سيرفر هذا القارئ لا يستجيب")); };
+    const tm = setTimeout(() => done(false), 7000);
+    a.addEventListener("playing", () => { clearTimeout(tm); setTimeout(() => { try { a.pause(); } catch (e) {} }, 1000); toast(en ? "✓ This reciter works" : "✓ هذا القارئ يعمل"); });
+    a.addEventListener("error", () => done(false));
+    try { const pr = a.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { done(false); }
+  }
 
   /* ---- sleep timer (stops recitation gently) ---- */
   (function () {
@@ -3717,6 +3834,35 @@ setInterval(tickHome, 1000);
   var b = document.getElementById("fatihaOpen");
   if (b) b.addEventListener("click", open);
   fillAyat();
+})();
+</script>
+
+<script>
+/* cat companion: eyes follow the pointer, no keyboard or text-input listeners at all */
+(function () {
+  var wrap = document.getElementById("catwrap");
+  if (!wrap) return;
+  var eye = document.getElementById("catEye");
+  if (!eye) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, live = false;
+  function step() {
+    cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+    eye.setAttribute("transform", "translate(" + cx.toFixed(2) + " " + cy.toFixed(2) + ")");
+    if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) raf = requestAnimationFrame(step); else raf = 0;
+  }
+  function move(e) {
+    var r = eye.getBoundingClientRect();
+    var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    var d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 180);
+    tx = (dx / d) * 2.6 * k; ty = (dy / d) * 2.2 * k;
+    if (!raf) raf = requestAnimationFrame(step);
+  }
+  function on() { if (live) return; live = true; document.addEventListener("pointermove", move, { passive: true }); }
+  function off() { if (!live) return; live = false; document.removeEventListener("pointermove", move); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { es[0].isIntersecting ? on() : off(); }, { threshold: 0.2 }).observe(wrap);
+  } else on();
+  window.__catStop = off;
 })();
 </script>
 </body></html>
