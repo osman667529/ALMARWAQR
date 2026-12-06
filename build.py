@@ -35,8 +35,32 @@ def main():
     blocks = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", html, re.S)
     new = [base64.b64encode(hashlib.sha256(b.encode()).digest()).decode() for b in blocks]
 
+    # External same-origin scripts (js/*.js) are allowed by the same hash rule: the hash
+    # goes into script-src AND into the tag's integrity attribute, which is what makes a
+    # hash source apply to an external file. Both are recomputed here on every build, so a
+    # content change can never leave a stale hash behind silently.
+    ext = []
+    for mm in re.finditer(r'<script\b[^>]*\bsrc="([^"]+)"[^>]*>', html):
+        src = mm.group(1)
+        if src.startswith("http") or src.startswith("//"):
+            continue
+        path = os.path.join(HERE, src)
+        if not os.path.exists(path):
+            sys.exit("missing external script: %s (referenced from index.html)" % src)
+        h = base64.b64encode(hashlib.sha256(open(path, "rb").read()).digest()).decode()
+        ext.append((src, h))
+
+    for src, h in ext:
+        tag = re.compile(r'<script\b([^>]*\bsrc="%s"[^>]*)>' % re.escape(src))
+        def fix(mo, h=h):
+            attrs = re.sub(r'\s+integrity="[^"]*"', "", mo.group(1))
+            return '<script%s integrity="sha256-%s">' % (attrs, h)
+        html, n_sub = tag.subn(fix, html)
+        if n_sub != 1:
+            sys.exit("could not set integrity on %s (%d tags matched)" % (src, n_sub))
+
     old_list = " ".join("'sha256-%s'" % h for h in old)
-    new_list = " ".join("'sha256-%s'" % h for h in new)
+    new_list = " ".join("'sha256-%s'" % h for h in new + [h for _s, h in ext])
     if old_list not in html:
         sys.exit("could not find the current script-src hash list")
     if old_list != new_list:
@@ -62,6 +86,17 @@ def main():
                 print("sw.js: CACHE -> almarwa-app-v%d" % n)
             else:
                 print("sw.js: WARNING could not find CACHE version line")
+
+    # verify what we are about to ship: every external script's hash must be in script-src
+    final = re.search(r"script-src([^;]*);", html)
+    have = set(re.findall(r"'sha256-([^']+)'", final.group(1))) if final else set()
+    for src, h in ext:
+        if h not in have:
+            sys.exit("CSP check failed: %s hash is not in script-src" % src)
+        tag_now = re.search(r'<script\b[^>]*\bsrc="%s"[^>]*>' % re.escape(src), html)
+        if not tag_now or ('integrity="sha256-%s"' % h) not in tag_now.group(0):
+            sys.exit("integrity check failed for %s" % src)
+        print("CSP: %s %d KB hashed" % (src, round(os.path.getsize(os.path.join(HERE, src)) / 1024)))
 
     open(INDEX, "w", encoding="utf-8").write(html)
     print("done — upload index.html%s and open the site once while online" % (", sw.js" if bump else ""))
